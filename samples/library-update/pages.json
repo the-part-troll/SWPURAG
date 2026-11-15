@@ -1,0 +1,60 @@
+[
+  {
+    "host": "lib.swpu.edu.cn",
+    "unit": "西南石油大学图书馆",
+    "topic": "library",
+    "campus": "成都校区",
+    "building": "成都总馆、成都分馆",
+    "id": "library-chengdu-2026-autumn-extension",
+    "url": "https://lib.swpu.edu.cn/1849.8080/noticex/20261019.html",
+    "source_key": "library-notices",
+    "path_prefix": "/1849.8080/noticex/",
+    "page_type": "晚间开放延长通知",
+    "notice_kind": "temporary",
+    "published_at": "2026-10-19",
+    "effective_from": "2026-10-19",
+    "effective_to": "2026-12-18",
+    "body_selector": "#vv_content",
+    "minimum_body_chars": 60,
+    "chunk_scopes": [
+      {
+        "contains": ["2026年10月19日至12月18日期间", "22:30"],
+        "scope": {"service": "hours", "hours_aspect": "evening_only"}
+      }
+    ]
+  },
+  {
+    "id": "library-chengdu-2025-autumn-holiday",
+    "url": "https://lib.swpu.edu.cn/1849.8080/noticex/20250922.html",
+    "source_key": "library-notices",
+    "host": "lib.swpu.edu.cn",
+    "path_prefix": "/1849.8080/noticex/",
+    "unit": "西南石油大学图书馆",
+    "page_type": "节假日开放安排通知",
+    "published_at": "2025-09-22",
+    "topic": "library",
+    "campus": "成都校区",
+    "building": "成都总馆、成都分馆",
+    "notice_kind": "temporary",
+    "body_selector": "#vv_content",
+    "minimum_body_chars": 100,
+    "chunk_scopes": [
+      {
+        "contains": ["图书馆（总馆和分馆）2025年国庆节、中秋节期间开放安排如下"],
+        "scope": {}
+      },
+      {
+        "contains": ["国庆节：10月1日至3日闭馆3天。"],
+        "scope": {"service": "hours", "effective_from": "2025-10-01", "effective_to": "2025-10-03", "hours_aspect": "closed"}
+      },
+      {
+        "contains": ["中秋节：10月6日闭馆1天。"],
+        "scope": {"service": "hours", "effective_from": "2025-10-06", "effective_to": "2025-10-06", "hours_aspect": "closed"}
+      },
+      {
+        "contains": ["其余日期均正常开放（8:00--22:00）。"],
+        "scope": {"service": "hours", "effective_from": "2025-10-04", "effective_to": "2025-10-05"}
+      }
+    ]
+  }
+]

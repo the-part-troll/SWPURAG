@@ -14,6 +14,12 @@ from .html import ERROR_TITLES, TreeParser, decode_html, elements, plain_text
 
 
 YEAR = 2027
+CURRENT_MANIFESTS = (
+    Path("samples/pages.json"),
+    Path("samples/discovery/pages.json"),
+    Path("samples/library-discovery/pages.json"),
+    Path("samples/school-calendar/pages.json"),
+)
 
 
 @dataclass(frozen=True)
@@ -146,21 +152,48 @@ def classify(row, existing, column=ADMISSIONS):
     return "register", "标题不指向新的普通硕士报考、网报或确认规则", None
 
 
-def make_plan(rows, manifests, column=ADMISSIONS):
+def known_pages(manifests):
     existing = {row[key]: row["id"] for manifest in manifests for row in manifest
                 for key in ("url", "source_page") if row.get(key)}
+    bodies = {row["url"] for manifest in manifests for row in manifest}
+    return existing, bodies
+
+
+def make_plan(rows, manifests, column=ADMISSIONS, *, review=None, new=None, new_reason=None):
+    existing, bodies = known_pages(manifests)
+    listed = {row["url"] for row in rows}
+    if review is not None and (review not in listed or review not in bodies or not column.is_article(review)):
+        raise ValueError("Review URL must be an existing body URL on the archived listing")
+    if new is not None and (column != LIBRARY or new not in listed or new in existing or not column.is_article(new)):
+        raise ValueError("New URL must be an unregistered library article on the archived listing")
+    if (new is None) != (new_reason is None) or (new_reason is not None and not new_reason.strip()):
+        raise ValueError("Supply --new and a nonempty --new-reason together")
     for row in rows:
-        decision, reason, existing_id = classify(row, existing, column)
+        url = row["url"]
+        if review and url == review:
+            decision, reason, existing_id = "review", "显式复核已入库正文，检查原件和正文是否变化", existing[url]
+        elif new and url == new:
+            decision, reason, existing_id = "fetch", new_reason.strip(), None
+        else:
+            decision, reason, existing_id = classify(row, existing, column)
+            # 本次核定的复核和新正文清单优先，保留其他通知的发现与登记记录。
+            if column == LIBRARY and (review or new) and decision == "fetch":
+                decision, reason = "register", "未列入本轮显式选定的更新计划"
         row.update(decision=decision, reason=reason)
         if existing_id:
             row["existing_sample"] = existing_id
-    if sum(row["decision"] == "fetch" for row in rows) > column.max_details:
-        raise ValueError(f"More than {column.max_details} initial candidates require review; no details fetched")
+    detail_samples(rows, column)
     return rows
 
 
 def detail_samples(rows, column=ADMISSIONS):
-    selected = [row["url"] for row in rows if row["decision"] == "fetch"]
+    reviews = [row["url"] for row in rows if row["decision"] == "review"]
+    additions = [row["url"] for row in rows if row["decision"] == "fetch"]
+    if len(reviews) > 1:
+        raise ValueError("The approved list may review at most one existing article")
+    if column == LIBRARY and reviews and len(additions) > 1:
+        raise ValueError("One library update may add at most one new article")
+    selected = reviews + additions
     if len(set(selected)) != len(selected) or len(selected) > column.max_details:
         raise ValueError(f"The approved list must contain at most {column.max_details} distinct detail URLs")
     for url in selected:
@@ -184,8 +217,15 @@ def main():
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--column", choices=COLUMNS, default="admissions")
     parser.add_argument("--records", type=Path, help="record directory; defaults to the selected column's records")
-    parser.add_argument("--existing", type=Path, default=Path("samples/pages.json"))
+    parser.add_argument("--existing", type=Path, action="append", help="override the current manifests (repeatable)")
+    parser.add_argument("--review", action="append", metavar="URL", help="plan an explicit review of an existing article URL")
+    parser.add_argument("--new", action="append", metavar="URL", help="plan one new library article from the archived listing")
+    parser.add_argument("--new-reason", help="record why the selected new article applies to the library update")
     args = parser.parse_args()
+    if args.phase != "plan" and (args.review or args.new or args.new_reason):
+        parser.error("--review, --new and --new-reason are plan options")
+    if len(args.review or ()) > 1 or len(args.new or ()) > 1:
+        parser.error("choose at most one review URL and one new URL")
     column = COLUMNS[args.column]
     records = args.records or column.records
     listing = records / "listing.json"
@@ -200,12 +240,21 @@ def main():
             dump_json(stream, capture(column.sample(column.url, urlsplit(column.url).path), args.data_dir))
     elif args.phase == "plan":
         rows = read_listing(args.data_dir, listing, column)
-        write_json(plan, make_plan(rows, [read_json(args.existing)], column))
+        manifests = [read_json(path) for path in (args.existing or CURRENT_MANIFESTS)]
+        write_json(plan, make_plan(rows, manifests, column, review=args.review[0] if args.review else None,
+                                   new=args.new[0] if args.new else None, new_reason=args.new_reason))
     else:
-        samples = detail_samples(read_json(plan), column)
+        rows = read_json(plan)
+        samples = detail_samples(rows, column)
         available = {row["url"] for row in read_listing(args.data_dir, listing, column)}
         if any(sample["url"] not in available for sample in samples):
             parser.error("A detail URL is absent from the archived listing")
+        existing, bodies = known_pages([read_json(path) for path in (args.existing or CURRENT_MANIFESTS)])
+        for row in rows:
+            if row["decision"] == "review" and row["url"] not in bodies:
+                parser.error("The reviewed URL is not an existing body")
+            if row["decision"] == "fetch" and row["url"] in existing:
+                parser.error("A new detail URL is already registered; choose an explicit review instead")
         # 先占用收据文件；即使中断，也不会用同一记录路径悄悄重跑请求。
         with captures.open("x", encoding="utf-8", newline="\n") as stream:
             receipts = []

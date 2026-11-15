@@ -27,6 +27,8 @@ def main():
     parser.add_argument("--library-holiday", action="store_true", help="include the frozen holiday date boundary questions")
     parser.add_argument("--school-calendar", type=Path, help="exercise the frozen school calendar suite")
     parser.add_argument("--school-calendar-boundary", action="store_true", help="exercise the calendar boundary suite")
+    parser.add_argument("--extra-manifest", type=Path, nargs=2, action="append", default=[],
+                        metavar=("PAGES", "CAPTURES"), help="include an additional offline archive in citation checks")
     parser.add_argument("--baseline-package", type=Path, help="parent directory of the trusted historical swpurag package")
     args = parser.parse_args()
     if not (args.db or Path("data/corpus.sqlite3")).is_file():
@@ -68,7 +70,7 @@ def main():
     if args.only and set(args.only) - set(allowed):
         parser.error("choose question IDs from " + ", ".join(allowed))
     questions = {row["id"]: row["question"] for row in questions}
-    archive = ArchiveCheck(Path("data"), extra_manifests=manifests)
+    archive = ArchiveCheck(Path("data"), extra_manifests=[*manifests, *args.extra_manifest])
     cli = [sys.executable, "-B", "-m", "swpurag"]
     if args.baseline_package:
         directory = args.baseline_package.resolve()

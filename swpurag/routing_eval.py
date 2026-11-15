@@ -178,6 +178,8 @@ def main():
     parser.add_argument("--school-calendar", type=Path, help="include the frozen school calendar questions and archive")
     parser.add_argument("--school-calendar-boundary", action="store_true", help="include the frozen calendar boundary suite")
     parser.add_argument("--library-label-db", type=Path, help="validate new labels against this database when replaying the baseline")
+    parser.add_argument("--extra-manifest", type=Path, nargs=2, action="append", default=[],
+                        metavar=("PAGES", "CAPTURES"), help="include an additional offline archive in citation checks")
     args = parser.parse_args()
     if args.expansion and not (args.boundary and args.discovery):
         parser.error("expansion replay requires --boundary and --discovery")
@@ -232,6 +234,7 @@ def main():
                 parser.error("school calendar boundary file differs from the frozen questions")
             school_boundary = read_json(path)
         manifests.append((directory / "pages.json", directory / "captures.json"))
+    manifests.extend(args.extra_manifest)
     archive = ArchiveCheck(Path("data"), extra_manifests=manifests) if manifests else None
     expansion, overlay = (), None
     if args.expansion:

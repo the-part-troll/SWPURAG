@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://lib.swpu.edu.cn/1849.8080/noticex/20261019.html",
+    "fetched_at": "2026-11-15T13:02:42+08:00",
+    "final_url": "https://lib.swpu.edu.cn/1849.8080/noticex/20261019.html",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": "utf-8",
+    "raw_sha256": "3b8bd6329b4fab91e9ca6f3c0c8f7f87f67ebc7be12e6eb137f8489e77136eb9",
+    "raw_path": "raw/3b8bd6329b4fab91e9ca6f3c0c8f7f87f67ebc7be12e6eb137f8489e77136eb9.html"
+  },
+  {
+    "url": "https://lib.swpu.edu.cn/1849.8080/noticex/20250922.html",
+    "fetched_at": "2026-11-15T13:02:43+08:00",
+    "final_url": "https://lib.swpu.edu.cn/1849.8080/noticex/20250922.html",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": "utf-8",
+    "raw_sha256": "55815352f61c5d4fe9308afa9085dd3c78f2d4fcf6601b3c16b8e0d73c77a6a8",
+    "raw_path": "raw/55815352f61c5d4fe9308afa9085dd3c78f2d4fcf6601b3c16b8e0d73c77a6a8.html"
+  }
+]

@@ -36,7 +36,7 @@ $env:PYTHONIOENCODING = 'utf-8'
 $records = Join-Path 'data/local' ('library-discovery-plan-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
 New-Item -ItemType Directory -Path $records
 Copy-Item samples/library-discovery/listing.json (Join-Path $records 'listing.json')
-python -B -m swpurag.discover plan --column library --records $records
+python -B -m swpurag.discover plan --column library --records $records --existing samples/pages.json
 Get-FileHash samples/library-discovery/plan.json, (Join-Path $records 'plan.json')
 ```
 

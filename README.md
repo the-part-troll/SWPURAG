@@ -67,6 +67,8 @@ python -B -m swpurag serve --port 8765
 
 校级放假与调休的候选库导入、独立验收和浏览器合问实测见 [校级放假与调休试点](reports/school-calendar-pilot.md)。
 
+资料更新的采前去重、同 URL 版本验证和 110 题复跑见 [图书馆资料更新试验](reports/library-update.md)。
+
 ## 工作区
 
 | 位置 | 用途 |

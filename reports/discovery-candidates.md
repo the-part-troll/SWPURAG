@@ -30,7 +30,7 @@ $env:PYTHONIOENCODING = 'utf-8'
 $records = 'data/local/discovery-plan-replay'
 New-Item -ItemType Directory $records | Out-Null
 Copy-Item -LiteralPath samples/discovery/listing.json -Destination $records
-python -B -m swpurag.discover plan --records $records
+python -B -m swpurag.discover plan --records $records --existing samples/pages.json
 Get-FileHash -Algorithm SHA256 samples/discovery/plan.json,"$records/plan.json"
 ```
 
