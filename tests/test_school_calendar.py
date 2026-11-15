@@ -1,5 +1,6 @@
 """Check archived school calendar boundaries and separation from library evidence."""
 
+from datetime import date
 from pathlib import Path
 import unittest
 from unittest.mock import patch
@@ -7,6 +8,7 @@ from unittest.mock import patch
 from swpurag.answer import answer_question, prepare_retrieval
 from swpurag.evaluate import read_json
 from swpurag.ingest import import_capture
+from swpurag.library_scope import _query_date
 from swpurag.store import Store
 from swpurag.topics import topic_questions
 
@@ -39,6 +41,29 @@ class SchoolCalendarTest(unittest.TestCase):
                                  [("school_calendar", 4), ("library", 2)])
         questions = topic_questions("2026年国庆哪两天调休上课，另外10月4日成都一期图书馆开门吗？")
         self.assertNotIn("10月4日", questions["school_calendar"])
+
+    def test_unpunctuated_mix_keeps_two_topics_but_holiday_condition_does_not(self):
+        mixed = "2026 年 10 月 4 日学校还放假吗成都一期图书馆开门吗"
+        evidence, questions, _ = prepare_retrieval(self.store, mixed)
+        self.assertEqual(list(questions), ["school_calendar", "library"])
+        self.assertEqual([row["evidence_topic"] for row in evidence], list(questions))
+        _, questions, scope = prepare_retrieval(self.store, "学校放假时，成都一期图书馆开门吗")
+        self.assertEqual(list(questions), ["library"])
+        self.assertTrue(scope["library"]["clarification"])
+
+    def test_same_calendar_day_inherits_month_and_day_but_respects_last_year(self):
+        question = "2026 年 10 月 4 日学校还放假吗？去年同一天成都一期图书馆开门吗？"
+        library = topic_questions(question)["library"]
+        self.assertEqual(_query_date(library, date(2026, 11, 15)), ("2025-10-04", "relative", None))
+        uncertain = "2026 年国庆学校放哪几天假？去年同一天成都一期图书馆开门吗？"
+        evidence, _, scope = prepare_retrieval(self.store, uncertain)
+        self.assertTrue(scope["library"]["clarification"])
+        self.assertEqual([row["evidence_topic"] for row in evidence], ["school_calendar"])
+
+    def test_compare_years_cites_only_the_available_year(self):
+        evidence, _, scope = prepare_retrieval(self.store, "2025 和 2026 年国庆各放几天")
+        self.assertEqual([row["locator"]["calendar_scope"]["year"] for row in evidence], [2026])
+        self.assertIn("2025 年国庆节", scope["school_calendar"]["unsupported"][0])
 
     def test_class_schedule_gap_retains_cited_school_arrangement(self):
         reply = {"status": "answered", "follow_up": "", "claims": [{

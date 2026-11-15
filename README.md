@@ -1,6 +1,6 @@
 # 西南石油大学官网 RAG
 
-2026-11-12 建立。同一问答入口支持西南石油大学 **2027 年普通硕士招生**和**成都校区图书馆服务**。默认库有 **17 篇文档、819 个正文块**，包含两份四川网报资料、两份招生目录 PDF 和七份图书馆官网原件。校级放假与调休使用独立候选库验收。校情、公告和教师简介可用通用检索查询。
+2026-11-12 建立。同一问答入口支持西南石油大学 **2027 年普通硕士招生**、**成都校区图书馆服务**与**校级放假与调休**。默认库有 **18 篇文档、821 个正文块**，包括校级放假通知 44668 的两段假期和调休上课条款。校情、公告和教师简介可用通用检索查询。
 
 ## 环境配置
 
@@ -61,7 +61,7 @@ python -B -m swpurag serve --port 8765
 
 15 篇独立验证库的分段适用范围、个人审核答复和前后对照见 [扩库验收报告](reports/expansion-acceptance.md)。
 
-当前 17 篇默认库的验收、切换、回滚及三类浏览器实测见 [图书馆假期日期修订与切换](reports/library-holiday-promotion.md)。前次纳入四川网报资料的记录见 [15 篇默认库更新](reports/default-corpus-promotion.md)。
+当前 18 篇默认库的验收、实测及回滚见 [校历问答边界验收与切换](reports/school-calendar-promotion.md)。此前的扩库记录见 [图书馆假期日期修订与切换](reports/library-holiday-promotion.md) 与 [15 篇默认库更新](reports/default-corpus-promotion.md)。
 
 图书馆栏目采集、离线导入和问答对照见 [图书馆栏目试点报告](reports/library-discovery-validation.md)。
 
@@ -108,7 +108,7 @@ python -B -m swpurag serve --port 8765
 
 ## 运行方式
 
-在已激活 `SWPU_RAG` 的终端进入项目目录。从空库离线重建时，依次导入 13 份基础原件、两份四川网报归档和两份图书馆通知，共 17 篇、819 个正文块。`import` 从随项目保留的原件读取数据。校级放假通知单独归档，作为图书馆公告日期标注的依据。已有默认库可直接查询。空库重建生成本次导入的记录，切换时保留的 29 条旧记录可从备份回查。[日期标注出处](samples/library-discovery/holiday-calendar-provenance.json) · [默认库切换记录](reports/library-holiday-promotion.md)
+在已激活 `SWPU_RAG` 的终端进入项目目录。从空库离线重建时，依次导入 13 份基础原件、两份四川网报归档、两份图书馆通知和一份校级放假通知，共 18 篇、821 个正文块。`import` 从随项目保留的原件读取数据。已有默认库可直接查询。空库重建会生成 18 条本次导入记录。默认库切换保留了此前 31 条导入记录，当前共有 32 条。[日期标注出处](samples/library-discovery/holiday-calendar-provenance.json) · [默认库切换记录](reports/school-calendar-promotion.md)
 
 ```powershell
 Set-Location 'P:\SWPURAG'
@@ -116,6 +116,7 @@ $env:PYTHONIOENCODING = 'utf-8'
 python -B -m swpurag import --manifest samples/pages.json --captures samples/captures.json
 python -B -m swpurag import --manifest samples/discovery/pages.json --captures samples/discovery/captures.json
 python -B -m swpurag import --manifest samples/library-discovery/pages.json --captures samples/library-discovery/captures.json
+python -B -m swpurag import --manifest samples/school-calendar/pages.json --captures samples/school-calendar/captures.json
 ```
 
 ```powershell

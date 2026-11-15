@@ -12,12 +12,15 @@ from .store import Store
 
 DISCOVERY = Path("samples/discovery")
 LIBRARY_DISCOVERY = Path("samples/library-discovery")
+SCHOOL_CALENDAR = Path("samples/school-calendar")
 DEFAULT_REFERENCE = Path("reports/expansion-after.jsonl")
 LIBRARY_REFERENCE = Path("reports/library-discovery-after.jsonl")
+SCHOOL_REFERENCE = Path("reports/school-calendar-after.jsonl")
 TABLES = ("sources", "documents", "versions", "chunks", "attempts")
 OLD_COUNTS = {"sources": 8, "documents": 13, "versions": 13, "chunks": 747, "attempts": 27}
 PROMOTED_COUNTS = {"sources": 8, "documents": 15, "versions": 15, "chunks": 813, "attempts": 29}
 LIBRARY_COUNTS = {"sources": 8, "documents": 17, "versions": 17, "chunks": 819, "attempts": 31}
+SCHOOL_COUNTS = {"sources": 8, "documents": 18, "versions": 18, "chunks": 821, "attempts": 32}
 
 
 def require(condition, message):
@@ -44,7 +47,7 @@ def current_corpus(db):
             for row in store.current_chunks()}
 
 
-def check_databases(backup, candidate, validation=None, *, library=False):
+def check_databases(backup, candidate, validation=None, *, library=False, school_calendar=False):
     databases = [("backup", backup), ("candidate", candidate)]
     if validation is not None:
         databases.append(("validation", validation))
@@ -56,7 +59,14 @@ def check_databases(backup, candidate, validation=None, *, library=False):
 
     old = {table: rows_by_id(backup, table) for table in TABLES}
     new = {table: rows_by_id(candidate, table) for table in TABLES}
-    old_counts, new_counts = (PROMOTED_COUNTS, LIBRARY_COUNTS) if library else (OLD_COUNTS, PROMOTED_COUNTS)
+    archive_dirs = [DISCOVERY]
+    old_counts, new_counts = OLD_COUNTS, PROMOTED_COUNTS
+    if library or school_calendar:
+        archive_dirs.append(LIBRARY_DISCOVERY)
+        old_counts, new_counts = PROMOTED_COUNTS, LIBRARY_COUNTS
+    if school_calendar:
+        archive_dirs.append(SCHOOL_CALENDAR)
+        old_counts, new_counts = LIBRARY_COUNTS, SCHOOL_COUNTS
     require({table: len(rows) for table, rows in old.items()} == old_counts,
             "Backup is not the expected pre-promotion corpus")
     require({table: len(rows) for table, rows in new.items()} == new_counts,
@@ -65,12 +75,12 @@ def check_databases(backup, candidate, validation=None, *, library=False):
         require(all(new[table].get(key) == row for key, row in rows.items()),
                 f"Candidate changed an existing {table} row")
 
-    additions_dir = LIBRARY_DISCOVERY if library else DISCOVERY
+    additions_dir = archive_dirs[-1]
     expected_urls = {page["url"] for page in read_json(additions_dir / "pages.json")}
     receipts = {row["url"]: row for row in read_json(additions_dir / "captures.json")}
     additions = [row for key, row in new["attempts"].items() if key not in old["attempts"]]
     require({row["url"] for row in additions} == expected_urls,
-            "The added attempts do not correspond to both archived notices")
+            "The added attempts do not correspond to the chosen archived notices")
     documents = {row["url"]: row for row in new["documents"].values()}
     for row in additions:
         url = row["url"]
@@ -89,10 +99,10 @@ def check_databases(backup, candidate, validation=None, *, library=False):
         require(current.keys() == reference.keys(), "Candidate and validation current block positions differ")
         for key, row in current.items():
             require(row == reference[key], f"Candidate and validation corpus differ at {key}")
-    if library:
+    if library or school_calendar:
         # 按已修订清单重解析原件，连同日期元数据核对每个当前正文块。
         archive = ArchiveCheck(Path("data"), extra_manifests=[(root / "pages.json", root / "captures.json")
-                                                            for root in (DISCOVERY, LIBRARY_DISCOVERY)])
+                                                            for root in archive_dirs])
         for key, row in current.items():
             require(archive.verify(row), f"Candidate block differs from the archived source at {key}")
     return {**new_counts, "preserved_attempts": len(old["attempts"]),
@@ -116,10 +126,12 @@ def ranks_as_positions(row, ranks):
     return {by_rank[rank] for rank in ranks}
 
 
-def check_results(results, reference, *, library=False):
-    actual = read_results(results, 94 if library else 82)
-    expected = read_results(reference, 90 if library else 82)
-    holiday = {key: actual.pop(key) for key in list(actual) if key[0] == "library-holiday"}
+def check_results(results, reference, *, library=False, school_calendar=False):
+    labels = read_json(SCHOOL_CALENDAR / "boundary-acceptance.json") if school_calendar else []
+    actual = read_results(results, 102 + len(labels) if school_calendar else 94 if library else 82)
+    expected = read_results(reference, 102 if school_calendar else 90 if library else 82)
+    holiday = {key: actual.pop(key) for key in list(actual) if library and key[0] == "library-holiday"}
+    school = {key[1]: actual.pop(key) for key in list(actual) if key[0] == "school-calendar-boundary"}
     require(actual.keys() == expected.keys(), "Candidate questions differ from the accepted freeze")
     order_changes = 0
     scored = 0
@@ -166,6 +178,28 @@ def check_results(results, reference, *, library=False):
                     f"Holiday date scope or evidence failed for {key}")
         summary.update(established_complete=61, established_scored=62, library_complete=7, library_scored=7,
                        holiday_boundaries_passed=len(holiday))
+    if school_calendar:
+        require(school.keys() == {label["id"] for label in labels}, "Calendar boundary question IDs differ")
+        for label in labels:
+            row = school[label["id"]]
+            expected_status = {"evidence": "evidence_available"}.get(label["expected_status"], label["expected_status"])
+            require(row["question"] == label["question"] and row["method"] == "lexical"
+                    and len(row["top5"]) <= 5 and row["archived_top5_verified"]
+                    and all(row["required_group_ranks"]) and not row["wrong_scope_ranks"]
+                    and not any(row["wrong_scope_candidate_counts"])
+                    and set(row["routed_questions"]) == set(label["expected_topics"])
+                    and row["retrieval_status"] == expected_status,
+                    f"Calendar boundary routing or evidence failed for {label['id']}")
+            if "expected_topic_statuses" in label:
+                require(row["topic_statuses"] == label["expected_topic_statuses"],
+                        f"Calendar boundary topic states differ for {label['id']}")
+            for topic, day in label.get("expected_scope_dates", {}).items():
+                require(row["scopes"][topic].get("date") == day,
+                        f"Calendar boundary date differs for {label['id']} / {topic}")
+            if "expected_hours_schedule" in label:
+                require(row["scopes"]["library"].get("hours_schedule") == label["expected_hours_schedule"],
+                        f"Calendar boundary library schedule differs for {label['id']}")
+        summary["calendar_boundaries_passed"] = len(school)
     return summary
 
 
@@ -176,20 +210,24 @@ def main():
     parser.add_argument("--validation", type=Path)
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--reference", type=Path)
-    parser.add_argument("--library-holiday", action="store_true", help="verify the 15-to-17 library promotion")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--library-holiday", action="store_true", help="verify the 15-to-17 library promotion")
+    mode.add_argument("--school-calendar", action="store_true", help="verify the 17-to-18 school calendar promotion")
     args = parser.parse_args()
-    if not args.library_holiday and not args.validation:
+    if not (args.library_holiday or args.school_calendar or args.validation):
         parser.error("the admissions promotion requires --validation")
-    reference = args.reference or (LIBRARY_REFERENCE if args.library_holiday else DEFAULT_REFERENCE)
+    reference = args.reference or (SCHOOL_REFERENCE if args.school_calendar else
+                                   LIBRARY_REFERENCE if args.library_holiday else DEFAULT_REFERENCE)
+    rubric = dict(library=args.library_holiday, school_calendar=args.school_calendar)
     try:
         with (closing(open_readonly(args.backup)) as backup,
               closing(open_readonly(args.candidate)) as candidate):
             if args.validation:
                 with closing(open_readonly(args.validation)) as validation:
-                    contents = check_databases(backup, candidate, validation, library=args.library_holiday)
+                    contents = check_databases(backup, candidate, validation, **rubric)
             else:
-                contents = check_databases(backup, candidate, library=args.library_holiday)
-        retrieval = check_results(args.results, reference, library=args.library_holiday)
+                contents = check_databases(backup, candidate, **rubric)
+        retrieval = check_results(args.results, reference, **rubric)
     except (OSError, sqlite3.Error, KeyError, ValueError) as error:
         parser.exit(1, f"Promotion check failed: {error}\n")
     print(json.dumps({"database": contents, "retrieval": retrieval}, ensure_ascii=False, indent=2))

@@ -26,13 +26,15 @@ _EXTENDED_HOURS = re.compile(
     r"延时|延长|延后(?:闭馆|关门)|多开(?:一会|一阵|多久|多少)|"
     rf"比(?:{_REGULAR_WORDS})(?:关得|开得|待得|更)?晚"
 )
-_UNRESOLVED_PERIOD = re.compile(r"暑假|暑期|寒假|寒假期间|节假日|法定假日|节日期间|这几天|最近几天|下(?:一)?周|本周")
+_UNRESOLVED_PERIOD = re.compile(r"暑假|暑期|寒假|节假日|法定假日|节日期间|放假(?:时|期间)|这几天|最近几天|下(?:一)?周|本周")
 _FULL_DATE = re.compile(r"(?<!\d)(\d{4})(?:\s*年\s*|[-/.])(\d{1,2})(?:\s*月\s*|[-/.])(\d{1,2})(?:\s*[日号])?(?!\d)")
 _MONTH_DAY = re.compile(r"(?<!\d)(\d{1,2})\s*月\s*(\d{1,2})\s*[日号]?")
 _RELATIVE = {"前天": -2, "昨天": -1, "昨晚": -1, "今天": 0, "今晚": 0, "今日": 0,
              "现在": 0, "此刻": 0, "明天": 1, "明晚": 1, "后天": 2}
 _RELATIVE_DATE = re.compile("|".join(_RELATIVE))
 _YEAR = re.compile(r"(?<!\d)(\d{4})\s*年(?!度)")
+_RELATIVE_YEAR = {"前年": -2, "去年": -1, "今年": 0, "明年": 1, "后年": 2}
+_RELATIVE_YEAR_WORD = re.compile("|".join(_RELATIVE_YEAR))
 _HOLIDAY_RETURN = re.compile(r"寒假|暑假|暑期|假期|顺延|延期|超期|还书日")
 _RETURN_CONTEXT = re.compile(r"归还|还书|超期|到期|应还|该还")
 _RETURN_SUBQUESTION_BREAK = re.compile(
@@ -89,8 +91,19 @@ def _query_date(question, today):
     try:
         if full:
             return date(*map(int, full[0].groups())).isoformat(), "explicit", None
+        years = {int(year) for year in _YEAR.findall(remaining)}
+        relative_years = {today.year + _RELATIVE_YEAR[word] for word in _RELATIVE_YEAR_WORD.findall(remaining)}
+        if len(years | relative_years) > 1:
+            return None, None, "请指定要查询的一个年份和日期。"
         if partial:
-            return date(today.year, *map(int, partial[0].groups())).isoformat(), "assumed_year", None
+            day = date(next(iter(years | relative_years), today.year), *map(int, partial[0].groups()))
+            source = "explicit" if years else "relative" if relative_years else "assumed_year"
+            return day.isoformat(), source, None
+        if years or relative_years:
+            if relative:
+                day = today + timedelta(days=next(iter(relative)))
+                return day.replace(year=next(iter(years | relative_years))).isoformat(), "relative", None
+            return None, None, "请补充要查询的图书馆开放日期（月、日）。"
     except ValueError:
         return None, None, "请提供有效的日期。"
     if relative:
@@ -102,7 +115,9 @@ def _query_date(question, today):
 
 def regular_hours_question(question):
     """Keep the services and clock question when only regular hours are supported."""
-    return _RELATIVE_DATE.sub("", _MONTH_DAY.sub("", _FULL_DATE.sub("", _search_text(question)))).strip()
+    question = _FULL_DATE.sub("", _search_text(question))
+    question = _RELATIVE_YEAR_WORD.sub("", _YEAR.sub("", question))
+    return _RELATIVE_DATE.sub("", _MONTH_DAY.sub("", question)).strip()
 
 
 def _return_date_role(before, after):

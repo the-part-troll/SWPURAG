@@ -31,11 +31,12 @@ EXPANSION_NEGATIVES_SHA256 = "ef95fa39d175a48f882cdefedb2b7a533076aea827c26364d9
 LIBRARY_DISCOVERY_SHA256 = "78c3b5c65aece48912f306b7236f5679b4dbf0149f3ac293f94f01d5b4daaab4"
 LIBRARY_HOLIDAY_SHA256 = "b75a2bb4a6e38776fb021e333631c8d5d632aa8dcffd24aa91f4279cbf81d88f"
 SCHOOL_CALENDAR_SHA256 = "ad03c248158d1d42bfe6bed6acc174aedba751c9e053aa4128d8bbbe5c81edaa"
+SCHOOL_BOUNDARY_SHA256 = "d4fcd239119d57c7758716a6c79820e3ed899dc0b4ee6f30b7aca084c1d55b72"
 
 
 def load_baseline(path):
     # 按依赖顺序在内存加载历史源码，也兼容只含路由、图书馆和回答模块的旧快照。
-    names = [name for name in ("retrieval", "catalog_scope") if (path / f"{name}.py").is_file()]
+    names = [name for name in ("retrieval", "catalog_scope", "calendar_scope") if (path / f"{name}.py").is_file()]
     names.extend(("topics", "library_scope", "answer"))
     modules = {f"swpurag.{name}": ModuleType(f"swpurag.{name}") for name in names}
     with patch.dict(sys.modules, modules):
@@ -48,7 +49,7 @@ def load_baseline(path):
 
 def run(store, output, acceptance, prepare=prepare_retrieval, *, boundary=(), discovery=(),
         expansion=(), negative_overlay=None, archive=None, library=(), library_label_store=None,
-        holiday=(), school_calendar=()):
+        holiday=(), school_calendar=(), school_boundary=()):
     rows = list(store.current_chunks())
     if archive is None and (store.stats()["documents"], len(rows)) != (13, 747):
         raise ValueError("The routing comparison requires the original 13 documents and 747 blocks")
@@ -68,7 +69,7 @@ def run(store, output, acceptance, prepare=prepare_retrieval, *, boundary=(), di
         validate_labels(discovery, rows, samples, archive, size=(6, 8))
     if expansion:
         validate_labels(expansion, rows, samples, archive, size=(4, 6))
-    if library or holiday or school_calendar:
+    if library or holiday or school_calendar or school_boundary:
         # 新公告在基线库中缺失，仍以候选库和归档原件核验同一套冻结标注。
         label_rows = list(library_label_store.current_chunks()) if library_label_store else rows
     if library:
@@ -77,13 +78,16 @@ def run(store, output, acceptance, prepare=prepare_retrieval, *, boundary=(), di
         validate_labels(holiday, label_rows, samples, archive, size=(4, 4))
     if school_calendar:
         validate_labels(school_calendar, label_rows, samples, archive, size=(6, 8))
+    if school_boundary:
+        validate_labels(school_boundary, label_rows, samples, archive, size=(6, 8))
     suite_by_id = {q["id"]: suite for suite, dataset in
                    (("routing-acceptance", acceptance), ("boundary-acceptance", boundary),
                     ("discovery-acceptance", discovery), ("expansion-acceptance", expansion),
                     ("library-discovery", library), ("library-holiday", holiday),
-                    ("school-calendar", school_calendar)) for q in dataset}
+                    ("school-calendar", school_calendar), ("school-calendar-boundary", school_boundary))
+                   for q in dataset}
     questions = frozen + old + acceptance + list(boundary) + list(discovery) + list(expansion)
-    questions += list(library) + list(holiday) + list(school_calendar)
+    questions += list(library) + list(holiday) + list(school_calendar) + list(school_boundary)
     negative_overlay = negative_overlay or {}
     if set(negative_overlay) - {q["id"] for q in questions}:
         raise ValueError("Wrong-scope overlay refers to an unknown question")
@@ -105,6 +109,10 @@ def run(store, output, acceptance, prepare=prepare_retrieval, *, boundary=(), di
             result["expected_answer_status"] = q["expected_answer_status"]
         if "expected_hours_schedule" in q:
             result["expected_hours_schedule"] = q["expected_hours_schedule"]
+        if "expected_topic_statuses" in q:
+            result["expected_topic_statuses"] = q["expected_topic_statuses"]
+        if "expected_scope_dates" in q:
+            result["expected_scope_dates"] = q["expected_scope_dates"]
         if "wrong_scope" in q:
             candidate_ids = {key for batch in trace["batches"] for key in batch["candidate_ids"]}
             result["wrong_scope_candidate_counts"] = [sum(locate(rows_by_id[key], spec, samples)
@@ -168,14 +176,15 @@ def main():
     parser.add_argument("--library-discovery", type=Path, help="library notice manifests and frozen questions")
     parser.add_argument("--library-holiday", action="store_true", help="include the frozen holiday date boundary set")
     parser.add_argument("--school-calendar", type=Path, help="include the frozen school calendar questions and archive")
+    parser.add_argument("--school-calendar-boundary", action="store_true", help="include the frozen calendar boundary suite")
     parser.add_argument("--library-label-db", type=Path, help="validate new labels against this database when replaying the baseline")
     args = parser.parse_args()
     if args.expansion and not (args.boundary and args.discovery):
         parser.error("expansion replay requires --boundary and --discovery")
     if args.library_holiday and not args.library_discovery:
         parser.error("holiday replay requires --library-discovery")
-    if args.discovery and args.db.resolve() == Path("data/corpus.sqlite3").resolve():
-        parser.error("the discovery suite requires --db for an isolated validation database")
+    if args.school_calendar_boundary and not args.school_calendar:
+        parser.error("calendar boundary replay requires --school-calendar")
     if args.library_label_db and not ((args.library_discovery or args.school_calendar) and args.library_label_db.is_file()):
         parser.error("--library-label-db requires a library or school-calendar suite and an existing database")
     if not args.db.is_file():
@@ -198,7 +207,7 @@ def main():
             parser.error("discovery file differs from the frozen questions")
         discovery = read_json(DISCOVERY)
     manifests = list(DISCOVERY_MANIFESTS) if args.discovery else []
-    library, holiday, school_calendar = (), (), ()
+    library, holiday, school_calendar, school_boundary = (), (), (), ()
     if args.library_discovery:
         directory = args.library_discovery
         path = directory / "acceptance.json"
@@ -217,6 +226,11 @@ def main():
         if hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() != SCHOOL_CALENDAR_SHA256:
             parser.error("school calendar file differs from the frozen questions")
         school_calendar = read_json(path)
+        if args.school_calendar_boundary:
+            path = directory / "boundary-acceptance.json"
+            if hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() != SCHOOL_BOUNDARY_SHA256:
+                parser.error("school calendar boundary file differs from the frozen questions")
+            school_boundary = read_json(path)
         manifests.append((directory / "pages.json", directory / "captures.json"))
     archive = ArchiveCheck(Path("data"), extra_manifests=manifests) if manifests else None
     expansion, overlay = (), None
@@ -232,7 +246,8 @@ def main():
         with args.output.open("x", encoding="utf-8") as output:
             run(store, output, acceptance, prepare, boundary=boundary, discovery=discovery,
                 expansion=expansion, negative_overlay=overlay, archive=archive, library=library,
-                library_label_store=library_label_store, holiday=holiday, school_calendar=school_calendar)
+                library_label_store=library_label_store, holiday=holiday, school_calendar=school_calendar,
+                school_boundary=school_boundary)
     print("Saved", args.output)
 
 

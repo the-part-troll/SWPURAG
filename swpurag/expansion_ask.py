@@ -11,7 +11,8 @@ from pathlib import Path
 from .evaluate import ArchiveCheck, read_json
 from .hybrid_eval import read_sets
 from .routing_eval import (DISCOVERY, DISCOVERY_MANIFESTS, EXPANSION, EXPANSION_SHA256,
-                           LIBRARY_DISCOVERY_SHA256, LIBRARY_HOLIDAY_SHA256, SCHOOL_CALENDAR_SHA256)
+                           LIBRARY_DISCOVERY_SHA256, LIBRARY_HOLIDAY_SHA256, SCHOOL_BOUNDARY_SHA256,
+                           SCHOOL_CALENDAR_SHA256)
 
 
 QUESTION_IDS = ("A1", "A2", "N05", "N06", "N07", "E04", "Q6", "N04")
@@ -25,19 +26,25 @@ def main():
     parser.add_argument("--library-discovery", type=Path, help="use the frozen library questions and archive manifests")
     parser.add_argument("--library-holiday", action="store_true", help="include the frozen holiday date boundary questions")
     parser.add_argument("--school-calendar", type=Path, help="exercise the frozen school calendar suite")
+    parser.add_argument("--school-calendar-boundary", action="store_true", help="exercise the calendar boundary suite")
     parser.add_argument("--baseline-package", type=Path, help="parent directory of the trusted historical swpurag package")
     args = parser.parse_args()
     if not (args.db or Path("data/corpus.sqlite3")).is_file():
         parser.error("the evaluation database does not exist")
     if args.library_holiday and not args.library_discovery:
         parser.error("holiday evaluation requires --library-discovery")
+    if args.school_calendar_boundary and not args.school_calendar:
+        parser.error("calendar boundary evaluation requires --school-calendar")
     manifests = list(DISCOVERY_MANIFESTS)
     if args.library_discovery:
         directory = args.library_discovery
         manifests.append((directory / "pages.json", directory / "captures.json"))
     if args.school_calendar:
         directory = args.school_calendar
-        path, digest = directory / "acceptance.json", SCHOOL_CALENDAR_SHA256
+        if args.school_calendar_boundary:
+            path, digest = directory / "boundary-acceptance.json", SCHOOL_BOUNDARY_SHA256
+        else:
+            path, digest = directory / "acceptance.json", SCHOOL_CALENDAR_SHA256
         manifests.append((directory / "pages.json", directory / "captures.json"))
         questions = read_json(path)
         allowed = tuple(row["id"] for row in questions)

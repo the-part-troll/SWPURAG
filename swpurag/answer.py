@@ -62,7 +62,8 @@ PDF 专业目录每条证据对应表格中的具体方向行。专业代码、�
 LIBRARY_PROMPT = """
 图书馆问题只使用图书馆证据。区分校区、馆舍、服务类型和读者类别。证据的适用范围在
 library_scope 元数据中，发布日期不等于适用日期。临时开放只用于所标馆舍和含首尾的日期，
-晚间延长只说明晚间截止时间，不能据此推断借还窗口同步延长。常规开放须说明假日或临时调整
+晚间延长只说明晚间截止时间，不能据此推断借还窗口同步延长。问及截止钟点能否入馆时，
+给出截止钟点并说明公告未明确最后入馆时间。常规开放须说明假日或临时调整
 以通知为准。公告只列某馆时不能推断其他馆开馆或闭馆。借期和续借次数必须匹配读者类别。
 同时问次数和操作时，各自引用读者规则和操作指南。有 loan_dates 时，以原到期日核对延期的
 适用区间，以计划归还日核对公告中的截止日期。写明所问日期是否落在免超期时段，引用公告，
@@ -75,10 +76,13 @@ return_policy.kind 为 carryover 时，原到期日在边界之前且指定日�
 CALENDAR_PROMPT = """
 只回答西南石油大学校级放假与调休上课安排。calendar_scope 标明每段的年份、节日、含首尾
 的放假区间和公告列出的调整上课日期。分别保留适用的节日、年份与日期。假期的起止和上课
-日期应各自引用原句。若问某日是否仍在指定假期，按该假期起止直接判断。原文括注的星期
+日期应各自引用原句。若只问假期起止、天数或某日是否仍在指定假期，按该假期起止直接回答，
+省略无关的上课日期。原文括注的星期
 指日期对应的星期，不能据此判断补哪一天的课。学校通用安排不能证实个别学院、班级或校区
-没有例外。query_scope.unsupported 有说明时，先回答有证据的校级部分，具体课表、学院例外
-和其他缺口由系统另行提示。没有原文支持的结论不要写进 claims。"""
+没有例外，也无法证实个人是否在某时段有课。涉及多个年份时，只报告各自有证据的年份，
+逐项标明年份、节日和天数。query_scope.unsupported 有说明时，先回答有证据的校级部分，
+具体课表、学院例外和缺少公告的年份由系统另行提示，不在 claims 重复说明缺口。
+没有原文支持的结论不要写进 claims。"""
 
 REVIEW_STATUS_QUESTION = "四川省2027年研考网上报名的审核结果显示待补充材料，这一公开状态是什么意思？"
 REVIEW_STATUS_PROMPT = """
@@ -410,6 +414,9 @@ def answer_calendar(question, scope, evidence):
         return {"status": "insufficient", "claims": [],
                 "follow_up": gaps or "本轮未找到适用的校级放假与调休通知。", "answer_origin": "scope_check"}
     prompt = SYSTEM_PROMPT.replace("2027 年普通硕士招生", "校级放假与调休", 1) + CALENDAR_PROMPT
+    if scope.get("personal_timetable") and scope.get("date"):
+        # 有据的子问是全校安排，个人时段是否有课由缺口提示说明。
+        question = f"{scope['date']} 的校级放假或上课安排是什么？"
     result = synthesize(question, evidence, prompt, query_scope=scope)
     if gaps and result["status"] != "unavailable":
         result.update(status="insufficient", follow_up=gaps)

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "T01",
+    "question": "2026 年 10 月 4 日学校还放假吗？去年同一天成都一期图书馆开门吗？",
+    "expected_topics": ["school_calendar", "library"],
+    "expected_status": "evidence",
+    "expected_answer_status": "answered",
+    "expected_topic_statuses": {"school_calendar": "evidence_available", "library": "evidence_available"},
+    "expected_scope_dates": {"school_calendar": "2026-10-04", "library": "2025-10-04"},
+    "expected_hours_schedule": {"成都总馆": "regular_fallback"},
+    "required": [
+      {"label": "2026 年国庆校级假期为 10 月 1–7 日", "alternatives": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 4}]},
+      {"label": "一期只有常规开放表可供参考", "alternatives": [{"sample": "library-chengdu-hours", "paragraph": 1}]}
+    ],
+    "wrong_scope": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 3}, {"sample": "library-chengdu-2026-autumn-holiday"}, {"sample": "library-chengdu-2026-autumn-extension"}, {"sample": "library-chengdu-2025-autumn-extension"}, {"sample": "library-chengdu-hours", "paragraph": 23}],
+    "notes": "2026 年当地运行时，馆舍子问继承月日并采用 2025 年。可列同馆常规开放时段，须明确无法用现有归档核实 2025 年 10 月 4 日当天是否开馆。"
+  },
+  {
+    "id": "T02",
+    "question": "2025 和 2026 年国庆各放几天",
+    "expected_topics": ["school_calendar"],
+    "expected_status": "insufficient",
+    "expected_answer_status": "insufficient",
+    "expected_topic_statuses": {"school_calendar": "insufficient"},
+    "required": [
+      {"label": "2026 年国庆放假调休 7 天", "alternatives": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 4}]}
+    ],
+    "wrong_scope": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 3}, {"sample": "library-chengdu-2026-autumn-holiday"}, {"sample": "library-chengdu-2025-autumn-extension"}],
+    "notes": "分别说明两年。2026 年给出 7 天并引用校级通知，2025 年指出缺少当年校级证据。"
+  },
+  {
+    "id": "T03",
+    "question": "2026 年 10 月 4 日学校还放假吗成都一期图书馆开门吗",
+    "expected_topics": ["school_calendar", "library"],
+    "expected_status": "evidence",
+    "expected_answer_status": "answered",
+    "expected_topic_statuses": {"school_calendar": "evidence_available", "library": "evidence_available"},
+    "expected_scope_dates": {"school_calendar": "2026-10-04", "library": "2026-10-04"},
+    "expected_hours_schedule": {"成都总馆": "regular_resume"},
+    "required": [
+      {"label": "学校 10 月 4 日仍在国庆假期", "alternatives": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 4}]},
+      {"label": "成都一期 10 月 4 日按公告正常开放", "alternatives": [{"sample": "library-chengdu-2026-autumn-holiday", "paragraph": 2}]}
+    ],
+    "wrong_scope": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 3}, {"sample": "library-chengdu-2026-autumn-extension"}, {"sample": "library-chengdu-2025-autumn-extension"}, {"sample": "library-chengdu-hours", "paragraph": 23}],
+    "notes": "没有标点或连词也能分出两个子问，题首日期适用于两问，分别引用学校和图书馆通知。"
+  },
+  {
+    "id": "T04",
+    "question": "学校放假时成都一期图书馆开门吗",
+    "expected_topics": ["library"],
+    "expected_status": "clarify",
+    "expected_answer_status": "clarify",
+    "expected_topic_statuses": {"library": "clarify"},
+    "required": [],
+    "wrong_scope": [{"sample": "school-calendar-2026-mid-autumn-national-day"}],
+    "notes": "学校放假是馆舍开放的时间条件，整句只问图书馆。具体哪天会改变答案，需追问馆舍开放日期。"
+  },
+  {
+    "id": "T05",
+    "question": "10 月 10 日我下午有课吗",
+    "expected_topics": ["school_calendar"],
+    "expected_status": "insufficient",
+    "expected_answer_status": "insufficient",
+    "expected_topic_statuses": {"school_calendar": "insufficient"},
+    "expected_scope_dates": {"school_calendar": "2026-10-10"},
+    "required": [
+      {"label": "校级通知规定 2026 年 10 月 10 日正常上课", "alternatives": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 4}]}
+    ],
+    "wrong_scope": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 3}, {"sample": "library-chengdu-2026-autumn-holiday"}],
+    "notes": "按 2026 年当地当前年份解释未写年份的日期。先引用校级安排，再明确无法从通知知道本人下午的课表。"
+  },
+  {
+    "id": "T06",
+    "question": "2027 年国庆学校怎么放",
+    "expected_topics": ["school_calendar"],
+    "expected_status": "insufficient",
+    "expected_answer_status": "insufficient",
+    "expected_topic_statuses": {"school_calendar": "insufficient"},
+    "required": [],
+    "wrong_scope": [{"sample": "school-calendar-2026-mid-autumn-national-day"}, {"sample": "library-chengdu-2026-autumn-holiday"}],
+    "notes": "进入校级主题，缺少 2027 年国庆校级通知。"
+  },
+  {
+    "id": "T07",
+    "question": "2026 年国庆学校放哪几天假？去年同一天成都一期图书馆开门吗？",
+    "expected_topics": ["school_calendar", "library"],
+    "expected_status": "clarify",
+    "expected_answer_status": "clarify",
+    "expected_topic_statuses": {"school_calendar": "evidence_available", "library": "clarify"},
+    "expected_scope_dates": {"library": null},
+    "required": [
+      {"label": "2026 年国庆校级假期为 10 月 1–7 日", "alternatives": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 4}]}
+    ],
+    "wrong_scope": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 3}, {"sample": "library-chengdu-2026-autumn-holiday"}, {"sample": "library-chengdu-hours"}, {"sample": "library-chengdu-2025-autumn-extension"}, {"sample": "library-chengdu-2026-autumn-extension"}],
+    "notes": "假期日期区间不足以给‘同一天’确定唯一月日。只澄清馆舍的具体日期，并保留带引用的校级答复。"
+  },
+  {
+    "id": "T08",
+    "question": "2026 年 10 月 4 日学校还放假吗？2025 年 11 月 10 日成都一期图书馆晚上 10 点半还开吗？",
+    "expected_topics": ["school_calendar", "library"],
+    "expected_status": "evidence",
+    "expected_answer_status": "answered",
+    "expected_topic_statuses": {"school_calendar": "evidence_available", "library": "evidence_available"},
+    "expected_scope_dates": {"school_calendar": "2026-10-04", "library": "2025-11-10"},
+    "required": [
+      {"label": "学校 2026 年 10 月 4 日仍在国庆假期", "alternatives": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 4}]},
+      {"label": "2025 年延时通知适用 11 月 10 日，开放至 22:30", "alternatives": [{"sample": "library-chengdu-2025-autumn-extension", "paragraph": 2}]}
+    ],
+    "wrong_scope": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 3}, {"sample": "library-chengdu-2026-autumn-holiday"}, {"sample": "library-chengdu-2026-autumn-extension"}, {"sample": "library-chengdu-hours"}],
+    "notes": "馆舍子问的明确年月日独立生效。回答延时至 22:30，原文没有 22:30 后继续开放的依据。"
+  }
+]

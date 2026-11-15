@@ -13,19 +13,26 @@ _HOLIDAYS = {
 }
 _HOLIDAY = re.compile("|".join(_HOLIDAYS))
 _YEAR = re.compile(r"(?<!\d)((?:19|20)\d{2})\s*年")
+_YEAR_LIST = re.compile(r"(?<!\d)(?:(?:19|20)\d{2}\s*年?\s*(?:和|及|与|、|,|/|还有)\s*)+(?:19|20)\d{2}\s*年")
 _FULL_DATE = re.compile(r"(?<!\d)((?:19|20)\d{2})(?:\s*年\s*|[-/.])(\d{1,2})(?:\s*月\s*|[-/.])(\d{1,2})\s*[日号]?(?!\d)")
 _MONTH_DAY = re.compile(r"(?<!\d)(\d{1,2})\s*月\s*(\d{1,2})\s*[日号]?(?!\d)")
 _RELATIVE = {"前天": -2, "昨天": -1, "今天": 0, "今日": 0, "明天": 1, "后天": 2}
 _CLASS = re.compile(r"调休|上课|上班|有(?:没有)?课|没课|补课|补班|课表|课程")
-_HOLIDAY_DATES = re.compile(r"放.{0,8}假|放(?:哪[几一]?|几)天|假期|休假|休几天|休哪几天|哪天开始休|休到几号|从哪天放到哪天")
+_HOLIDAY_DATES = re.compile(r"放.{0,8}假|怎么放|放(?:哪[几一]?|几)天|假期|休假|休几天|休哪几天|哪天开始休|休到几号|从哪天放到哪天")
 _MAKEUP_DATES = re.compile(r"补课|补班|调休.{0,12}(?:哪些|哪天|几号|哪几天|哪两个|周末|上课|上班)")
 _SCHEDULE = re.compile(r"课表|课程|补.{0,8}(?:的课|星期几|周几)|(?:具体|哪[一门些])[^？?。]{0,8}上什么课")
+_PERSONAL_CLASS = re.compile(
+    r"(?:我|本人|我们班|上午|下午|晚上|第[一二三四五六七八九十\d]+节)[^，。！？!?]{0,10}"
+    r"(?:有(?:没有)?课|没课|上(?:什么|哪门|哪节)?课)"
+)
 _COLLEGE = re.compile(r"学院|院系|专业|班级|年级|校区")
 
 
 def _query_dates(text, today):
     full = [date(*map(int, match.groups())) for match in _FULL_DATE.finditer(text)]
     years = {day.year for day in full} | {int(year) for year in _YEAR.findall(text)}
+    # 多个年份共用一个“年”时，每个年份都属于询问范围。
+    years.update(int(year) for group in _YEAR_LIST.findall(text) for year in re.findall(r"(?:19|20)\d{2}", group))
     default_year = next(iter(years)) if len(years) == 1 else today.year
     other = _FULL_DATE.sub(" ", text)
     partial = [date(default_year, *map(int, match.groups())) for match in _MONTH_DAY.finditer(other)]
@@ -45,11 +52,18 @@ def search_calendar(store, question, limit, *, ranker=None, trace=None, today=No
     except ValueError:
         scope["clarification"] = "请提供有效的公历日期。"
         return [], scope
-    if len(years) != 1:
+    if len(years) > 1 and (dates or len(holidays) != 1):
         scope["clarification"] = "请逐年查询，或说明各个假期分别对应哪一年。"
         return [], scope
-    scope.update(year=next(iter(years)), date=dates[0] if len(dates) == 1 else None, date_source=source)
+    scope.update(year=next(iter(years)) if len(years) == 1 else None,
+                 date=dates[0] if len(dates) == 1 else None, date_source=source)
+    if len(years) > 1:
+        # 只有一个节日且未另指定日历日期时，可逐年独立核对该节日。
+        scope["years"] = sorted(years)
     gaps = scope["unsupported"]
+    if _PERSONAL_CLASS.search(query):
+        scope["personal_timetable"] = True
+        gaps.append("只查到校级安排，缺少个人课表，无法确认你所问时段是否有课。请查看教务系统中的本人课表。")
     if _SCHEDULE.search(query):
         gaps.append("现有校级通知未说明补哪天的课或具体课表，请查阅教务通知或所在学院的安排。")
     if _COLLEGE.search(query):
@@ -79,10 +93,14 @@ def search_calendar(store, question, limit, *, ranker=None, trace=None, today=No
         elif ((makeup_only or class_question and not holiday_question) and not makeup
               or not holidays and not _MAKEUP_DATES.search(query)):
             continue
-        covered_holidays.add(name)
+        covered_holidays.add((period["year"], name))
         candidates.append(row)
 
-    if not candidates or set(dates) - covered_days or set(holidays) - covered_holidays:
+    missing_holidays = {(year, name) for year in years for name in holidays} - covered_holidays
+    if missing_holidays:
+        names = "、".join(f"{year} 年{name}" for year, name in sorted(missing_holidays))
+        gaps.append(f"现有归档缺少{names}适用的校级通知，无法确认相应的放假或上课安排。")
+    elif not candidates or set(dates) - covered_days:
         gaps.append("现有校级通知未覆盖所问的假期、年份或日期，无法确认相应的放假或上课安排。")
     ranked = rank_candidates(store, question, limit, rows=candidates, ranker=ranker, trace=trace,
                              topic="school_calendar", stage="calendar_dates", fallback=True)

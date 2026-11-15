@@ -1,5 +1,6 @@
 """Identify the evidence domains explicitly addressed by a question."""
 
+from datetime import datetime, timedelta, timezone
 import re
 
 
@@ -18,21 +19,33 @@ _CALENDAR = re.compile(r"放[^。？！；，,?]{0,8}假|放(?:哪[几一]?|几)
 _TEACHING = re.compile(r"上课|上班|有(?:没有)?课|没课|课表|课程|补哪天|补星期|补周几|还在假期|休假")
 _HOLIDAY_QUESTION = re.compile(
     r"(?:国庆|中秋|元旦|春节|清明|劳动节|五一|端午|寒假|暑假).{0,12}"
-    r"(?:怎么休|休几天|休哪几天|哪天开始休|从哪天放到哪天|休到几号|什么时候休)"
+    r"(?:怎么[休放]|如何[休放]|休几天|休哪几天|哪天开始休|从哪天放到哪天|休到几号|什么时候休)"
 )
 _DATE_TEXT = r"(?:(?:(?:19|20)\d{2}\s*年)?\s*\d{1,2}\s*月\s*\d{1,2}\s*[日号]?|(?:19|20)\d{2}[-/.]\d{1,2}[-/.]\d{1,2})"
 _DATE_PREFIX = re.compile(r"\s*" + _DATE_TEXT + r"\s*")
-_SHARED_DAY = re.compile(_DATE_TEXT + r"|前天|昨天|昨晚|今天|今晚|今日|明天|明晚|后天")
+_RELATIVE_DAY = {"前天": -2, "昨天": -1, "昨晚": -1, "今天": 0, "今晚": 0, "今日": 0,
+                 "明天": 1, "明晚": 1, "后天": 2}
+_SHARED_DAY = re.compile(_DATE_TEXT + "|" + "|".join(_RELATIVE_DAY))
+_YEAR_REFERENCE = re.compile(r"(?<!\d)\d{4}\s*年|前年|去年|今年|明年|后年")
+_SAME_DAY = re.compile(r"同一天|同一日|同日|那天|当日|当天")
+_RANGE_END = re.compile(r"\s*(?:至|到|[-–—~～])\s*\d")
+_DEPENDENT_HOLIDAY = re.compile(r"(?:放假|假期)(?:的)?(?:时候|时|期间)\s*$")
 _OWN_SCHEDULE = re.compile(r"平时|平常|常规|平日|通常|周[一二三四五六日天]|星期[一二三四五六日天]|周末")
 _ASK_DATE_RANGE = re.compile(r"从哪天|哪[一两几]天|哪两个|哪天|几天|几号|从何|什么时候|起止|哪周")
 _BREAK = re.compile(r"([。？！?!；;，,])|(?:另外|还有|以及|同时)(?=.{2,})|"
                     r"(?:和|那)(?=(?:成都|南充)?.{0,6}图书馆|学校.{0,8}(?:放假|调休|上课))")
+_IMPLICIT_QUESTION_BREAK = re.compile(
+    r"(?<=[吗嘛])(?=\s*(?:学校|全校|校级|西南石油大学|"
+    r"(?:(?:成都|南充)(?:校区)?)?(?:一期|二期)?(?:图书馆|总馆|分馆)))"
+)
 _CLAUSE = re.compile(r"([。？！?!；;])")
 
 
 def _explicit_topic(fragment, has_library, catalog_question, calendar_context):
     if _LIBRARY.search(fragment):
         return "library"
+    if has_library and _DEPENDENT_HOLIDAY.search(fragment):
+        return None
     if _CALENDAR.search(fragment) or _HOLIDAY_QUESTION.search(fragment):
         return "school_calendar"
     if _ADMISSIONS.search(fragment) and (_ADMISSION_ACTION.search(fragment) or not has_library):
@@ -44,17 +57,38 @@ def _explicit_topic(fragment, has_library, catalog_question, calendar_context):
     return None
 
 
+def _single_shared_day(question):
+    dates = list(_SHARED_DAY.finditer(question))
+    if len(dates) == 1 and not _RANGE_END.match(question, dates[0].end()):
+        return dates[0].group().strip()
+    return None
+
+
+def _match_month_day(day):
+    if day in _RELATIVE_DAY:
+        today = datetime.now(timezone(timedelta(hours=8))).date()
+        anchor = today + timedelta(days=_RELATIVE_DAY[day])
+        return f"{anchor.month}月{anchor.day}日"
+    month, day_of_month = re.findall(r"\d+", day)[-2:]
+    return f"{month}月{day_of_month}日"
+
+
 def _share_calendar_day(questions):
     school, library = questions.get("school_calendar"), questions.get("library")
     if not school or not library:
         return questions
     for origin, recipient in (("school_calendar", "library"), ("library", "school_calendar")):
-        dates = set(_SHARED_DAY.findall(questions[origin]))
-        # 只沿用另一子问的唯一日期，保留本子问自己的日期或常规时段要求。
-        if (len(dates) == 1 and not _SHARED_DAY.search(questions[recipient])
-                and not _OWN_SCHEDULE.search(questions[recipient])
-                and not (recipient == "school_calendar" and _ASK_DATE_RANGE.search(questions[recipient]))):
-            questions[recipient] = next(iter(dates)).strip() + " " + questions[recipient]
+        text = questions[recipient]
+        anchor = _single_shared_day(questions[origin])
+        # 本子问自带日期或独立时段时，保留它的范围。
+        if (not anchor or _SHARED_DAY.search(text) or _OWN_SCHEDULE.search(text)
+                or (recipient == "school_calendar" and _ASK_DATE_RANGE.search(text))):
+            continue
+        if not _YEAR_REFERENCE.search(text):
+            questions[recipient] = anchor + " " + text
+        elif _SAME_DAY.search(text):
+            # 「去年同一天」只继承月日，年份仍由本子问的表达决定。
+            questions[recipient] = _SAME_DAY.sub(_match_month_day(anchor), text, count=1)
     return questions
 
 
@@ -68,7 +102,8 @@ def topic_questions(question):
         # 代码和学习方式也可描述图书馆读者，须有明确的科目问法才单独路由。
         catalog_question = bool(_PROGRAM.search(clause) and "全日制" in clause and _EXAM_SUBJECT.search(clause))
         calendar_context = bool(re.search(r"学校|全校|校级|中秋|国庆|调休", clause) or _SHARED_DAY.search(clause))
-        fragments = [fragment for fragment in _BREAK.split(clause) if fragment]
+        fragments = [fragment for part in _BREAK.split(clause)
+                     if part for fragment in _IMPLICIT_QUESTION_BREAK.split(part) if fragment]
         labels = [_explicit_topic(fragment, has_library, catalog_question, calendar_context) for fragment in fragments]
         for i, (fragment, label) in enumerate(zip(fragments, labels)):
             # 逗号隔开的日期若紧跟馆舍问句，则归到该馆舍所在主题。
