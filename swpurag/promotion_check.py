@@ -2,6 +2,7 @@
 
 import argparse
 from contextlib import closing
+from datetime import datetime
 import json
 from pathlib import Path
 import sqlite3
@@ -13,6 +14,7 @@ from .store import Store
 DISCOVERY = Path("samples/discovery")
 LIBRARY_DISCOVERY = Path("samples/library-discovery")
 SCHOOL_CALENDAR = Path("samples/school-calendar")
+LIBRARY_UPDATE = Path("samples/library-update")
 DEFAULT_REFERENCE = Path("reports/expansion-after.jsonl")
 LIBRARY_REFERENCE = Path("reports/library-discovery-after.jsonl")
 SCHOOL_REFERENCE = Path("reports/school-calendar-after.jsonl")
@@ -21,6 +23,7 @@ OLD_COUNTS = {"sources": 8, "documents": 13, "versions": 13, "chunks": 747, "att
 PROMOTED_COUNTS = {"sources": 8, "documents": 15, "versions": 15, "chunks": 813, "attempts": 29}
 LIBRARY_COUNTS = {"sources": 8, "documents": 17, "versions": 17, "chunks": 819, "attempts": 31}
 SCHOOL_COUNTS = {"sources": 8, "documents": 18, "versions": 18, "chunks": 821, "attempts": 32}
+UPDATE_COUNTS = {"sources": 8, "documents": 19, "versions": 19, "chunks": 828, "attempts": 34}
 
 
 def require(condition, message):
@@ -47,7 +50,7 @@ def current_corpus(db):
             for row in store.current_chunks()}
 
 
-def check_databases(backup, candidate, validation=None, *, library=False, school_calendar=False):
+def check_databases(backup, candidate, validation=None, *, library=False, school_calendar=False, library_update=False):
     databases = [("backup", backup), ("candidate", candidate)]
     if validation is not None:
         databases.append(("validation", validation))
@@ -61,35 +64,50 @@ def check_databases(backup, candidate, validation=None, *, library=False, school
     new = {table: rows_by_id(candidate, table) for table in TABLES}
     archive_dirs = [DISCOVERY]
     old_counts, new_counts = OLD_COUNTS, PROMOTED_COUNTS
-    if library or school_calendar:
+    if library or school_calendar or library_update:
         archive_dirs.append(LIBRARY_DISCOVERY)
         old_counts, new_counts = PROMOTED_COUNTS, LIBRARY_COUNTS
-    if school_calendar:
+    if school_calendar or library_update:
         archive_dirs.append(SCHOOL_CALENDAR)
         old_counts, new_counts = LIBRARY_COUNTS, SCHOOL_COUNTS
+    if library_update:
+        archive_dirs.append(LIBRARY_UPDATE)
+        old_counts, new_counts = SCHOOL_COUNTS, UPDATE_COUNTS
     require({table: len(rows) for table, rows in old.items()} == old_counts,
             "Backup is not the expected pre-promotion corpus")
     require({table: len(rows) for table, rows in new.items()} == new_counts,
             "Candidate counts differ from the expected promoted corpus")
-    for table, rows in old.items():
-        require(all(new[table].get(key) == row for key, row in rows.items()),
-                f"Candidate changed an existing {table} row")
-
     additions_dir = archive_dirs[-1]
     expected_urls = {page["url"] for page in read_json(additions_dir / "pages.json")}
     receipts = {row["url"]: row for row in read_json(additions_dir / "captures.json")}
     additions = [row for key, row in new["attempts"].items() if key not in old["attempts"]]
-    require({row["url"] for row in additions} == expected_urls,
+    require(len(additions) == len(expected_urls) and {row["url"] for row in additions} == expected_urls,
             "The added attempts do not correspond to the chosen archived notices")
     documents = {row["url"]: row for row in new["documents"].values()}
+    previous_documents = {row["url"]: row for row in old["documents"].values()}
+    unchanged = []
     for row in additions:
         url = row["url"]
         receipt = receipts[url]
-        require(row["status"] == "new" and row["error"] is None
+        previous = previous_documents.get(url)
+        status = "unchanged" if library_update and previous else "new"
+        require(row["status"] == status and row["error"] is None
                 and row["version_id"] == documents[url]["current_version_id"],
                 f"Appended attempt is not a successful current version for {url}")
         require(all(row[key] == receipt[key] for key in ("final_url", "fetched_at", "raw_sha256", "raw_path")),
                 f"Appended attempt does not match the archived receipt for {url}")
+        if status == "unchanged":
+            # 复核只推进最后成功观察时间，文档的当前版本与原出处仍沿用旧记录。
+            original = old["versions"][previous["current_version_id"]]
+            require(row["version_id"] == original["id"] and row["raw_sha256"] == original["raw_sha256"],
+                    f"Review changed the original version or archive for {url}")
+            require(datetime.fromisoformat(row["fetched_at"]) > datetime.fromisoformat(previous["latest_success_fetched_at"]),
+                    f"Review did not advance time for {url}")
+            previous["latest_success_fetched_at"] = row["fetched_at"]
+            unchanged.append(url)
+    for table, rows in old.items():
+        require(all(new[table].get(key) == row for key, row in rows.items()),
+                f"Candidate changed an existing {table} row")
 
     current = current_corpus(candidate)
     require(len(current) == new_counts["chunks"] and len({key[0] for key in current}) == new_counts["documents"],
@@ -99,14 +117,17 @@ def check_databases(backup, candidate, validation=None, *, library=False, school
         require(current.keys() == reference.keys(), "Candidate and validation current block positions differ")
         for key, row in current.items():
             require(row == reference[key], f"Candidate and validation corpus differ at {key}")
-    if library or school_calendar:
+    if library or school_calendar or library_update:
         # 按已修订清单重解析原件，连同日期元数据核对每个当前正文块。
         archive = ArchiveCheck(Path("data"), extra_manifests=[(root / "pages.json", root / "captures.json")
                                                             for root in archive_dirs])
         for key, row in current.items():
             require(archive.verify(row), f"Candidate block differs from the archived source at {key}")
-    return {**new_counts, "preserved_attempts": len(old["attempts"]),
-            "archive_additions": sorted(expected_urls), "matching_current_blocks": len(current)}
+    result = {**new_counts, "preserved_attempts": len(old["attempts"]),
+              "archive_additions": sorted(expected_urls - set(unchanged)), "matching_current_blocks": len(current)}
+    if library_update:
+        result["unchanged_reviews"] = unchanged
+    return result
 
 
 def read_results(path, count):
@@ -208,14 +229,19 @@ def main():
     parser.add_argument("--backup", type=Path, required=True)
     parser.add_argument("--candidate", type=Path, required=True)
     parser.add_argument("--validation", type=Path)
-    parser.add_argument("--results", type=Path, required=True)
+    parser.add_argument("--results", type=Path, help="retrieval record for a historical promotion")
     parser.add_argument("--reference", type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--library-holiday", action="store_true", help="verify the 15-to-17 library promotion")
     mode.add_argument("--school-calendar", action="store_true", help="verify the 17-to-18 school calendar promotion")
+    mode.add_argument("--library-update", action="store_true", help="verify the 18-to-19 library archive replay")
     args = parser.parse_args()
-    if not (args.library_holiday or args.school_calendar or args.validation):
+    if not (args.library_holiday or args.school_calendar or args.library_update or args.validation):
         parser.error("the admissions promotion requires --validation")
+    if not args.library_update and not args.results:
+        parser.error("this promotion requires --results")
+    if args.library_update and (args.results or args.reference):
+        parser.error("use swpurag.library_update_eval for the library update retrieval report")
     reference = args.reference or (SCHOOL_REFERENCE if args.school_calendar else
                                    LIBRARY_REFERENCE if args.library_holiday else DEFAULT_REFERENCE)
     rubric = dict(library=args.library_holiday, school_calendar=args.school_calendar)
@@ -224,13 +250,15 @@ def main():
               closing(open_readonly(args.candidate)) as candidate):
             if args.validation:
                 with closing(open_readonly(args.validation)) as validation:
-                    contents = check_databases(backup, candidate, validation, **rubric)
+                    contents = check_databases(backup, candidate, validation, library_update=args.library_update, **rubric)
             else:
-                contents = check_databases(backup, candidate, **rubric)
-        retrieval = check_results(args.results, reference, **rubric)
+                contents = check_databases(backup, candidate, library_update=args.library_update, **rubric)
+        result = {"database": contents}
+        if args.results:
+            result["retrieval"] = check_results(args.results, reference, **rubric)
     except (OSError, sqlite3.Error, KeyError, ValueError) as error:
         parser.exit(1, f"Promotion check failed: {error}\n")
-    print(json.dumps({"database": contents, "retrieval": retrieval}, ensure_ascii=False, indent=2))
+    print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

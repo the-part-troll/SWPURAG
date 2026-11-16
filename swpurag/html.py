@@ -198,7 +198,9 @@ def _validate_hours_periods(scope):
         raise ValueError("Expected nonempty hours_periods on an hours block")
     end = None
     for period in periods:
-        if not isinstance(period, dict) or period.get("hours_aspect") not in ("closed", "regular_resume"):
+        if not isinstance(period, dict) or period.get("hours_aspect") not in (
+            "closed", "regular_resume", "published_hours",
+        ):
             raise ValueError("Invalid hours_periods entry")
         start_text, end_text = period.get("effective_from"), period.get("effective_to")
         if not all(isinstance(day, str) for day in (start_text, end_text)):

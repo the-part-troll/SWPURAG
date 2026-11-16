@@ -38,9 +38,11 @@ class DiscoveryPlanTest(unittest.TestCase):
     def test_library_update_keeps_review_distinct_from_one_new_article(self):
         current = [read_json(ROOT / path) for path in CURRENT_MANIFESTS]
         review = LIBRARY_NOTICE + "20261019.html"
-        new = LIBRARY_NOTICE + "20250922.html"
-        plan = self.read_plan(LIBRARY, current, review=review, new=new, new_reason="补齐较早的国庆开放证据")
+        admitted = LIBRARY_NOTICE + "20250922.html"
+        new = LIBRARY_NOTICE + "20260413.html"
+        plan = self.read_plan(LIBRARY, current, review=review, new=new, new_reason="核对部分区域的开放时间调整")
         self.assertEqual(plan[review]["decision"], "review")
+        self.assertEqual(plan[admitted]["decision"], "register")
         self.assertEqual(plan[new]["decision"], "fetch")
         self.assertEqual([item["url"] for item in detail_samples(plan.values(), LIBRARY)], [review, new])
         with self.assertRaisesRegex(ValueError, "at most one new"):

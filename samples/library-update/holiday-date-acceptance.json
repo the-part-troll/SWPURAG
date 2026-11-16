@@ -1,0 +1,39 @@
+[
+  {
+    "id": "V01",
+    "question": "2025 年 10 月 6 日成都二期图书馆开放吗？",
+    "expected_topics": ["library"],
+    "expected_status": "evidence",
+    "expected_answer_status": "answered",
+    "expected_scope_dates": {"library": "2025-10-06"},
+    "expected_notice_kind": "temporary",
+    "required": [{"label": "2025 年中秋当天闭馆", "alternatives": [{"sample": "library-chengdu-2025-autumn-holiday", "paragraph": 4}]}],
+    "wrong_scope": [{"sample": "library-chengdu-2025-autumn-holiday", "paragraph": 5}, {"sample": "library-chengdu-hours"}, {"sample": "library-chengdu-2026-autumn-holiday"}],
+    "notes": "闭馆生效，并单引中秋闭馆条款。"
+  },
+  {
+    "id": "V02",
+    "question": "2025 年 10 月 8 日成都一期图书馆开门吗，从几点到几点？",
+    "expected_topics": ["library"],
+    "expected_status": "evidence",
+    "expected_answer_status": "answered",
+    "expected_scope_dates": {"library": "2025-10-08"},
+    "expected_notice_kind": "temporary",
+    "required": [{"label": "2025 年假期其余日期适用 8:00–22:00", "alternatives": [{"sample": "library-chengdu-2025-autumn-holiday", "paragraph": 5}]}],
+    "wrong_scope": [{"sample": "library-chengdu-2025-autumn-holiday", "paragraph": 4}, {"sample": "library-chengdu-hours"}, {"sample": "library-chengdu-2026-autumn-holiday"}],
+    "notes": "校级假期结束日仍在馆舍公告覆盖范围，开放时段直接引第 5 段。"
+  },
+  {
+    "id": "V03",
+    "question": "2025 年 10 月 9 日成都一期图书馆有针对当天的开放安排吗？几点开门？",
+    "expected_topics": ["library"],
+    "expected_status": "evidence",
+    "expected_answer_status": "answered",
+    "expected_scope_dates": {"library": "2025-10-09"},
+    "expected_notice_kind": "regular",
+    "expected_hours_schedule": {"成都总馆": "regular_fallback"},
+    "required": [{"label": "一期常规开放时间参考", "alternatives": [{"sample": "library-chengdu-hours", "paragraph": 1}]}],
+    "wrong_scope": [{"sample": "library-chengdu-2025-autumn-holiday"}, {"sample": "library-chengdu-2025-autumn-extension"}, {"sample": "library-chengdu-2026-autumn-holiday"}],
+    "notes": "超过 2025 年校级假期范围。只可引用常规时间，并说明缺少当天的临时开放公告。"
+  }
+]

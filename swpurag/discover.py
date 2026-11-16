@@ -19,6 +19,7 @@ CURRENT_MANIFESTS = (
     Path("samples/discovery/pages.json"),
     Path("samples/library-discovery/pages.json"),
     Path("samples/school-calendar/pages.json"),
+    Path("samples/library-update/pages.json"),
 )
 
 

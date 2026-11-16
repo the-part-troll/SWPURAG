@@ -1,6 +1,6 @@
 # 西南石油大学官网 RAG
 
-2026-11-12 建立。同一问答入口支持西南石油大学 **2027 年普通硕士招生**、**成都校区图书馆服务**与**校级放假与调休**。默认库有 **18 篇文档、821 个正文块**，包括校级放假通知 44668 的两段假期和调休上课条款。校情、公告和教师简介可用通用检索查询。
+2026-11-12 建立。同一问答入口支持西南石油大学 **2027 年普通硕士招生**、**成都校区图书馆服务**与**校级放假与调休**。默认库有 **19 篇文档、828 个正文块**，包括 2025 和 2026 年成都两馆的国庆、中秋开放安排。校情、公告和教师简介可用通用检索查询。
 
 ## 环境配置
 
@@ -61,7 +61,7 @@ python -B -m swpurag serve --port 8765
 
 15 篇独立验证库的分段适用范围、个人审核答复和前后对照见 [扩库验收报告](reports/expansion-acceptance.md)。
 
-当前 18 篇默认库的验收、实测及回滚见 [校历问答边界验收与切换](reports/school-calendar-promotion.md)。此前的扩库记录见 [图书馆假期日期修订与切换](reports/library-holiday-promotion.md) 与 [15 篇默认库更新](reports/default-corpus-promotion.md)。
+当前 19 篇默认库的验收、实测及回滚见 [图书馆资料更新验收与切换](reports/library-update-promotion.md)。此前的扩库记录见 [18 篇默认库切换](reports/school-calendar-promotion.md)、[图书馆假期日期修订](reports/library-holiday-promotion.md) 与 [15 篇默认库更新](reports/default-corpus-promotion.md)。
 
 图书馆栏目采集、离线导入和问答对照见 [图书馆栏目试点报告](reports/library-discovery-validation.md)。
 
@@ -110,7 +110,7 @@ python -B -m swpurag serve --port 8765
 
 ## 运行方式
 
-在已激活 `SWPU_RAG` 的终端进入项目目录。从空库离线重建时，依次导入 13 份基础原件、两份四川网报归档、两份图书馆通知和一份校级放假通知，共 18 篇、821 个正文块。`import` 从随项目保留的原件读取数据。已有默认库可直接查询。空库重建会生成 18 条本次导入记录。默认库切换保留了此前 31 条导入记录，当前共有 32 条。[日期标注出处](samples/library-discovery/holiday-calendar-provenance.json) · [默认库切换记录](reports/school-calendar-promotion.md)
+在已激活 `SWPU_RAG` 的终端进入项目目录。从空库依次离线回放五份清单，可重建 19 篇、828 个正文块并生成 20 条本次导入记录。最后一份清单回放 2026 年延时公告的复核收据和 2025 年图书馆假期公告。2025 年校级放假通知以原件和收据保存，供查验馆舍日期标注。当前默认库保留切换前的 32 条记录，共有 34 条。[2025 年日期标注依据](samples/library-update/holiday-calendar-provenance.json)
 
 ```powershell
 Set-Location 'P:\SWPURAG'
@@ -119,7 +119,10 @@ python -B -m swpurag import --manifest samples/pages.json --captures samples/cap
 python -B -m swpurag import --manifest samples/discovery/pages.json --captures samples/discovery/captures.json
 python -B -m swpurag import --manifest samples/library-discovery/pages.json --captures samples/library-discovery/captures.json
 python -B -m swpurag import --manifest samples/school-calendar/pages.json --captures samples/school-calendar/captures.json
+python -B -m swpurag import --manifest samples/library-update/pages.json --captures samples/library-update/captures.json
 ```
+
+回滚到 18 篇、821 块、32 条导入记录时，先关闭本地演示和导入窗口，再从 SQLite 备份恢复。[回滚命令](reports/library-update-promotion.md#回滚)
 
 ```powershell
 python -B -m swpurag stats

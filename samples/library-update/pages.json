@@ -36,6 +36,7 @@
     "campus": "成都校区",
     "building": "成都总馆、成都分馆",
     "notice_kind": "temporary",
+    "hours_periods_provenance": "holiday-calendar-provenance.json",
     "body_selector": "#vv_content",
     "minimum_body_chars": 100,
     "chunk_scopes": [
@@ -53,7 +54,13 @@
       },
       {
         "contains": ["其余日期均正常开放（8:00--22:00）。"],
-        "scope": {"service": "hours", "effective_from": "2025-10-04", "effective_to": "2025-10-05"}
+        "scope": {
+          "service": "hours",
+          "hours_periods": [
+            {"effective_from": "2025-10-04", "effective_to": "2025-10-05", "hours_aspect": "published_hours"},
+            {"effective_from": "2025-10-07", "effective_to": "2025-10-08", "hours_aspect": "published_hours"}
+          ]
+        }
       }
     ]
   }
