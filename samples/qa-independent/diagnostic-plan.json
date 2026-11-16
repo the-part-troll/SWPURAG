@@ -1,0 +1,43 @@
+[
+  {
+    "id": "QA05",
+    "oracle": [
+      {"sample": "masters-admissions-charter-2027", "paragraph": 31},
+      {"sample": "masters-admissions-charter-2027", "paragraph": 32}
+    ]
+  },
+  {
+    "id": "QL06",
+    "oracle": [
+      {"sample": "library-chengdu-hours", "paragraph": 28},
+      {"sample": "library-chengdu-hours", "paragraph": 29}
+    ]
+  },
+  {
+    "id": "QM01",
+    "oracle": [
+      {"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 4},
+      {"sample": "masters-admissions-charter-2027", "paragraph": 76}
+    ]
+  },
+  {
+    "id": "QM04",
+    "question_overrides": {
+      "school_calendar": "2026 年 10 月 7 日还是西南石油大学的国庆假期吗？",
+      "library": "2026 年 10 月 7 日成都二期图书馆早上几点能进去？",
+      "admissions": "西南石油大学 2027 年硕士复试的确切日期是什么？"
+    },
+    "scope_overrides": {
+      "school_calendar": {
+        "topic": "school_calendar", "year": 2026, "date": "2026-10-07",
+        "date_source": "explicit", "holidays": ["国庆"], "unsupported": []
+      }
+    },
+    "oracle": [
+      {"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 4},
+      {"sample": "library-chengdu-2026-autumn-holiday", "paragraph": 2},
+      {"sample": "library-chengdu-hours", "paragraph": 23},
+      {"sample": "masters-admissions-charter-2027", "paragraph": 86}
+    ]
+  }
+]

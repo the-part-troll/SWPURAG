@@ -1,0 +1,20 @@
+{
+  "basis_date": "2026-11-16",
+  "timezone": "Asia/Shanghai",
+  "questions": 24,
+  "corpus_sha256": "ce6398eb8e7b51486b6fda80dd344c6198179b0a20d38a8c6c09939cc4ad9580",
+  "corpus": {
+    "sources": 8,
+    "documents": 19,
+    "versions": 19,
+    "chunks": 828,
+    "attempts": 34,
+    "failed_attempts": 0
+  },
+  "sha256_lf": {
+    "admissions.json": "a251c874e170d355f4f33939b015265621c7d5f6fa1e1aa19679e7225d714601",
+    "library.json": "9902b040b8b27513c6ea047a7d0fc5d11e56f3bebfe636bed2e927f9f46a852b",
+    "school-calendar.json": "6abb3261b36d0093d4b33c65bac2c28c62c9fbe5b34ea4ec47c1358c305b5cae",
+    "mixed.json": "1d12830446be4e9fb4d38a16557c690c53f3848cfe430b70187672b2a1e23d07"
+  }
+}

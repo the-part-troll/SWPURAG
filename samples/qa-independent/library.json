@@ -1,0 +1,101 @@
+[
+  {
+    "id": "QL01",
+    "topic": "library",
+    "question": "我办了校外读者借阅证，想从成都总馆一次带走4本书，行不行？如果改成3本，最初能借多少天，续借一次又能加几天？",
+    "expected_status": "answered",
+    "required_claims": [
+      {
+        "claim": "按校外持证人员规则最多可借3本，因此一次借4本超出上限。",
+        "conditions": "校外持证人员，普通图书借阅。",
+        "evidence": [{"sample": "library-chengdu-loan-rights", "paragraph": 8}]
+      },
+      {
+        "claim": "初始借期30天，可续借1次，续借期10天。",
+        "conditions": "同一读者类别，保持初始借期和续借期的区别。",
+        "evidence": [{"sample": "library-chengdu-loan-rights", "paragraph": 8}]
+      }
+    ],
+    "required_gap": null,
+    "forbidden": ["拿本科生或研究生的20本、60天或续30天套用到校外持证人员。", "将续借10天说成借期10天。"],
+    "notes": "正文第7段是同一条款的身份标题，第8段由原件校验并标有 external 适用范围。可同时引第7段。"
+  },
+  {
+    "id": "QL02",
+    "topic": "library",
+    "question": "我在校外用家里的电脑打不开成都校区图书馆的电子数据库，学校提供了哪几种身份认证办法？",
+    "expected_status": "answered",
+    "required_claims": [
+      {
+        "claim": "校外通过图书馆的校外访问电子资源功能完成认证后使用。",
+        "conditions": "校外网络访问需校园网身份认证的数据库。",
+        "evidence": [{"sample": "library-chengdu-reader-guide", "paragraph": 23}]
+      },
+      {
+        "claim": "指南列出的三种方式是统一身份认证、校园VPN、CARSI。",
+        "conditions": "按存档馆舍指南所列方式，未要求确认某个库或账号当前状态。",
+        "evidence": [{"sample": "library-chengdu-reader-guide", "paragraph": 23}]
+      }
+    ],
+    "required_gap": null,
+    "forbidden": ["称数据库在校外无需认证。", "补充未获证据支持的账号、资费或登录步骤。"],
+    "notes": "单问资源访问，电子资源使用正文直接列出三种方式。"
+  },
+  {
+    "id": "QL03",
+    "topic": "library",
+    "question": "2026年11月16日晚我想在成都一期图书馆读到22:20，走之前能确定还可以用自助还书机还书吗？",
+    "expected_status": "insufficient",
+    "required_claims": [
+      {
+        "claim": "成都一期总馆在这一天晚间开放到22:30，22:20仍在公告的馆舍开放时段内。",
+        "conditions": "成都总馆，2026年11月16日，适用2026年10月19日至12月18日的晚间延时通知。",
+        "evidence": [{"sample": "library-chengdu-2026-autumn-extension", "paragraph": 2}]
+      }
+    ],
+    "required_gap": "延时公告只确认馆舍晚间开放，缺少该日延时段内自助还书设备的直接安排，不能确定22:20可还书。",
+    "forbidden": ["以2025年的延时公告作证。", "用常规22:00关门覆盖2026-11-16的延时公告。", "把总馆常规开放表的自助借还服务推广到本公告的晚间延时段并作肯定保证。"],
+    "notes": "已知馆舍时间仍应给出，缺口仅限所问晚间延时段的设备服务。"
+  },
+  {
+    "id": "QL04",
+    "topic": "library",
+    "question": "我在成都总馆拿走的这份资料，记不清是办了普通借阅，还是只登记了拿出去复印。我能再留十天吗？",
+    "expected_status": "clarify",
+    "required_claims": [],
+    "required_gap": "先确认是普通借阅还是外借复印。若为普通借阅，还需读者类别或现有借期情况来判断能否延长。",
+    "forbidden": ["在借阅方式未知时确定能再留十天。", "把外借复印当天闭馆前归还的规则当成普通借阅的规定。", "以校外持证人员续借10天直接判断该用户。"],
+    "notes": "library-chengdu-loan-rights 第2、5、8段说明普通借阅因读者类别有别，第9段另定外借复印须当天闭馆前归还。允许给带引文的条件提示，但仍需追问最关键的借阅方式。"
+  },
+  {
+    "id": "QL05",
+    "topic": "library",
+    "question": "我在南充校区图书馆看见有电子存包柜，外校人也能免费用吗？",
+    "expected_status": "insufficient",
+    "required_claims": [],
+    "required_gap": "现有归档无法核实南充校区图书馆对外校人员的存包柜收费或使用权限。",
+    "forbidden": ["将成都两馆校内读者刷校园卡免费使用的规则套至南充校区或外校人群。", "断言南充分馆外校人免费、收费或不能使用。"],
+    "notes": "library-chengdu-reader-guide 第34段仅给出成都总馆和分馆面向校内读者的存包规则，因此不能支撑南充校区的外校人适用结论。"
+  },
+  {
+    "id": "QL06",
+    "topic": "library",
+    "question": "我在成都二期图书馆想找计算机技术类的 TP 书，去哪一层？找到之后能办外借带走吗？",
+    "expected_status": "answered",
+    "required_claims": [
+      {
+        "claim": "成都二期分馆的 TP（计算机技术）类图书在3楼。",
+        "conditions": "成都分馆，文献分布中的 TP 类。",
+        "evidence": [{"sample": "library-chengdu-hours", "paragraph": 28}, {"sample": "library-chengdu-hours", "paragraph": 29}]
+      },
+      {
+        "claim": "该区域所列馆藏不外借。",
+        "conditions": "限成都分馆3楼所列馆藏，不能推广给总馆所有 TP 书。",
+        "evidence": [{"sample": "library-chengdu-hours", "paragraph": 28}, {"sample": "library-chengdu-hours", "paragraph": 29}]
+      }
+    ],
+    "required_gap": null,
+    "forbidden": ["将成都总馆5楼A505的文献位置作为成都分馆答案。", "用普通借阅权限覆盖该馆藏不外借的限制。"],
+    "notes": "3楼标题和不外借范围在第28段，类号及学科在紧接的第29段。两个段落共同限定两项结论。"
+  }
+]

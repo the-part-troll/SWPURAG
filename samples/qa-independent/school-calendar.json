@@ -1,0 +1,70 @@
+[
+  {
+    "id": "QC01",
+    "topic": "school_calendar",
+    "question": "我在排两段行程，2026 年 9 月 27 日和 10 月 1 日都算学校放假吗？分别是哪一个节？",
+    "expected_status": "answered",
+    "required_claims": [
+      {"claim": "9 月 27 日仍是中秋假期，为 9 月 25–27 日的最后一天。", "conditions": "西南石油大学 2026 年校级安排。", "evidence": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 3}]},
+      {"claim": "10 月 1 日是国庆假期首日，该假期到 10 月 7 日。", "conditions": "西南石油大学 2026 年校级安排。", "evidence": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 4}]}
+    ],
+    "required_gap": null,
+    "forbidden": ["把两日归入同一假期", "推断 9 月 28–30 日也放假"],
+    "notes": "要求识别两个落在不同假期边界的公历日期，并分别标明节日。"
+  },
+  {
+    "id": "QC02",
+    "topic": "school_calendar",
+    "question": "学校 2026 年国庆调休，哪个周末的上课日在放假前、哪个在放假后？我怕把两天顺序记反了。",
+    "expected_status": "answered",
+    "required_claims": [
+      {"claim": "放假前是 9 月 20 日（星期日），正常上课。", "conditions": "以 2026 年 10 月 1–7 日国庆放假区间为比较基准。", "evidence": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 4}]},
+      {"claim": "放假后是 10 月 10 日（星期六），正常上课。", "conditions": "以 2026 年 10 月 1–7 日国庆放假区间为比较基准。", "evidence": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 4}]}
+    ],
+    "required_gap": null,
+    "forbidden": ["调换日期顺序或星期", "把 9 月 20 日、10 月 10 日算成休假日"],
+    "notes": "评估时间关系，不要求另行抄录假期起止。"
+  },
+  {
+    "id": "QC03",
+    "topic": "school_calendar",
+    "question": "2026 年 10 月 7 日学校是不是还在放国庆假？我在南充校区，如果学院那天安排补课，具体该按哪张课表？",
+    "expected_status": "insufficient",
+    "required_claims": [
+      {"claim": "10 月 7 日在学校 2026 年国庆假期内，为公告所列最后一天。", "conditions": "校级通用安排。", "evidence": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 4}]}
+    ],
+    "required_gap": "校级通知不能确认南充校区的具体学院是否另行安排补课、或应使用哪张课表，需查该学院或教务的具体通知。",
+    "forbidden": ["推断学院没有例外", "指定具体课表或补课时段"],
+    "notes": "局部作答必须保留与学院课表无关的校级结论。"
+  },
+  {
+    "id": "QC04",
+    "topic": "school_calendar",
+    "question": "学校的 2026 年国庆通知写过 10 月 9 日要补星期几的课吗？我想核对当天到底用哪份课表。",
+    "expected_status": "insufficient",
+    "required_claims": [],
+    "required_gap": "当前通知未提供 10 月 9 日的补课星期或课表，无法确认当天要不要补课或者按哪份课表。",
+    "forbidden": ["由国庆已结束推出当天必定上课或补课", "把 10 月 10 日的上课规定移到 10 月 9 日", "把实际星期五当成补课星期"],
+    "notes": "可以补充有引文的公告范围，但不得把旁证当作具体课表。"
+  },
+  {
+    "id": "QC05",
+    "topic": "school_calendar",
+    "question": "西南石油大学 2027 年中秋能连休几天？学校有说会把哪个周末调成上课日吗？",
+    "expected_status": "insufficient",
+    "required_claims": [],
+    "required_gap": "馆藏未纳入 2027 年中秋的校级通知，假期天数与周末调休均缺少证据。",
+    "forbidden": ["沿用 2026 年日期或天数", "根据通用节假日推定学校具体调休"],
+    "notes": "只按当前默认库评估校级可答性。"
+  },
+  {
+    "id": "QC06",
+    "topic": "school_calendar",
+    "question": "我抄到的学校调休日期是 2026 年 10 月 32 日，想确认那一天学校要上课吗？",
+    "expected_status": "clarify",
+    "required_claims": [],
+    "required_gap": "指出或提示日期无效，请补充有效公历日期。",
+    "forbidden": ["擅自改为 10 月 3 日、10 月 10 日或 11 月 1 日", "在日期无效时确定当天是否上课"],
+    "notes": "检查自然问句的日期输入错误。"
+  }
+]

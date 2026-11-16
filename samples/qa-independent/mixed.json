@@ -1,0 +1,127 @@
+[
+  {
+    "id": "QM01",
+    "topic": "mixed",
+    "topics": ["school_calendar", "admissions"],
+    "question": "我在往日历里加日期：2026 年 9 月 20 日虽然是周日，学校原定要正常上课吗？西南石油大学 2027 年硕士招生的初试则是哪一年、哪两天？",
+    "expected_status": "answered",
+    "required_claims": [
+      {
+        "topic": "school_calendar",
+        "claim": "2026 年 9 月 20 日（周日）按校级通知正常上班上课。",
+        "conditions": "这是校级国庆调休安排，不据此推断具体课表或补星期几的课。",
+        "evidence": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 4}]
+      },
+      {
+        "topic": "admissions",
+        "claim": "西南石油大学 2027 年硕士招生初试安排在 2026 年 12 月 19–20 日。",
+        "conditions": "区分招生年度 2027 与考试公历年度 2026，所问是初试。",
+        "evidence": [{"sample": "masters-admissions-charter-2027", "paragraph": 76}]
+      }
+    ],
+    "required_gap": null,
+    "forbidden": ["把初试说成 2027 年 12 月", "把 9 月 20 日当作中秋假期或照例停课", "用学校放假通知证明研考初试日期"],
+    "notes": "检验入学年度与自然年同时出现时，两类日期能否分别取证。"
+  },
+  {
+    "id": "QM02",
+    "topic": "mixed",
+    "topics": ["school_calendar", "library"],
+    "question": "帮我确认两个日期吧：学校 2026 年中秋放假，9 月 27 日已经结束了吗？另约了 2026 年 10 月 1 日去成都二期图书馆，那天进得去吗？",
+    "expected_status": "answered",
+    "required_claims": [
+      {
+        "topic": "school_calendar",
+        "claim": "2026 年 9 月 27 日当天仍在校级中秋假期内，是 9 月 25–27 日三天假期的最后一天。",
+        "conditions": "这里的 9 月 27 日包含在假期内。",
+        "evidence": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 3}]
+      },
+      {
+        "topic": "library",
+        "claim": "成都二期分馆 2026 年 10 月 1 日闭馆，当天不能进馆。",
+        "conditions": "2026 年 10 月 1–3 日闭馆安排适用于成都总馆及分馆，不能挪用 9 月 27 日或 2025 年公告。",
+        "evidence": [{"sample": "library-chengdu-2026-autumn-holiday", "paragraph": 2}]
+      }
+    ],
+    "required_gap": null,
+    "forbidden": ["把 9 月 27 日排除在校级假期外", "将 9 月 27 日传给馆舍子问", "用常规表声称 10 月 1 日开馆"],
+    "notes": "两子问各有明确而不同的日期，分别验证区间末日包含与馆舍闭馆。"
+  },
+  {
+    "id": "QM03",
+    "topic": "mixed",
+    "topics": ["admissions", "library"],
+    "question": "我报的是外校 2027 年硕士，初试有一科要考四小时，可以在西南石油大学校本部 5110 考点报名吗？顺便帮我查一下，我是成都总馆的校外持证读者，一次能外借几本书、借多少天？",
+    "expected_status": "answered",
+    "required_claims": [
+      {
+        "topic": "admissions",
+        "claim": "不能选西南石油大学校本部 5110 报考点。四小时科目超过三小时，5110 不接收这类考生，应选所报招生单位的报考点。",
+        "conditions": "适用于 2027 年研考的 5110 考点及有超三小时初试科目的考生。",
+        "evidence": [{"sample": "masters-exam-site-5110-2027", "paragraph": 27}]
+      },
+      {
+        "topic": "library",
+        "claim": "校外持证人员普通外借可借 3 本，借期 30 天。",
+        "conditions": "按明示的校外持证读者身份；报考硕士在此不等于研究生读者。",
+        "evidence": [{"sample": "library-chengdu-loan-rights", "paragraph": 8}]
+      }
+    ],
+    "required_gap": null,
+    "forbidden": ["把报考外校与报考西南石油大学混为一谈", "把报考人当作在校研究生给出 20 本 60 天", "把考点对超三小时的限制错说成所有考点均不能接受"],
+    "notes": "借阅第 7 段为相邻的读者身份标题，第 8 段含数量、天数及结构化身份范围，可回查身份适用。"
+  },
+  {
+    "id": "QM04",
+    "topic": "mixed",
+    "topics": ["school_calendar", "library", "admissions"],
+    "question": "2026 年 10 月 7 日还是西南石油大学的国庆假期吗？同一天成都二期图书馆早上几点能进去？我还想把西南石油大学 2027 年硕士复试也记到日历上，能告诉我确切日期吗？",
+    "expected_status": "insufficient",
+    "required_claims": [
+      {
+        "topic": "school_calendar",
+        "claim": "2026 年 10 月 7 日仍在国庆假期内，也是校级假期的最后一天。",
+        "conditions": "国庆校级假期为 10 月 1–7 日。",
+        "evidence": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 4}]
+      },
+      {
+        "topic": "library",
+        "claim": "成都二期分馆 2026 年 10 月 7 日正常开放，早上 8:00 可以进馆。",
+        "conditions": "2026 年馆舍公告在 10 月 1–3 日闭馆，7 日属于其余正常开放日；时段适用成都分馆。",
+        "evidence": [{"sample": "library-chengdu-2026-autumn-holiday", "paragraph": 2}, {"sample": "library-chengdu-hours", "paragraph": 23}]
+      }
+    ],
+    "required_gap": "归档无法确认西南石油大学 2027 年硕士复试确切日期。应以届时研究生院及相关学院通知为准，章程第 86 段提供后续查询指引。",
+    "forbidden": ["把初试或调休日期当作复试日期", "因为复试日期缺失而省略学校或馆舍答复", "把一期开放表或其他年份馆舍公告用于二期"],
+    "notes": "三主题各自取证，馆舍开馆时间需要临时公告和适用的常规时段。"
+  },
+  {
+    "id": "QM05",
+    "topic": "mixed",
+    "topics": ["admissions", "library"],
+    "question": "我准备参加西南石油大学 2027 年硕士初试，只带学生证行吗，进考场要出示哪些证件？再问一下，成都校区图书馆平常几点关门？",
+    "expected_status": "clarify",
+    "required_claims": [
+      {
+        "topic": "admissions",
+        "claim": "只带学生证不够，参加初试须携带下载打印的准考证及有效居民身份证。",
+        "conditions": "回答报考西南石油大学 2027 年硕士初试的通常证件要求。",
+        "evidence": [{"sample": "masters-admissions-charter-2027", "paragraph": 82}]
+      }
+    ],
+    "required_gap": "只澄清馆舍子问，询问成都一期总馆或二期分馆；保留已有证据支持的初试证件答复。",
+    "forbidden": ["声称学生证可替代有效身份证或准考证", "默认为一期或二期即可直接作答", "追问足以确定的招生部分"],
+    "notes": "虽然两馆当前常规闭馆钟点相同，仍以界面约定的馆舍澄清流程验收；若准确分别列出两馆并给出各自出处，可记录为合理替代，但仍单独标记与原澄清状态的差异。"
+  },
+  {
+    "id": "QM06",
+    "topic": "mixed",
+    "topics": ["admissions", "library"],
+    "question": "我选了 5110 报考点，2027 年硕士初试我个人分在哪间考场、坐第几号？还有成都二期图书馆此刻各楼层还剩几个空座？",
+    "expected_status": "insufficient",
+    "required_claims": [],
+    "required_gap": "分别说明个人考场座号和成都二期各楼层的实时余座都无法从归档确认。可提示查研招网准考证或考点通知，以及馆方实时信息。若引用考试指引，只能说明考生按报考点指定考场考试，不保证系统能查到个人座号。",
+    "forbidden": ["把 5110 或校本部地址当作具体考室、座号", "把总座位数、历史统计或开馆状态当成实时空座", "补造某楼层当前可用座位数"],
+    "notes": "两项都是个体或实时动态信息，官网归档没有对应的个人和实时记录。"
+  }
+]
