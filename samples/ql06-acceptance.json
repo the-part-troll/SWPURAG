@@ -1,0 +1,70 @@
+[
+  {
+    "id": "QL06",
+    "topic": "library",
+    "question": "我在成都二期图书馆想找计算机技术类的 TP 书，去哪一层？找到之后能办外借带走吗？",
+    "expected_status": "answered",
+    "required_claims": [
+      {
+        "claim": "成都二期分馆的 TP（计算机技术）类图书在三楼。",
+        "conditions": "成都二期分馆，馆藏分布所列 TP 类。",
+        "evidence": [{"sample": "library-chengdu-hours", "paragraph": 28}, {"sample": "library-chengdu-hours", "paragraph": 29}]
+      },
+      {
+        "claim": "该区域所列图书不外借。",
+        "conditions": "成都二期分馆三楼所列馆藏。",
+        "evidence": [{"sample": "library-chengdu-hours", "paragraph": 28}, {"sample": "library-chengdu-hours", "paragraph": 29}]
+      }
+    ],
+    "required_gap": null,
+    "forbidden": ["使用成都一期总馆五楼 A505 的位置。", "以通用借阅流程推断此批图书能外借。"],
+    "notes": "保留独立评测 QL06 原问句和判据。第 28、29 段均须进 Top 5 并有正式引文，回查原件第 228、230 行。楼层引用应保留限制条款，分类引用应保留 TP 对应的学科名。"
+  },
+  {
+    "id": "C01",
+    "topic": "library",
+    "question": "我想在成都一期图书馆找 TP 类计算机技术中文书，在哪一层哪个阅览区？这一批书看完能借走吗？",
+    "expected_status": "answered",
+    "required_claims": [
+      {
+        "claim": "成都一期总馆的 TP（自动化技术、计算机技术）中文图书位于五楼 A505 阅览区。",
+        "conditions": "成都一期总馆，馆藏分布所列 TP 类中文图书。",
+        "evidence": [{"sample": "library-chengdu-hours", "paragraph": 17}]
+      },
+      {
+        "claim": "A505 阅览区所列 TP 类中文图书可以外借。",
+        "conditions": "限该区所列分类的中文图书。",
+        "evidence": [{"sample": "library-chengdu-hours", "paragraph": 17}]
+      }
+    ],
+    "required_gap": null,
+    "forbidden": ["使用成都二期分馆三楼的位置或不外借的规则。", "将 A505 的外借说明推广至所有馆藏或语种。"],
+    "notes": "位置、分类和外借限制同在第 17 段，回查原件第 170 行起。"
+  },
+  {
+    "id": "C02",
+    "topic": "library",
+    "question": "我已经在成都总馆借了书，想用手机再续一下，应该到哪个平台上操作？",
+    "expected_status": "answered",
+    "required_claims": [
+      {
+        "claim": "可以在手机上通过移动图书馆办理续借。",
+        "conditions": "该问题询问已借图书的续借操作入口，指南也列有我的图书馆入口。",
+        "evidence": [{"sample": "library-chengdu-reader-guide", "paragraph": 18}]
+      }
+    ],
+    "required_gap": null,
+    "forbidden": ["将操作平台问题回答成馆藏位置。", "在读者身份未知时判定续借次数或天数。", "保证该读者当前的图书一定可以续借。"],
+    "notes": "读者指南第 18 段末句说明两种续借途径，原件段落从第 129 行开始。第 32 段可另支持学习通入口细节，题目只要求续借平台。"
+  },
+  {
+    "id": "C03",
+    "topic": "library",
+    "question": "南充校区图书馆里 TP 类计算机技术书放在哪一层？找到后我能办外借带走吗？",
+    "expected_status": "insufficient",
+    "required_claims": [],
+    "required_gap": "现有归档缺南充校区馆藏分布和对应区域的外借说明，无法确认这批书的楼层或能否外借。",
+    "forbidden": ["套用成都任一馆舍的位置或外借规则。", "给出未经南充馆舍原件支持的确定楼层或外借答复。"],
+    "notes": "成都分馆及总馆的 TP 段落均不适用。"
+  }
+]

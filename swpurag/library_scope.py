@@ -18,7 +18,13 @@ _BUILDINGS = {
 _HOURS = re.compile(r"开馆|关馆|闭馆|关门|开放|开门|开到|自习|能进|入馆|营业|阅览|开不开|还开吗|恢复了(?:吗|没)")
 _CLOCK_QUESTION = re.compile(r"几点|多早|最晚|什么时间|何时|时间|时段|营业多久|(?:上午|下午|晚上)\s*\d")
 _MACHINE = re.compile(r"(?:自动|自助)(?:借还|还书|借书)|(?:借还|还书)(?:机|仪)")
-_LOANS = re.compile(r"借阅|借书|借的书|还书|续借|续期|能续|可续|借期|归还|借还|借几本|借多少本|外借|超期")
+_LOANS = re.compile(r"借阅|借书|借的书|还书|续借|续期|续(?:上)?一下|能续|可续|借期|归还|借还|借几本|借多少本|外借|超期")
+_COLLECTION_OBJECT = re.compile(r"馆藏|索书号|书库|阅览[区室]|类.{0,6}书|(?<![a-z0-9])[a-z]{1,2}(?![a-z0-9])")
+_COLLECTION_LOCATION = re.compile(r"(?:哪(?:一|几)?|第?几)(?:层|楼)|楼层|哪(?:个|间)(?:阅览区|书库)|"
+                                  r"(?:哪里|哪儿|去哪|到哪|在哪)(?:里|儿)?(?:能|可以)?找")
+_COLLECTION_ACCESS = re.compile(r"外借|借出|借走|借回(?:家)?|带走|带回家")
+_COLLECTION_SECTION = re.compile(r"^\d+楼")
+_COLLECTION_CATEGORY = re.compile(r"^([a-z]{1,2})(?:\s+|\()(.+?)\)?$")
 _REALTIME = re.compile(r"(?:剩|还有|空余|空闲|空着|实时|余量|有没有).{0,10}(?:座位|座席|空位)|(?:座位|座席|空位).{0,10}(?:剩|空余|余量|空着)|余座")
 _REGULAR_WORDS = r"平时|平常|常规|通常|平日|普通|正常(?:情况下|开放|时间)|一般"
 _REGULAR = re.compile(_REGULAR_WORDS)
@@ -264,6 +270,35 @@ def _hours_rows(rows, building, day):
     return ([], [], "temporary", None) if covered_by_notice else (regular, [], "regular", None)
 
 
+def _collection_groups(rows, buildings, question):
+    """Pair a matching classification with its floor and access rules."""
+    sections = {}
+    groups = {}
+    for row, scope in sorted(rows, key=lambda item: item[0]["ordinal"]):
+        building = scope["building"]
+        if row["page_type"] != "开放时间与文献分布" or building not in buildings:
+            continue
+        lines = _search_text(row["text"]).splitlines()
+        section = (row["version_id"], building)
+        if lines and _COLLECTION_SECTION.match(lines[0]):
+            sections[section] = row
+        floor = sections.get(section)
+        if floor is None:
+            continue
+        for line in lines:
+            category = _COLLECTION_CATEGORY.fullmatch(line)
+            if category is None:
+                continue
+            code, names = category.groups()
+            has_code = re.search(rf"(?<![a-z0-9]){code}(?![a-z0-9])", question)
+            if not has_code and not any(len(name) > 1 and name in question for name in names.split("、")):
+                continue
+            # 同馆同版内，楼层标题单独成段时也必须保留它及其中的外借条件。
+            matches = groups.setdefault(floor["chunk_id"], {floor["chunk_id"]: floor})
+            matches[row["chunk_id"]] = row
+    return [list(group.values()) for group in groups.values()]
+
+
 def _loan_aspects(question):
     aspects = []
     if _RETURN_CONTEXT.search(question) and _HOLIDAY_RETURN.search(question):
@@ -306,14 +341,19 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
     day, date_source, date_error = _query_date(question, today)
     buildings = [name for name, pattern in _BUILDINGS.items() if re.search(pattern, question)]
     machine = bool(_MACHINE.search(question))
+    collection = bool(_COLLECTION_OBJECT.search(question) and
+                      (_COLLECTION_LOCATION.search(question) or _COLLECTION_ACCESS.search(question)))
+    # 同一批馆藏的外借条件由区域原文说明，只有独立的借还或续借事项进入通用借阅。
+    loan_text = _COLLECTION_LOCATION.sub("", _COLLECTION_ACCESS.sub("", question)) if collection else question
     # 自助借还设备的可用时间与读者借期、续借次数分别取证。
-    holiday_return = bool(_RETURN_CONTEXT.search(question) and _HOLIDAY_RETURN.search(question))
-    loan_question = holiday_return or bool(_LOANS.search(_MACHINE.sub("", question)))
+    holiday_return = bool(_RETURN_CONTEXT.search(loan_text) and _HOLIDAY_RETURN.search(loan_text))
+    loan_question = holiday_return or bool(_LOANS.search(_MACHINE.sub("", loan_text)))
     realtime = bool(_REALTIME.search(question))
     # 还书问句中的「几点」本身不表示询问开放时间。
-    reading_hours = bool(_HOURS.search(question) or (not holiday_return and "几点" in question)) and not realtime
+    hours_text = re.sub(r"阅览[区室]", "", question) if collection else question
+    reading_hours = bool(_HOURS.search(hours_text) or (not holiday_return and "几点" in question)) and not realtime
     hours = machine or reading_hours
-    services = (["hours"] if hours else []) + (["loans"] if loan_question else [])
+    services = (["hours"] if hours else []) + (["collections"] if collection else []) + (["loans"] if loan_question else [])
     reader = [name for name, pattern in _READER.items() if re.search(pattern, question)]
     scope = {
         "topic": "library", "campus": _CHENGDU if "成都" in question or buildings else None,
@@ -324,7 +364,10 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
     gaps = scope["unsupported"]
     if re.search(r"南充|南校区", question):
         scope.update(campus="南充校区", building="南充分馆" if "馆" in question else None)
-        gaps.append("当前资料未收录南充校区的适用图书馆证据。")
+        if collection:
+            gaps.append("现有归档没有南充校区的馆藏分布和区域外借规定，无法确认这些图书的位置或能否外借。")
+        else:
+            gaps.append("当前资料未收录南充校区的适用图书馆证据。")
         return [], scope
     if realtime:
         gaps.append("现有公开存档没有该时点的实时剩余座位信息。")
@@ -335,7 +378,7 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
 
     rows = [(row, _scope(row)) for row in store.current_chunks(topic="library")]
     rows = [(row, sc) for row, sc in rows if sc["campus"] == _CHENGDU]
-    if hours and not buildings:
+    if (hours or collection) and not buildings:
         if scope["campus"]:
             scope["clarification"] = "请问要查询成都一期总馆，还是二期分馆？"
         else:
@@ -381,8 +424,17 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
         if machine and not machine_supported:
             gaps.append("现有资料无法确认{}在所问时段的自助借还安排。".format(building))
 
+    if collection:
+        for building in buildings:
+            matched = _collection_groups(rows, (building,), question)
+            if not matched:
+                gaps.append(f"现有资料没有{building}所问分类的馆藏位置和区域外借规定。")
+            for area in matched:
+                groups.append(rank_candidates(store, question, len(area), rows=area, ranker=ranker,
+                                              trace=trace, topic="library", stage="collection_area", fallback=True))
+
     if loan_question:
-        aspects = _loan_aspects(question)
+        aspects = _loan_aspects(loan_text)
         for aspect in aspects:
             applicable = [(row, sc) for row, sc in rows if sc.get("loan_aspect") == aspect
                           and sc["service"] == "loans"

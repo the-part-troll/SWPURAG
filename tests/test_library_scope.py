@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from swpurag.answer import answer_question
+from swpurag.answer import AnswerError, answer_question, validate_answer
 from swpurag.ingest import import_capture
 from swpurag.library_scope import search_library
 from swpurag.store import Store
@@ -79,6 +79,42 @@ class LibraryScopeTest(unittest.TestCase):
         hits, scope = self.search("成都总馆借的书，手机上到哪儿点续借？")
         self.assertIsNone(scope["clarification"])
         self.assertEqual([hit["locator"]["paragraph"] for hit in hits], [18])
+
+    def test_collection_location_and_lending_use_the_same_building_area(self):
+        for building, paragraphs in (("二期", {28, 29}), ("一期", {17})):
+            with self.subTest(building=building):
+                hits, scope = self.search(f"成都{building}图书馆的 TP 图书在哪一层哪个阅览区？能外借吗？")
+                self.assertEqual(scope["services"], ["collections"])
+                self.assertEqual({hit["locator"]["paragraph"] for hit in hits}, paragraphs)
+                self.assertTrue(all(hit["locator"]["library_scope"]["building"] == scope["building"]
+                                    for hit in hits))
+        hits, scope = self.search("成都二期图书馆的 TZ 类图书在哪一层？能外借吗？")
+        self.assertFalse(hits)
+        self.assertTrue(scope["unsupported"])
+
+    def test_collection_answer_receives_both_paragraphs_and_checks_quote_length(self):
+        def request(question, evidence, prompt, *args):
+            by_text = {item["text"]: item["id"] for item in evidence}
+            floor = "3楼\n收藏以中图法分类的下列图书，每种图书收藏1册，均不外借。"
+            category = next(text for text in by_text if "TP 计算机技术" in text)
+            self.assertEqual(len(evidence), 2)
+            self.assertIn("完整分类行", prompt)
+            return "mock", {"status": "answered", "follow_up": "", "claims": [{
+                "text": "成都二期三楼所列的 TP 计算机技术类图书不外借。",
+                "citations": [{"id": by_text[floor], "quote": floor},
+                              {"id": by_text[category], "quote": "TP 计算机技术"}],
+            }]}
+
+        with patch("swpurag.answer.request_model", side_effect=request):
+            answer = answer_question(self.store, "成都二期图书馆的 TP 图书在哪一层？能外借吗？", "scoped")
+        self.assertEqual(answer["status"], "answered")
+        self.assertEqual(len(answer["claims"][0]["citations"]), 2)
+        # 位置或分类的单个短标签依然不能独立作为引文。
+        for citation, short in zip(answer["claims"][0]["citations"], ("3楼", "TP")):
+            candidate = dict(answer, claims=[{"text": answer["claims"][0]["text"],
+                                              "citations": [dict(citation, quote=short)]}])
+            with self.subTest(short=short), self.assertRaisesRegex(AnswerError, "引用摘录长度无效"):
+                validate_answer(candidate, answer["evidence"])
 
     def test_public_hours_never_substitute_for_realtime_or_other_campus(self):
         for question in ("成都总馆今晚还剩多少个自习座位？", "南充分馆平时几点开？"):

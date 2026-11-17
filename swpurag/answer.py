@@ -73,6 +73,15 @@ return_policy.kind 为 carryover 时，原到期日在边界之前且指定日�
 免超期截止日不能作为本个案的延期依据。
 引文只抄 evidence.text 内的原文，不把 metadata 拼进引文。"""
 
+LIBRARY_COLLECTION_PROMPT = """
+馆藏位置和能否外借都按所问馆舍和同一馆藏区域的原文判断。用完整的分类行确认所问图书，
+再用同一区域的楼层、室号或外借规定作答。普通借阅流程不能证明这批图书可以外借。
+分类行和楼层或外借规定在不同证据中时，同时引用两处，用各自的 evidence.id 和原文摘录。
+楼层与外借限制由同一组原文共同支持时，可写在同一条 claim 并附上两处引文。
+每条 quote 去除空白后必须有 4–500 个字符，逐字复制含类号与类名的完整分类行，
+或连同楼层复制含外借规定的完整原文段落。不可单独引用楼层数字、室号或类号，
+不可补写原文没有的字词或将不连续的字段拼成一条 quote。"""
+
 CALENDAR_PROMPT = """
 只回答西南石油大学校级放假与调休上课安排。calendar_scope 标明每段的年份、节日、含首尾
 的放假区间和公告列出的调整上课日期。分别保留适用的节日、年份与日期。假期的起止和上课
@@ -378,6 +387,8 @@ def library_return_policy(policy, evidence):
 
 def answer_library(question, scope, evidence):
     prompt = SYSTEM_PROMPT.replace("2027 年普通硕士招生", "成都校区图书馆服务", 1) + LIBRARY_PROMPT
+    if "collections" in scope.get("services", ()):
+        prompt += LIBRARY_COLLECTION_PROMPT
     schedules = scope.get("hours_schedule", {})
     if schedules:
         prompt += ("\nquery_scope.hours_schedule 按馆舍给出查询日期已匹配的开放安排。"
