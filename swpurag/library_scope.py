@@ -3,6 +3,8 @@
 from datetime import date, datetime, timedelta, timezone
 import re
 
+from .capture import read_archive
+from .html import Element, TreeParser, decode_html, elements, plain_text
 from .retrieval import rank_candidates
 from .store import _search_text
 
@@ -24,7 +26,9 @@ _COLLECTION_LOCATION = re.compile(r"(?:哪(?:一|几)?|第?几)(?:层|楼)|楼�
                                   r"(?:哪里|哪儿|去哪|到哪|在哪)(?:里|儿)?(?:能|可以)?找")
 _COLLECTION_ACCESS = re.compile(r"外借|借出|借走|借回(?:家)?|带走|带回家")
 _COLLECTION_SECTION = re.compile(r"^\d+楼")
-_COLLECTION_CATEGORY = re.compile(r"^([a-z]{1,2})(?:\s+|\()(.+?)\)?$")
+_COLLECTION_CATEGORY = re.compile(r"^([a-z]{1,2}-?)(?:\s+|\()(.+?)\)?$")
+_COLLECTION_CODE = re.compile(r"(?<![a-z0-9-])[a-z]{1,2}-?(?![a-z0-9-])")
+_INLINE_COLUMN = re.compile(r"(?:^|;)\s*display\s*:\s*inline-block\s*(?:;|$)", re.IGNORECASE)
 _REALTIME = re.compile(r"(?:剩|还有|空余|空闲|空着|实时|余量|有没有).{0,10}(?:座位|座席|空位)|(?:座位|座席|空位).{0,10}(?:剩|空余|余量|空着)|余座")
 _REGULAR_WORDS = r"平时|平常|常规|通常|平日|普通|正常(?:情况下|开放|时间)|一般"
 _REGULAR = re.compile(_REGULAR_WORDS)
@@ -270,32 +274,65 @@ def _hours_rows(rows, building, day):
     return ([], [], "temporary", None) if covered_by_notice else (regular, [], "regular", None)
 
 
-def _collection_groups(rows, buildings, question):
-    """Pair a matching classification with its floor and access rules."""
-    sections = {}
-    groups = {}
-    for row, scope in sorted(rows, key=lambda item: item[0]["ordinal"]):
-        building = scope["building"]
-        if row["page_type"] != "开放时间与文献分布" or building not in buildings:
+def _archived_collection_columns(data_dir, row):
+    """Recover classification cells without changing the stored paragraph or citation."""
+    raw = read_archive(data_dir, row, "html")
+    tree = TreeParser()
+    tree.feed(decode_html(raw, None))
+    tree.close()
+    columns = {}
+    for node in elements(tree.root):
+        if node.tag != "p":
             continue
-        lines = _search_text(row["text"]).splitlines()
-        section = (row["version_id"], building)
+        cells = [plain_text(child) for child in node.children
+                 if isinstance(child, Element) and child.tag == "span"
+                 and _INLINE_COLUMN.search(child.attrs.get("style") or "")]
+        if cells:
+            columns[node.line, node.column] = cells
+    return columns
+
+
+def _collection_groups(data_dir, rows, building, question, codes):
+    """Pair each applicable classification with the floor in its document version."""
+    sections = {}
+    archives = {}
+    categories = []
+    for row, scope in sorted(rows, key=lambda item: item[0]["ordinal"]):
+        if row["page_type"] != "开放时间与文献分布" or scope["building"] != building:
+            continue
+        lines = row["text"].splitlines()
+        section = row["version_id"]
         if lines and _COLLECTION_SECTION.match(lines[0]):
             sections[section] = row
         floor = sections.get(section)
         if floor is None:
             continue
-        for line in lines:
-            category = _COLLECTION_CATEGORY.fullmatch(line)
-            if category is None:
+        digest = row["raw_sha256"]
+        if digest not in archives:
+            archives[digest] = _archived_collection_columns(data_dir, row)
+        locator = row["locator"]
+        cells = archives[digest].get((locator["line"], locator["column"]), lines)
+        for cell in cells:
+            category = _COLLECTION_CATEGORY.fullmatch(_search_text(cell))
+            if category is not None and cell in row["text"]:
+                code, name = category.groups()
+                categories.append((code, name, cell, floor, row))
+
+    explicit = {code for code, *_ in categories} & codes
+    groups = {}
+    for code, name, quote, floor, row in categories:
+        if explicit:
+            if code not in explicit:
                 continue
-            code, names = category.groups()
-            has_code = re.search(rf"(?<![a-z0-9]){code}(?![a-z0-9])", question)
-            if not has_code and not any(len(name) > 1 and name in question for name in names.split("、")):
-                continue
-            # 同馆同版内，楼层标题单独成段时也必须保留它及其中的外借条件。
-            matches = groups.setdefault(floor["chunk_id"], {floor["chunk_id"]: floor})
-            matches[row["chunk_id"]] = row
+        elif not any(len(term) > 1 and term in question
+                     and not any(other_code != code and term in other_name
+                                 for other_code, other_name, *_ in categories)
+                     for term in (name, *name.split("、"))):
+            # 「科学」等共用词无法确认类号，完整且有区分度的类名才可取证。
+            continue
+        matches = groups.setdefault(floor["chunk_id"], {floor["chunk_id"]: dict(floor, collection_floor=True)})
+        hit = matches.setdefault(row["chunk_id"], dict(row, collection_floor=False))
+        hit.setdefault("collection_items", []).append(quote)
     return [list(group.values()) for group in groups.values()]
 
 
@@ -425,10 +462,18 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
             gaps.append("现有资料无法确认{}在所问时段的自助借还安排。".format(building))
 
     if collection:
+        codes = set(_COLLECTION_CODE.findall(question))
         for building in buildings:
-            matched = _collection_groups(rows, (building,), question)
+            try:
+                matched = _collection_groups(store.data_dir, rows, building, question, codes)
+            except (OSError, ValueError, RecursionError):
+                gaps.append(f"无法核对{building}的馆藏分布原件。")
+                continue
             if not matched:
-                gaps.append(f"现有资料没有{building}所问分类的馆藏位置和区域外借规定。")
+                if codes:
+                    gaps.append(f"现有资料没有{building}所问分类的馆藏位置和区域外借规定。")
+                else:
+                    scope["clarification"] = f"请补充{building}所问图书的具体类别或索书号，当前描述无法确定馆藏分类。"
             for area in matched:
                 groups.append(rank_candidates(store, question, len(area), rows=area, ranker=ranker,
                                               trace=trace, topic="library", stage="collection_area", fallback=True))

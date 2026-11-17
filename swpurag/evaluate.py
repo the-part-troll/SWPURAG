@@ -155,7 +155,7 @@ def main():
     if not db_path.is_file():
         parser.error("database not found; import the archived pages first")
     # 独占创建结果文件以保留已有评测，逐题写入便于中断后核对。
-    with Store(db_path) as store, args.output.open("x", encoding="utf-8") as output:
+    with Store(db_path, data_dir=args.data_dir) as store, args.output.open("x", encoding="utf-8") as output:
         for question in questions:
             for method in methods:
                 result = evaluate(store, question, method, archive, args.generate)

@@ -235,7 +235,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             # SQLite 连接只在当前请求线程中使用。
-            with Store(self.server.db_path) as store:
+            with Store(self.server.db_path, data_dir=self.server.data_dir) as store:
                 result = answer_question(store, question, "scoped", 5)
             clean_answer(result)
             for evidence in result.get("evidence", []):

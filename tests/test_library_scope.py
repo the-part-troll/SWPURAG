@@ -20,7 +20,7 @@ class LibraryScopeTest(unittest.TestCase):
         manifest = json.loads((ROOT / "samples/pages.json").read_text(encoding="utf-8-sig"))
         captures = json.loads((ROOT / "samples/captures.json").read_text(encoding="utf-8-sig"))
         by_url = {row["url"]: row for row in captures}
-        cls.store = Store(":memory:")
+        cls.store = Store(":memory:", data_dir=ROOT / "data")
         for sample in manifest:
             if sample.get("topic") == "library":
                 result = import_capture(cls.store, sample, by_url[sample["url"]], ROOT / "data")
@@ -92,13 +92,30 @@ class LibraryScopeTest(unittest.TestCase):
         self.assertFalse(hits)
         self.assertTrue(scope["unsupported"])
 
+    def test_collection_uses_archived_column_boundaries_for_exact_categories(self):
+        for term, quote in (("建筑科学", "TU 建筑科学"), ("TU", "TU 建筑科学"),
+                            ("TH", "TH 机械、仪表工业"), ("数理科学和化学", "O 数理科学和化学")):
+            with self.subTest(term=term):
+                hits, scope = self.search(f"成都二期图书馆的{term}类书在哪层，能借走吗？")
+                by_paragraph = {hit["locator"]["paragraph"]: hit for hit in hits}
+                self.assertEqual(set(by_paragraph), {30, 31})
+                self.assertIn("均不外借", by_paragraph[30]["text"])
+                self.assertEqual(by_paragraph[31]["collection_items"], [quote])
+                self.assertIn(quote, by_paragraph[31]["text"])
+                self.assertIsNone(scope["clarification"])
+        hits, scope = self.search("成都二期图书馆的科学类图书在哪层，能借走吗？")
+        self.assertFalse(hits)
+        self.assertIn("具体类别或索书号", scope["clarification"])
+
     def test_collection_answer_receives_both_paragraphs_and_checks_quote_length(self):
         def request(question, evidence, prompt, *args):
             by_text = {item["text"]: item["id"] for item in evidence}
             floor = "3楼\n收藏以中图法分类的下列图书，每种图书收藏1册，均不外借。"
             category = next(text for text in by_text if "TP 计算机技术" in text)
             self.assertEqual(len(evidence), 2)
-            self.assertIn("完整分类行", prompt)
+            self.assertIn("完整分类项", prompt)
+            self.assertIn(["TP 计算机技术"], [item.get("collection_items") for item in evidence])
+            self.assertEqual(category, "TP 计算机技术")
             return "mock", {"status": "answered", "follow_up": "", "claims": [{
                 "text": "成都二期三楼所列的 TP 计算机技术类图书不外借。",
                 "citations": [{"id": by_text[floor], "quote": floor},
@@ -115,6 +132,23 @@ class LibraryScopeTest(unittest.TestCase):
                                               "citations": [dict(citation, quote=short)]}])
             with self.subTest(short=short), self.assertRaisesRegex(AnswerError, "引用摘录长度无效"):
                 validate_answer(candidate, answer["evidence"])
+
+    def test_collection_short_label_expands_only_from_the_correct_source(self):
+        question = "成都二期图书馆的 TH 类书在哪一层，能借走吗？"
+
+        def request(text, evidence, prompt, *args):
+            floor = next(item for item in evidence if "均不外借" in item["text"])
+            return "mock", {"status": "answered", "follow_up": "", "claims": [{
+                "text": "该馆藏在四楼，不能外借。",
+                "citations": [{"id": floor["id"], "quote": short}],
+            }]}
+
+        for short, status in (("4楼", "answered"), ("1楼", "unavailable")):
+            with self.subTest(short=short), patch("swpurag.answer.request_model", side_effect=request):
+                answer = answer_question(self.store, question, "scoped")
+                self.assertEqual(answer["status"], status)
+                if status == "answered":
+                    self.assertIn("均不外借", answer["claims"][0]["citations"][0]["quote"])
 
     def test_public_hours_never_substitute_for_realtime_or_other_campus(self):
         for question in ("成都总馆今晚还剩多少个自习座位？", "南充分馆平时几点开？"):

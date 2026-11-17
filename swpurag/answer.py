@@ -74,13 +74,14 @@ return_policy.kind 为 carryover 时，原到期日在边界之前且指定日�
 引文只抄 evidence.text 内的原文，不把 metadata 拼进引文。"""
 
 LIBRARY_COLLECTION_PROMPT = """
-馆藏位置和能否外借都按所问馆舍和同一馆藏区域的原文判断。用完整的分类行确认所问图书，
+馆藏位置和能否外借都按所问馆舍和同一馆藏区域的原文判断。用 collection_items 中完整的单个分类项确认所问图书，
 再用同一区域的楼层、室号或外借规定作答。普通借阅流程不能证明这批图书可以外借。
-分类行和楼层或外借规定在不同证据中时，同时引用两处，用各自的 evidence.id 和原文摘录。
+分类项和楼层或外借规定在不同证据中时，同时引用两处，用各自的 evidence.id 和原文摘录。
 楼层与外借限制由同一组原文共同支持时，可写在同一条 claim 并附上两处引文。
-每条 quote 去除空白后必须有 4–500 个字符，逐字复制含类号与类名的完整分类行，
-或连同楼层复制含外借规定的完整原文段落。不可单独引用楼层数字、室号或类号，
-不可补写原文没有的字词或将不连续的字段拼成一条 quote。"""
+每条 quote 去除空白后必须有 4–500 个字符，逐字复制含类号与类名的完整分类项，双列时只摘引用到的分类项，
+直接复制所选 collection_items 的整项。引用楼层与外借限制时，把对应 text 中的楼层和规定一同逐字复制，
+不要只取楼层号或「不外借」。分类与楼层和外借规定都在同一段时，摘录须同时保留三项。
+不可只摘数字或类号，也不可补写原文没有的字词或把不连续字段拼成一条 quote。"""
 
 CALENDAR_PROMPT = """
 只回答西南石油大学校级放假与调休上课安排。calendar_scope 标明每段的年份、节日、含首尾
@@ -348,6 +349,11 @@ def synthesize(question, evidence, system_prompt=SYSTEM_PROMPT, subquestions=(),
                 )},
                 **locator.get("library_scope", {}),
             }
+            if item.get("collection_items"):
+                entry["collection_items"] = item["collection_items"]
+                if not item.get("collection_floor") and len(item["collection_items"]) == 1:
+                    # 分段时只把命中的完整分类项交给模型，证据仍保留整个可回查原段。
+                    entry["text"] = item["collection_items"][0]
         if item.get("topic") == "school_calendar":
             entry["calendar_scope"] = locator["calendar_scope"]
         if locator.get("kind") == "pdf":
@@ -358,12 +364,45 @@ def synthesize(question, evidence, system_prompt=SYSTEM_PROMPT, subquestions=(),
         system_prompt += PDF_PROMPT
     try:
         model, candidate = request_model(question, context, system_prompt, subquestions, query_scope)
+        if query_scope and "collections" in query_scope.get("services", ()):
+            _complete_collection_quotes(candidate, evidence)
         answer = (validate_parts(candidate, evidence, subquestions) if subquestions
                   else validate_answer(candidate, evidence))
         result = dict(answer, model=model)
     except AnswerError as error:
         result = {"status": "unavailable", "claims": [], "error": str(error)}
     return result
+
+
+def _complete_collection_quotes(candidate, evidence):
+    # 只给同一条已确认的馆藏证据补原文上下文，未知编号或错引仍交原有校验拒收。
+    by_id = {}
+    for item in evidence:
+        items = item.get("collection_items", [])
+        if item.get("collection_floor"):
+            original = item["text"]
+        elif len(items) == 1:
+            original = items[0]
+        else:
+            continue
+        if 4 <= len(normalize_quote(original)) <= 500:
+            by_id[item["id"]] = original
+    claims = candidate.get("claims") if isinstance(candidate, dict) else None
+    if not isinstance(claims, list):
+        return
+    for claim in claims:
+        citations = claim.get("citations") if isinstance(claim, dict) else None
+        if not isinstance(citations, list):
+            continue
+        for citation in citations:
+            if not isinstance(citation, dict) or type(citation.get("id")) is not int:
+                continue
+            quote = citation.get("quote")
+            original = by_id.get(citation["id"])
+            if original and isinstance(quote, str):
+                short = normalize_quote(quote)
+                if 2 <= len(short) < 4 and short in normalize_quote(original):
+                    citation["quote"] = original
 
 
 def library_return_policy(policy, evidence):

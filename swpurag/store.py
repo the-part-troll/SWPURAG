@@ -5,6 +5,7 @@ import re
 import sqlite3
 import unicodedata
 from datetime import date, datetime, timezone
+from pathlib import Path
 from urllib.parse import urlsplit
 
 
@@ -142,7 +143,10 @@ def _capture_instant(value):
 
 
 class Store:
-    def __init__(self, db_path):
+    data_dir = Path("data")
+
+    def __init__(self, db_path, *, data_dir=Path("data")):
+        self.data_dir = Path(data_dir)
         self.db = sqlite3.connect(str(db_path), timeout=10)
         self.db.row_factory = sqlite3.Row
         try:

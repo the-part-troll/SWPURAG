@@ -170,7 +170,7 @@ def main():
         parser.error("database not found; run the offline import first")
     if args.action == "evaluate" and args.output is None:
         parser.error("evaluate requires --output")
-    with Store(db_path) as store:
+    with Store(db_path, data_dir=args.data_dir) as store:
         rows = sorted(store.current_chunks(), key=lambda row: row["chunk_id"])
         if (store.stats()["documents"], len(rows)) != (13, 747):
             parser.error("this comparison requires the original 13 documents and 747 current blocks")

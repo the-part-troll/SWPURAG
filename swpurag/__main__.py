@@ -198,7 +198,7 @@ def main():
             from .server import serve
 
             return serve(db_path, args.data_dir, args.port)
-        with Store(db_path) as store:
+        with Store(db_path, data_dir=args.data_dir) as store:
             if args.command in ("import", "fetch"):
                 return import_pages(store, args)
             if args.command == "stats":
