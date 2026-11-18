@@ -51,6 +51,21 @@ class SchoolCalendarTest(unittest.TestCase):
         self.assertEqual(list(questions), ["library"])
         self.assertTrue(scope["library"]["clarification"])
 
+    def test_retest_request_routes_but_retest_background_does_not(self):
+        question = ("2026年10月7日还是西南石油大学的国庆假期吗？同一天成都二期图书馆早上几点能进去？"
+                    "我想把西南石油大学2027年硕士复试记到日历上，能告诉我确切日期吗？")
+        topics = topic_questions(question)
+        self.assertEqual(list(topics), ["school_calendar", "library", "admissions"])
+        self.assertIn("2026年10月7日", topics["library"])
+        self.assertNotIn("2027年", topics["library"])
+        background = "我在准备西南石油大学2027年硕士复试，想找地方看书。2026年10月1日成都二期图书馆进得去吗？"
+        evidence, routed, scope = prepare_retrieval(self.store, background)
+        self.assertEqual(list(routed), ["library"])
+        self.assertEqual(scope["library"]["date"], "2026-10-01")
+        self.assertEqual(scope["library"]["hours_schedule"], {"成都分馆": "closed"})
+        self.assertEqual([(hit["url"].rsplit("/", 1)[-1], hit["locator"]["paragraph"]) for hit in evidence],
+                         [("20260915.html", 2)])
+
     def test_same_calendar_day_inherits_month_and_day_but_respects_last_year(self):
         question = "2026 年 10 月 4 日学校还放假吗？去年同一天成都一期图书馆开门吗？"
         library = topic_questions(question)["library"]

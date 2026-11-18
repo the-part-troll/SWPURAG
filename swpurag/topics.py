@@ -14,8 +14,11 @@ _ADMISSIONS = re.compile(
     r"全日制|拟招|学费|同等学力|" + _PROGRAM.pattern
 )
 _ADMISSION_ACTION = re.compile(r"报名|报考|招生|初试|复试分数|研招|统考|拟招|学费|考哪|考什么|考点|推免")
+_ADMISSION_ARRANGEMENT = re.compile(
+    r"(?:初试|复试)[^。？！?]{0,64}(?:日期|时间|哪[一两几]?天|哪一年|哪年|几月|几号|何时|什么时候|哪栋楼|地点)"
+)
 _EXAM_SUBJECT = re.compile(r"(?:第[一二三四1234][门科]|专业课|科目).{0,8}(?:考啥|考什么|考哪|是啥|是什么)")
-_CALENDAR = re.compile(r"放[^。？！；，,?]{0,8}假|放(?:哪[几一]?|几)天|调休|补课|补班|教学日历")
+_CALENDAR = re.compile(r"放[^。？！；，,?]{0,8}假|放(?:哪[几一]?|几)天|调休|补课|补班|教学日历|(?:还是|还在).{0,20}假期")
 _TEACHING = re.compile(r"上课|上班|有(?:没有)?课|没课|课表|课程|补哪天|补星期|补周几|还在假期|休假")
 _HOLIDAY_QUESTION = re.compile(
     r"(?:国庆|中秋|元旦|春节|清明|劳动节|五一|端午|寒假|暑假).{0,12}"
@@ -41,14 +44,14 @@ _IMPLICIT_QUESTION_BREAK = re.compile(
 _CLAUSE = re.compile(r"([。？！?!；;])")
 
 
-def _explicit_topic(fragment, has_library, catalog_question, calendar_context):
+def _explicit_topic(fragment, has_library, catalog_question, calendar_context, admission_request):
     if _LIBRARY.search(fragment):
         return "library"
     if has_library and _DEPENDENT_HOLIDAY.search(fragment):
         return None
     if _CALENDAR.search(fragment) or _HOLIDAY_QUESTION.search(fragment):
         return "school_calendar"
-    if _ADMISSIONS.search(fragment) and (_ADMISSION_ACTION.search(fragment) or not has_library):
+    if _ADMISSIONS.search(fragment) and (_ADMISSION_ACTION.search(fragment) or not has_library or admission_request):
         return "admissions"
     if catalog_question and (_PROGRAM.search(fragment) or _EXAM_SUBJECT.search(fragment)):
         return "admissions"
@@ -102,9 +105,12 @@ def topic_questions(question):
         # 代码和学习方式也可描述图书馆读者，须有明确的科目问法才单独路由。
         catalog_question = bool(_PROGRAM.search(clause) and "全日制" in clause and _EXAM_SUBJECT.search(clause))
         calendar_context = bool(re.search(r"学校|全校|校级|中秋|国庆|调休", clause) or _SHARED_DAY.search(clause))
+        # 请求和招生事项可以被逗号分开，图书馆问法中的时间词不激活招生背景。
+        admission_request = any(not _LIBRARY.search(match[0]) for match in _ADMISSION_ARRANGEMENT.finditer(clause))
         fragments = [fragment for part in _BREAK.split(clause)
                      if part for fragment in _IMPLICIT_QUESTION_BREAK.split(part) if fragment]
-        labels = [_explicit_topic(fragment, has_library, catalog_question, calendar_context) for fragment in fragments]
+        labels = [_explicit_topic(fragment, has_library, catalog_question, calendar_context, admission_request)
+                  for fragment in fragments]
         for i, (fragment, label) in enumerate(zip(fragments, labels)):
             # 逗号隔开的日期若紧跟馆舍问句，则归到该馆舍所在主题。
             next_label = next((topic for topic in labels[i + 1:] if topic), None)

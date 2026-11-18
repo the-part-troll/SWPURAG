@@ -31,6 +31,23 @@ class AdmissionExpansionTest(unittest.TestCase):
                      for row in evidence if row["rank"] is not None}
         self.assertTrue({("8650.htm", 24), ("8710.htm", 41)} <= positions)
 
+    def test_exam_tasks_keep_their_own_charter_evidence(self):
+        for question, paragraph in (
+            ("西南石油大学2027年硕士招生的初试是哪一年、哪两天？", 76),
+            ("西南石油大学2027年硕士初试只带学生证行吗，进考场要出示哪些证件？", 82),
+            ("西南石油大学2027年法学院全日制法律（非法学）的复试定在几月几号，具体在哪栋楼？", 86),
+        ):
+            with self.subTest(question=question):
+                evidence, _, _ = prepare_retrieval(self.store, question)
+                self.assertEqual([(hit["url"].rsplit("/", 1)[-1], hit["locator"]["paragraph"]) for hit in evidence],
+                                 [("8520.htm", paragraph)])
+        trace = {}
+        prepare_retrieval(self.store, "西南石油大学2027年硕士初试时间，第一天外语几点开始？", trace=trace)
+        timetable = next(hit["chunk_id"] for hit in self.store.current_chunks()
+                         if hit["url"].endswith("8520.htm") and hit["locator"]["paragraph"] == 78)
+        # 时刻问句保留原有场次候选，不能被仅含日期的用途筛选排除。
+        self.assertTrue(any(timetable in batch["candidate_ids"] for batch in trace["batches"]))
+
     def test_personal_gap_does_not_remove_the_public_deadline(self):
         question = "我的四川研考网报显示待补充，我还缺哪份材料、多久能通过？另外考生补材料最晚几点？"
         calls = []

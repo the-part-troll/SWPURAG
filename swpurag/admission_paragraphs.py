@@ -16,6 +16,23 @@ _SPECIAL_REQUIREMENT = re.compile(r"单独考试|单考|专项|工商管理|公�
 _PROVINCE = re.compile(r"四川|川内|全省|省内")
 _PROVINCE_CAPACITY = re.compile(r"考位.{0,8}(?:够|紧张|充足|多少|容量)|(?:有|设|总共|整体).{0,10}考位")
 _OVERALL_PROVINCE = re.compile(r"全省|省内.*整体|全四川")
+_PROCESS_CLAUSE = re.compile(r"[，,。；;？！?!]")
+_FIRST_EXAM_DATE = re.compile(r"初试.{0,16}(?:哪(?:一|两|几)?[年天日]|几月|几号|何时|什么时候|日期|时间|定在|安排在)")
+_ENTRANCE_DOCUMENTS = re.compile(r"准考证|(?:带|出示|凭|携带).{0,12}(?:证件|身份证|学生证)|进考场")
+_RETEST_ARRANGEMENTS = re.compile(
+    r"复试.{0,36}(?:确切日期|具体时间|日期|时间|定在|哪(?:一|两|几)?[天日]|几月|几号|何时|什么时候|地点|在哪|哪栋|哪里|哪儿)"
+)
+_OTHER_ADMISSION_TASK = re.compile(
+    r"报考资格|报考条件|同等学力|学历|年限|加试|加考|科目|第四门|考什么|考啥|专业课|综合测试|"
+    r"招生计划|人数|费用|学费|退费|取消|缺考|网报|报名|确认|缴费|照片|审核|材料|证明|选点|考位|"
+    r"几点|上午|下午|第[一二三四1234]天|开考|时长|小时|各科|每科|"
+    r"座号|座位号|哪间考场|考场分配|考场安排"
+)
+_PROCESS_PARAGRAPHS = {
+    "first_exam_date": re.compile(r"初试时间[:：].*\d{4}年\d{1,2}月"),
+    "entrance_documents": re.compile(r"准考证.*下载打印.*有效居民身份证.*参加初试和复试"),
+    "retest_arrangements": re.compile(r"复试时间.*地点.*研究生院网站.*相关学院"),
+}
 
 # 只给具有明确对象/用途的问答段落加限制。标题与回答分别按原文识别，段落换位置仍可校验。
 _FAQ_PARAGRAPHS = {
@@ -27,6 +44,25 @@ _FAQ_PARAGRAPHS = {
 }
 _FULL_SITE_RULE = re.compile(r"应届本科毕业生.*教学点所在地.*其他考生.*工作或户籍所在地.*招生单位有特殊要求")
 _JUNIOR_COLLEGE_RULE = re.compile(r"国家承认的高职\(专科\)毕业学历.*满2年.*毕业后到录取当年入学前.*同等学力身份报考")
+
+
+def admission_process_purposes(question):
+    """Identify the requested exam step without treating all exam mentions as dates."""
+    purposes = []
+    if any(_FIRST_EXAM_DATE.search(clause) and not re.search(r"准考证|打印|出分|成绩|查分|考场|座号|座位号|考位", clause)
+           for clause in _PROCESS_CLAUSE.split(question)):
+        purposes.append("first_exam_date")
+    if re.search(r"初试|复试|考试|考场|准考证", question) and _ENTRANCE_DOCUMENTS.search(question):
+        purposes.append("entrance_documents")
+    retest = _RETEST_ARRANGEMENTS.search(question)
+    if retest and not re.search(r"毕业|加试|加考|同等学力|资格", retest.group()):
+        purposes.append("retest_arrangements")
+    return purposes
+
+
+def admission_process_only(question):
+    """Keep procedure-only questions out of catalog and registration evidence."""
+    return bool(admission_process_purposes(question) and not _OTHER_ADMISSION_TASK.search(question))
 
 
 def applicable_admission_paragraphs(rows, question, *, own_unit, exam_site):
@@ -48,11 +84,20 @@ def applicable_admission_paragraphs(rows, question, *, own_unit, exam_site):
         "province_capacity": bool(_PROVINCE.search(question) and _PROVINCE_CAPACITY.search(question)
                                   and (not exam_site or _OVERALL_PROVINCE.search(question))),
     }
+    process_purposes = admission_process_purposes(question)
+    process_only = admission_process_only(question)
     candidates = []
-    priority = {"site_branches": [], "fresh_site": [], "self_study_site": [], "junior_college": []}
+    priority = {purpose: [] for purpose in process_purposes}
+    priority.update({"site_branches": [], "fresh_site": [], "self_study_site": [], "junior_college": []})
     for row in rows:
         role = row.get("role")
         body = re.sub(r"\s+", "", row["text"]).replace("（", "(").replace("）", ")")
+        processes = [purpose for purpose in process_purposes if role == "admission_unit"
+                     and "招生章程" in row["title"] and _PROCESS_PARAGRAPHS[purpose].search(body)]
+        if process_only and not processes:
+            continue
+        for purpose in processes:
+            priority[purpose].append(row)
         if role == "provincial_general":
             purpose = next((name for name, pattern in _FAQ_PARAGRAPHS.items() if pattern.search(body)), None)
             if purpose and not allowed[purpose]:

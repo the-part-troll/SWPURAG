@@ -17,7 +17,7 @@ _BUILDINGS = {
     _MAIN: r"总馆|一期(?:图书馆|馆)?|主馆",
     _BRANCH: r"分馆|二期(?:图书馆|馆)?|明辨楼\s*f\s*区",
 }
-_HOURS = re.compile(r"开馆|关馆|闭馆|关门|开放|开门|开到|自习|能进|入馆|营业|阅览|开不开|还开吗|恢复了(?:吗|没)")
+_HOURS = re.compile(r"开馆|关馆|闭馆|关门|开放|开门|开到|自习|能进|进得去|入馆|营业|阅览|开不开|还开吗|恢复了(?:吗|没)")
 _CLOCK_QUESTION = re.compile(r"几点|多早|最晚|什么时间|何时|时间|时段|营业多久|(?:上午|下午|晚上)\s*\d")
 _MACHINE = re.compile(r"(?:自动|自助)(?:借还|还书|借书)|(?:借还|还书)(?:机|仪)")
 _LOANS = re.compile(r"借阅|借书|借的书|还书|续借|续期|续(?:上)?一下|能续|可续|借期|归还|借还|借几本|借多少本|外借|超期")
@@ -29,7 +29,7 @@ _COLLECTION_SECTION = re.compile(r"^\d+楼")
 _COLLECTION_CATEGORY = re.compile(r"^([a-z]{1,2}-?)(?:\s+|\()(.+?)\)?$")
 _COLLECTION_CODE = re.compile(r"(?<![a-z0-9-])[a-z]{1,2}-?(?![a-z0-9-])")
 _INLINE_COLUMN = re.compile(r"(?:^|;)\s*display\s*:\s*inline-block\s*(?:;|$)", re.IGNORECASE)
-_REALTIME = re.compile(r"(?:剩|还有|空余|空闲|空着|实时|余量|有没有).{0,10}(?:座位|座席|空位)|(?:座位|座席|空位).{0,10}(?:剩|空余|余量|空着)|余座")
+_REALTIME = re.compile(r"(?:剩|还有|空余|空闲|空着|实时|余量|有没有).{0,10}(?:座位|座席|空位|空座)|(?:座位|座席|空位|空座).{0,10}(?:剩|空余|余量|空着)|余座")
 _REGULAR_WORDS = r"平时|平常|常规|通常|平日|普通|正常(?:情况下|开放|时间)|一般"
 _REGULAR = re.compile(_REGULAR_WORDS)
 _EXTENDED_HOURS = re.compile(

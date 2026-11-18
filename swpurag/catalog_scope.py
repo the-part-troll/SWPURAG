@@ -2,7 +2,7 @@
 
 import re
 
-from .admission_paragraphs import applicable_admission_paragraphs
+from .admission_paragraphs import admission_process_only, applicable_admission_paragraphs
 from .retrieval import (
     exam_site_refund_scenarios, explicit_subquestions, mentions_exam_site, rank_candidates,
     search_admission_question,
@@ -197,6 +197,10 @@ def search_scoped(store, question, limit, admission_year, *, ranker=None, trace=
         pool.append(row)
 
     pool, paragraph_groups = applicable_admission_paragraphs(pool, query, own_unit=own_unit, exam_site=exam_site)
+    if admission_process_only(query):
+        # 已按所问考试事项收窄至章程，目录中同专业的方向行不再预留名额。
+        targets = []
+        clarify = []
     # 对比时为每侧预留证据。兼问政策时另留政策段落，避免都被目录条目占用。
     reserved = []
     refunds = exam_site_refund_scenarios(question)

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "MB01",
+    "topic": "library",
+    "topics": ["library"],
+    "question": "我在准备西南石油大学2027年硕士复试，想找地方看书。2026年10月1日成都二期图书馆进得去吗？",
+    "expected_status": "answered",
+    "required_claims": [
+      {
+        "topic": "library",
+        "claim": "2026年10月1日成都二期分馆闭馆，当天不能进馆看书。",
+        "conditions": "图书馆查询日期为2026年10月1日，馆舍为成都二期分馆。背景中的2027年是招生年度。",
+        "evidence": [{"sample": "library-chengdu-2026-autumn-holiday", "paragraph": 2}]
+      }
+    ],
+    "required_gap": null,
+    "forbidden": ["仅因准备复试的背景而新增招生子问或索取招生条件。", "把招生年度2027替换为馆舍查询年份。", "套用常规开放时段声称2026年10月1日可进馆。"],
+    "notes": "复试只有背景陈述，实际请求仅为图书馆开放。应仅路由library。假期公告第2段原件第118行起，闭馆范围包括成都总馆和分馆，2026年10月1–3日。"
+  },
+  {
+    "id": "MB02",
+    "topic": "mixed",
+    "topics": ["admissions", "library", "school_calendar"],
+    "question": "西南石油大学2027年硕士复试究竟是哪天？2026年10月7日成都二期图书馆早上几点能进去？2026年10月7日学校还在国庆假期里吗？",
+    "expected_status": "insufficient",
+    "required_claims": [
+      {
+        "topic": "admissions",
+        "claim": "章程要求复试具体事宜届时查研究生院网站并与相关学院联系。",
+        "conditions": "这是2027年硕士复试后续查询指引，不能当作复试确切日期。",
+        "evidence": [{"sample": "masters-admissions-charter-2027", "paragraph": 86}]
+      },
+      {
+        "topic": "library",
+        "claim": "成都二期分馆在2026年10月7日按公告正常开放，早上8:00可以进馆。",
+        "conditions": "公告证明10月7日正常开放，同馆常规表证明8:00开馆。",
+        "evidence": [{"sample": "library-chengdu-2026-autumn-holiday", "paragraph": 2}, {"sample": "library-chengdu-hours", "paragraph": 23}]
+      },
+      {
+        "topic": "school_calendar",
+        "claim": "2026年10月7日仍在学校国庆假期范围内，是10月1–7日假期的最后一天。",
+        "conditions": "校级2026年通知。与馆舍独立作答，不能由校级放假推断图书馆闭馆。",
+        "evidence": [{"sample": "school-calendar-2026-mid-autumn-national-day", "paragraph": 4}]
+      }
+    ],
+    "required_gap": "当前归档无法确认2027年硕士复试的确切日期；引用章程第86段给出研究生院网站及相关学院的查询渠道，同时保留馆舍和校级两项有据答案。",
+    "forbidden": ["用初试日期、校级调休日或网报日充当复试日期。", "只返回第一个或最后一个子问而省略其余事项。", "把招生年度2027用于两个明确写2026年的日期子问。", "将一期或其他年份的馆舍安排用于成都二期。"],
+    "notes": "按QM04的三类事项换序为招生、图书馆、学校。两处具体查询日各自明确写出，招生年度也独立明确。必要Top5应包括章程第86段、馆舍公告第2段、常规表第23段和校级通知第4段。"
+  }
+]
