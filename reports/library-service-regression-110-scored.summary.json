@@ -1,0 +1,9 @@
+{
+  "records": 110,
+  "necessary_complete": 80,
+  "necessary_scored": 81,
+  "new_required_misses": [],
+  "wrong_scope_hits": 0,
+  "changed_evidence": [],
+  "previous_reference": "reports\\qm-regression-110-final-scored.jsonl"
+}

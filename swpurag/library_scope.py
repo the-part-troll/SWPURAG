@@ -17,10 +17,22 @@ _BUILDINGS = {
     _MAIN: r"总馆|一期(?:图书馆|馆)?|主馆",
     _BRANCH: r"分馆|二期(?:图书馆|馆)?|明辨楼\s*f\s*区",
 }
-_HOURS = re.compile(r"开馆|关馆|闭馆|关门|开放|开门|开到|自习|能进|进得去|入馆|营业|阅览|开不开|还开吗|恢复了(?:吗|没)")
+_HOURS = re.compile(r"开馆|关馆|闭馆|关门|开放|开门|开到|自习|能进|进得去|入馆|营业|阅览|开不开|还开吗|恢复了(?:吗|没)|"
+                    r"读到\s*(?=\d|[一二三四五六七八九十两]+点|几点|多晚)")
 _CLOCK_QUESTION = re.compile(r"几点|多早|最晚|什么时间|何时|时间|时段|营业多久|(?:上午|下午|晚上)\s*\d")
-_MACHINE = re.compile(r"(?:自动|自助)(?:借还|还书|借书)|(?:借还|还书)(?:机|仪)")
+_CLOCK_VALUE = re.compile(r"(?<!\d)(?:[01]?\d|2[0-3]):[0-5]\d(?!\d)")
+_MACHINE = re.compile(r"(?:(?:自动|自助)(?:借还|还书|借书)(?:机|仪)?|(?:借还|还书|借书)(?:机|仪))"
+                      r"\s*(?:借还|还书|借书|办理归还|归还)?")
+_MACHINE_PERIOD = re.compile(r"延时开放(?:的)?(?:时段|时间|期间|之后|后)|开馆期间|闭馆之前|闭馆前")
 _LOANS = re.compile(r"借阅|借书|借的书|还书|续借|续期|续(?:上)?一下|能续|可续|借期|归还|借还|借几本|借多少本|外借|超期")
+_ELECTRONIC_RESOURCE = re.compile(r"电子资源|数据库|知网|cnki|万方|web of science")
+_NETWORK_ACCESS = re.compile(r"校外|在家|家里|认证|vpn|carsi|登录|登陆|想登|账号|账户")
+_PERSONAL_RESOURCE = re.compile(r"账号|账户|知网|cnki|万方|web of science|(?:指定|具体|这个|该)数据库")
+_LOGIN_QUESTION = re.compile(r"能否|是否|可不可以|可以.{0,12}吗|能.{0,12}吗|能不能|能确认")
+_AUTH_METHODS = re.compile(r"(?:哪[些几种]|几种|怎么|如何|怎样|什么).{0,12}(?:认证|办法|方式|途径)|"
+                           r"(?:认证|身份验证).{0,12}(?:怎么|几种|哪些)")
+_NETWORK_ONLY = re.compile(r"校外(?:访问|网络?|用|登录)|在校外")
+_COPY_CHECKOUT_AMBIGUOUS = re.compile(r"记不清|不确定|不知道|忘了|还是")
 _COLLECTION_OBJECT = re.compile(r"馆藏|索书号|书库|阅览[区室]|类.{0,6}书|(?<![a-z0-9])[a-z]{1,2}(?![a-z0-9])")
 _COLLECTION_LOCATION = re.compile(r"(?:哪(?:一|几)?|第?几)(?:层|楼)|楼层|哪(?:个|间)(?:阅览区|书库)|"
                                   r"(?:哪里|哪儿|去哪|到哪|在哪)(?:里|儿)?(?:能|可以)?找")
@@ -351,6 +363,11 @@ def _loan_aspects(question):
     return aspects
 
 
+def _electronic_access_rows(rows):
+    return [row for row, _ in rows if "图书馆利用指南" in row["page_type"]
+            and all(marker in row["text"] for marker in ("校外访问电子资源", "统一身份认证", "校园VPN", "CARSI"))]
+
+
 def split_library_return_question(question):
     """Separate explicit companion questions after a holiday return rule was matched."""
     returned, other = [], []
@@ -383,15 +400,31 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
     # 同一批馆藏的外借条件由区域原文说明，只有独立的借还或续借事项进入通用借阅。
     loan_text = _COLLECTION_LOCATION.sub("", _COLLECTION_ACCESS.sub("", question)) if collection else question
     # 自助借还设备的可用时间与读者借期、续借次数分别取证。
+    loan_text = _MACHINE.sub("", loan_text)
     holiday_return = bool(_RETURN_CONTEXT.search(loan_text) and _HOLIDAY_RETURN.search(loan_text))
-    loan_question = holiday_return or bool(_LOANS.search(_MACHINE.sub("", loan_text)))
+    copy_checkout = "外借复印" in loan_text or "拿出去复印" in loan_text
+    copy_ambiguous = copy_checkout and "普通借阅" in loan_text and _COPY_CHECKOUT_AMBIGUOUS.search(loan_text)
+    loan_question = holiday_return or copy_checkout or bool(_LOANS.search(loan_text))
+    electronic_access = bool(_ELECTRONIC_RESOURCE.search(question) and _NETWORK_ACCESS.search(question))
+    personal_access = electronic_access and _PERSONAL_RESOURCE.search(question) and _LOGIN_QUESTION.search(question)
+    authentication_methods = electronic_access and (not personal_access or bool(_AUTH_METHODS.search(question)))
     realtime = bool(_REALTIME.search(question))
     # 还书问句中的「几点」本身不表示询问开放时间。
     hours_text = re.sub(r"阅览[区室]", "", question) if collection else question
-    reading_hours = bool(_HOURS.search(hours_text) or (not holiday_return and "几点" in question)) and not realtime
+    if machine:
+        # 带有设备的分句保留设备前的独立开放问题，设备后的时间与动作由设备查询处理。
+        hours_text = "，".join(_MACHINE_PERIOD.sub("", _MACHINE.split(clause, maxsplit=1)[0])
+                              for clause in _DATE_CLAUSE.split(hours_text))
+    reading_hours = bool(_HOURS.search(hours_text) or (not holiday_return and "几点" in hours_text)) and not realtime
     hours = machine or reading_hours
-    services = (["hours"] if hours else []) + (["collections"] if collection else []) + (["loans"] if loan_question else [])
-    reader = [name for name, pattern in _READER.items() if re.search(pattern, question)]
+    services = (["hours"] if reading_hours else []) + (["devices"] if machine else [])
+    services += (["collections"] if collection else []) + (["loans"] if loan_question else [])
+    if electronic_access:
+        services.append("electronic_access")
+    # 校外联网不说明持证身份。只有兼问普通借阅时才另查读者身份表述。
+    reader_text = _NETWORK_ONLY.sub("", question) if electronic_access and loan_question else question
+    reader = [] if electronic_access and not loan_question else [
+        name for name, pattern in _READER.items() if re.search(pattern, reader_text)]
     scope = {
         "topic": "library", "campus": _CHENGDU if "成都" in question or buildings else None,
         "building": "、".join(buildings) or None, "date": day, "date_source": date_source,
@@ -408,6 +441,8 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
         return [], scope
     if realtime:
         gaps.append("现有公开存档没有该时点的实时剩余座位信息。")
+    if personal_access:
+        gaps.append("现有资料无法确认您的个人账号权限，也无法确认该账号能否登录所问的数据库。")
     if not services:
         if not gaps:
             gaps.append("现有资料未覆盖所问的图书馆服务。")
@@ -432,6 +467,13 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
         return [], scope
 
     groups = []
+    if authentication_methods:
+        applicable = _electronic_access_rows(rows)
+        if applicable:
+            groups.append(rank_candidates(store, question, 1, rows=applicable, ranker=ranker,
+                                          trace=trace, topic="library", stage="electronic_access", fallback=True))
+        else:
+            gaps.append("现有资料缺少成都校区图书馆校外访问电子资源的认证说明。")
     for building in buildings if hours else ():
         primary, regular, kind, aspect = _hours_rows(rows, building, day)
         scope["notice_kind"] = kind
@@ -441,25 +483,36 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
             scope.setdefault("hours_schedule", {})[building] = "regular_fallback"
             if _EXTENDED_HOURS.search(question):
                 scope["no_applicable_extension"] = True
-        machine_supported = kind == "regular" and any(_MACHINE.search(row["text"]) for row in primary)
-        if primary and (reading_hours or machine_supported):
+        if primary and reading_hours:
             groups.append(rank_candidates(store, question, 1, rows=primary, ranker=ranker,
                                           trace=trace, topic="library", stage="hours", fallback=True))
         if not primary and reading_hours:
             gaps.append("现有资料没有{}在所问日期适用的开放时间。".format(building))
         # 晚间延时只调整截止时间。兼问几点开馆时，才补充常规开馆资料。
-        if aspect == "evening_only" and re.search(r"开馆|开门|几点(?:开|能进)", question):
+        if aspect == "evening_only" and re.search(r"开馆|开门|几点(?:开|能进)", hours_text):
             groups.append(rank_candidates(store, question, 1, rows=regular, ranker=ranker,
                                           trace=trace, topic="library", stage="regular_opening", fallback=True))
-        if aspect == "regular_resume" and _CLOCK_QUESTION.search(question):
+        if reading_hours and aspect == "regular_resume" and _CLOCK_QUESTION.search(hours_text):
             # 恢复公告证明当天正常开放，具体钟点由同馆的常规表证明。
             if regular:
                 groups.append(rank_candidates(store, question, 1, rows=regular, ranker=ranker,
                                               trace=trace, topic="library", stage="resumed_hours", fallback=True))
             else:
                 gaps.append("现有资料没有{}恢复常规开放后的具体时段。".format(building))
-        if machine and not machine_supported:
-            gaps.append("现有资料无法确认{}在所问时段的自助借还安排。".format(building))
+        if machine:
+            # 常规表的设备安排只覆盖有明确设备描述的常规开放，不外推到临时延时。
+            device_rows = [row for row in primary if _MACHINE.search(row["text"])] if kind == "regular" else []
+            if device_rows:
+                groups.append(rank_candidates(store, question, 1, rows=device_rows, ranker=ranker,
+                                              trace=trace, topic="library", stage="devices", fallback=True))
+            else:
+                times = set(_CLOCK_VALUE.findall(question))
+                when = next(iter(times)) if len(times) == 1 else "所问时段"
+                if day:
+                    when = f"{day} {when}"
+                device = "自助还书机" if "还书机" in question else "自助借还设备"
+                prefix = "延时公告只说明馆舍开放时间。" if aspect == "evening_only" else ""
+                gaps.append(f"{prefix}现有资料无法确认{building}在{when}的{device}是否可用。")
 
     if collection:
         codes = set(_COLLECTION_CODE.findall(question))
@@ -479,7 +532,12 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
                                               trace=trace, topic="library", stage="collection_area", fallback=True))
 
     if loan_question:
-        aspects = _loan_aspects(loan_text)
+        if copy_ambiguous:
+            scope["copy_checkout_ambiguous"] = True
+            scope["clarification"] = "请先确认办理的是普通借阅还是外借复印。"
+        # 明确属于复印或正在澄清办理方式时，普通续借规则不能用于这份资料。
+        aspects = (["copy_return"] if copy_checkout and (copy_ambiguous or "普通借阅" not in loan_text)
+                   else _loan_aspects(loan_text))
         for aspect in aspects:
             applicable = [(row, sc) for row, sc in rows if sc.get("loan_aspect") == aspect
                           and sc["service"] == "loans"

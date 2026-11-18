@@ -426,10 +426,38 @@ def library_return_policy(policy, evidence):
     return dict(validate_answer(answer, evidence), answer_origin="scope_check")
 
 
+def _clarify_copy_checkout(evidence):
+    # 在确认办理方式前，仅说明已取到原文的外借复印条款，并保留条件。
+    follow_up = ("请先确认这份资料办理的是普通借阅还是外借复印。"
+                 "若是普通借阅，请再提供您的读者类别和当前借期，包括到期日及是否已经续借。")
+    quote = "外借复印的文献资源必须于当天闭馆前归还。"
+    claims = []
+    for row in evidence:
+        if (row["locator"].get("library_scope", {}).get("loan_aspect") == "copy_return"
+                and quote in normalize_quote(row["text"])):
+            claims.append({"text": "若办理的是外借复印，这份资料须在当天闭馆前归还。",
+                           "citations": [{"id": row["id"], "quote": quote}]})
+            break
+    return dict(validate_answer({"status": "clarify", "claims": claims, "follow_up": follow_up}, evidence),
+                answer_origin="scope_check")
+
+
 def answer_library(question, scope, evidence):
     prompt = SYSTEM_PROMPT.replace("2027 年普通硕士招生", "成都校区图书馆服务", 1) + LIBRARY_PROMPT
-    if "collections" in scope.get("services", ()):
+    services = set(scope.get("services", ()))
+    if "collections" in services:
         prompt += LIBRARY_COLLECTION_PROMPT
+    if "electronic_access" in services:
+        prompt += ("\n按读者指南引用校外访问电子资源功能和原文列出的全部认证方式。"
+                   "用校外网络属于网络条件。个人账号权限和指定数据库能否登录另行说明缺口，"
+                   "不要要求先提供读者身份或馆舍，也不要保证可以登录。")
+    if "devices" in services and scope.get("unsupported"):
+        prompt += ("\n同时问能否在馆内阅读和能否使用设备时，逐项作答。"
+                   "有延时证据时，请先给出适用于当日的馆舍截止时间和原文引文，"
+                   "再单独说明设备缺口。馆舍开到某时不证明设备可用。")
+    if any(row["locator"].get("library_scope", {}).get("loan_aspect") == "copy_return" for row in evidence):
+        prompt += ("\n对已经明确办理外借复印的资料，按外借复印条款判断能否留到改日，"
+                   "引用含当天闭馆前归还要求的完整原句。普通借阅及续借的读者类别规则另行适用。")
     schedules = scope.get("hours_schedule", {})
     if schedules:
         prompt += ("\nquery_scope.hours_schedule 按馆舍给出查询日期已匹配的开放安排。"
@@ -447,7 +475,7 @@ def answer_library(question, scope, evidence):
     if gaps and not evidence:
         return {"status": "insufficient", "claims": [], "follow_up": gaps, "answer_origin": "scope_check"}
     model_scope = scope
-    if scope.get("services") == ["hours"] and fallback_buildings == set((scope.get("building") or "").split("、")):
+    if services and services <= {"hours", "devices"} and fallback_buildings == set((scope.get("building") or "").split("、")):
         # 全部馆舍只有常规证据时，生成事实不需要具体查询日期。
         question = regular_hours_question(question)
         model_scope = {key: value for key, value in scope.items() if key not in {"date", "date_source"}}
@@ -455,7 +483,8 @@ def answer_library(question, scope, evidence):
     if fallback_buildings:
         names = "、".join(sorted(fallback_buildings))
         result["scope_note"] = f"现有归档未找到{names}在{scope['date']}适用的临时开放安排。仅有常规时段可供参考。"
-    if gaps and result["status"] == "answered":
+    if gaps and (result["status"] == "answered" or
+                 (result["status"] == "insufficient" and services & {"electronic_access", "devices"})):
         result.update(status="insufficient", follow_up=gaps)
     return result
 
@@ -564,6 +593,8 @@ def answer_question(store, question, method="natural", limit=5):
             result = _library_overlap_answer(text, scope, relevant)
         elif review and review["personal"]:
             result = _answer_personal_review(review, relevant)
+        elif topic == "library" and scope.get("copy_checkout_ambiguous"):
+            result = _clarify_copy_checkout(relevant)
         elif scope.get("clarification"):
             result = {"status": "clarify", "claims": [], "follow_up": scope["clarification"],
                       "answer_origin": "scope_check"}

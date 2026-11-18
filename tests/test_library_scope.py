@@ -69,6 +69,41 @@ class LibraryScopeTest(unittest.TestCase):
         self.assertTrue(any("进行续借操作" in hit["text"] for hit in hits))
         self.assertFalse(any("可续借1次" in hit["text"] for hit in hits))
 
+    def test_off_campus_authentication_does_not_assume_a_reader_group_or_account_access(self):
+        question = "成都校区图书馆的知网，我在校外用自己的账号能登录吗？有哪些认证方式？"
+        hits, scope = self.search(question)
+        self.assertEqual(scope["services"], ["electronic_access"])
+        self.assertIsNone(scope["reader_group"])
+        self.assertIsNone(scope["clarification"])
+        self.assertEqual([hit["locator"]["paragraph"] for hit in hits], [23])
+        self.assertIn("个人账号权限", scope["unsupported"][0])
+        hits, scope = self.search("我的账号在校外能登录成都校区图书馆的知网吗？")
+        self.assertFalse(hits)
+        self.assertIn("个人账号权限", scope["unsupported"][0])
+
+    def test_reading_hours_and_self_service_are_independent_during_an_extension(self):
+        query = "2026年11月16日成都总馆能读到22:20吗？还可以用自助还书机还书吗？"
+        hits, scope = self.search(query)
+        self.assertEqual(scope["services"], ["hours", "devices"])
+        self.assertEqual([hit["locator"]["paragraph"] for hit in hits], [2])
+        self.assertIn("22:30", hits[0]["text"])
+        self.assertIsNone(scope["clarification"])
+        self.assertIn("22:20", scope["unsupported"][0])
+        hits, scope = self.search("2026年11月16日成都总馆22:20能用自助还书机还书吗？")
+        self.assertEqual(scope["services"], ["devices"])
+        self.assertFalse(hits)
+        self.assertIn("自助还书机是否可用", scope["unsupported"][0])
+
+    def test_uncertain_copy_checkout_clarifies_and_cites_the_conditional_rule(self):
+        query = "成都总馆那份资料不确定是普通借阅还是外借复印，能再留十天吗？"
+        with patch("swpurag.answer.request_model") as request:
+            answer = answer_question(self.store, query, "scoped")
+        request.assert_not_called()
+        self.assertEqual(answer["status"], "clarify")
+        self.assertIn("读者类别和当前借期", answer["follow_up"])
+        self.assertEqual([row["locator"]["paragraph"] for row in answer["evidence"]], [9])
+        self.assertIn("当天闭馆前归还", answer["claims"][0]["citations"][0]["quote"])
+
     def test_colloquial_renewal_count_is_separate_from_the_mobile_entry(self):
         hits, scope = self.search("本科生在成都总馆借的书还能续上几回？在手机上去哪个入口？")
         self.assertEqual(scope["reader_group"], "undergraduate")
