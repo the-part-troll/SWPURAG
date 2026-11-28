@@ -1,0 +1,12 @@
+{
+  "basis_date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "runtime_commit": "dfd03d30d5d6360f095ee85a367d673c79562768",
+  "baseline_db_sha256": "d57cfdca30aadd6947723c546a215b5d56c32138678e680ee5427c3eda45161b",
+  "candidate_db_sha256": "574a66bd74f29a3466604f010015370a39a016a545449382beb9768d27dccf19",
+  "questions_sha256": "b4f08e0bacfbbc0010ca1b2aba081e87159c0b4bd41a6f4298b50bdf1c592b30",
+  "questions": 9,
+  "authorship": "An independent evaluator who did not participate in acquiring or integrating the two new sources authored the nine scenarios and their expected results.",
+  "protocol": "The author used only the original archived public HTML and PDF and their source/capture manifests for factual ground truth. No production implementation, previous question wordings, indexed contents, retrieval results, or answer outputs were consulted. This file pins the production commit, both database snapshots, and the exact UTF-8 LF question file before evaluation.",
+  "evidence_locators": "HTML paragraph numbers count one-based original p elements within the manifest body selector before exclusions. PDF page, table, and row numbers start at one, including the table header."
+}

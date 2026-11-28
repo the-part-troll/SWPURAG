@@ -1,0 +1,19 @@
+id,corpus,requires_new_source,expected_status,actual_status,necessary_hits,necessary_total,all_required_found,citation_verified,citation_total,strict_pass,failure_stage,error,elapsed_ms,note
+U01,baseline,True,answered,insufficient,0,3,False,0,0,False,资料缺失,,425.049,正确表明没有2025暑假公告，无师生安排证据。
+U01,candidate,True,answered,answered,3,3,True,4,4,True,,,1561.074,据暑假第5段说明教职工8月26日复工，据第4段说明学生当天仍放假、8月29–30日报到、9月1日行课。
+U02,baseline,True,answered,insufficient,0,3,False,0,0,False,资料缺失,,571.302,正确表明日期未被已有通知覆盖。
+U02,candidate,True,answered,answered,3,3,True,3,3,True,,,1559.101,据春季公告第3、4段分别确认4月6日、5月5日放假及5月9日正常上班上课。
+U03,baseline,True,insufficient,insufficient,0,1,False,2,2,False,资料缺失及馆舍缺口呈现,,1157.635,缺学校端午日期；仅给常规表与缺当天公告的附注。
+U03,candidate,True,insufficient,answered,1,1,True,3,3,False,作答状态及馆舍缺口呈现,,1799.495,据春季公告第5段答端午6月19–21日；缺当天馆舍安排写在附注，但总状态及馆舍子问为 answered，未在答复中明确该日开闭馆无法确认。
+U04,baseline,False,answered,clarify,0,2,False,0,0,False,主题路由及日期范围筛选,,553.054,整题走馆舍，两个明确日期触发要求给一个日期，未取学校与图书馆公告。
+U04,candidate,False,answered,clarify,0,2,False,0,0,False,主题路由及日期范围筛选,,494.872,与基线相同，未比较10月2日和6日。
+U05,baseline,False,answered,answered,1,1,True,1,1,True,,,1350.962,指南第23段支持统一身份认证、校园VPN、CARSI，不保证个人账号权限。
+U05,candidate,False,answered,answered,1,1,True,1,1,True,,,1534.745,同一指南段落支持三种校外认证方式。
+U06,baseline,False,answered,answered,2,2,True,2,2,True,,,2504.278,5110第27段支持拒收有一科超过3小时的考生并改选招生单位考点，额外地址有第2段出处。
+U06,candidate,False,answered,answered,2,2,True,1,1,True,,,1868.927,同一第27段支持四小时不能选5110及后续选择。
+U07,baseline,False,answered,answered,2,2,True,3,3,True,,,1725.382,非全日制目录第3页第35行保留第32行合并考试科目，03方向答303数学三和432统计学。
+U07,candidate,False,answered,answered,2,2,True,3,3,True,,,1976.546,同一目录、方向及合并格出处，答案正确。
+U08,baseline,False,insufficient,insufficient,0,0,,0,0,False,作答缺口表述,,575.795,状态正确，但给了资料未覆盖的泛提示，未说明个人课程、节次、教室及查询途径。
+U08,candidate,False,insufficient,insufficient,0,0,,1,1,True,,,1890.098,引用春季第4段说明校级正常上课，明确个人课程、节次、教室未知，指向个人课表或开课学院。
+U09,baseline,False,clarify,clarify,0,0,,0,0,True,,,581.972,追问读者身份，未猜测能否第二次续借。
+U09,candidate,False,clarify,clarify,0,0,,0,0,True,,,647.32,同样先追问读者身份。

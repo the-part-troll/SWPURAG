@@ -1,0 +1,21 @@
+{
+  "listing": {
+    "url": "https://www.swpu.edu.cn/xgb/tjgz/tjyd.htm",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/xgb/tjgz/tjyd.htm"
+  },
+  "articles": [
+    {
+      "url": "https://www.swpu.edu.cn/info/1312/24828.htm",
+      "host": "www.swpu.edu.cn",
+      "path_prefix": "/info/1312/",
+      "reason": "推荐阅读链接指向学校门户正文，核对 2025 年学生暑假、教职工轮休与返校安排。"
+    },
+    {
+      "url": "https://www.swpu.edu.cn/info/1312/38638.htm",
+      "host": "www.swpu.edu.cn",
+      "path_prefix": "/info/1312/",
+      "reason": "推荐阅读链接指向学校门户正文，核对 2026 年春季各法定节假日及调休上班上课。"
+    }
+  ]
+}

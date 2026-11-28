@@ -1,0 +1,41 @@
+{
+  "note": "Technical locator translation verified against the original archived HTML and the project HTML extractor before model or retrieval execution. The rubric uses one-based descendant p-element ordinals. Extracted paragraph numbers count supported, nonempty blocks and apply the extractor’s table handling. U05 source paragraph 24 maps to extracted paragraph 23. Both U06 statements occur together in source paragraph 34, which maps to extracted paragraph 27. Claim indexes are one-based. The sealed questions and expected claims are unchanged.",
+  "corrections": [
+    {
+      "id": "U05",
+      "claim_index": 1,
+      "from": {
+        "sample": "library-chengdu-reader-guide",
+        "paragraph": 24
+      },
+      "to": {
+        "sample": "library-chengdu-reader-guide",
+        "paragraph": 23
+      }
+    },
+    {
+      "id": "U06",
+      "claim_index": 1,
+      "from": {
+        "sample": "masters-exam-site-5110-2027",
+        "paragraph": 34
+      },
+      "to": {
+        "sample": "masters-exam-site-5110-2027",
+        "paragraph": 27
+      }
+    },
+    {
+      "id": "U06",
+      "claim_index": 2,
+      "from": {
+        "sample": "masters-exam-site-5110-2027",
+        "paragraph": 34
+      },
+      "to": {
+        "sample": "masters-exam-site-5110-2027",
+        "paragraph": 27
+      }
+    }
+  ]
+}

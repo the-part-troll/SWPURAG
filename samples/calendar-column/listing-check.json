@@ -1,0 +1,20 @@
+{
+  "listing": "https://www.swpu.edu.cn/xgb/tjgz/tjyd.htm",
+  "raw_sha256": "327a9c2d69dc500450b12136cf75d8512da7541008838c90c644de1021e5a936",
+  "baseline_parser_error": "Expected a notices listing, got an invalid title",
+  "original_list": "ul.list-ul > li",
+  "matches": [
+    {
+      "url": "https://www.swpu.edu.cn/info/1312/38638.htm",
+      "title": "关于2026年春季学期法定节假日安排的通知",
+      "listed_date": "2026年04月23日",
+      "line": 345
+    },
+    {
+      "url": "https://www.swpu.edu.cn/info/1312/24828.htm",
+      "title": "关于2025年暑假放假安排的通知",
+      "listed_date": "2025年07月08日",
+      "line": 349
+    }
+  ]
+}

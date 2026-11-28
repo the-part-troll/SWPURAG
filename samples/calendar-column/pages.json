@@ -1,0 +1,182 @@
+[
+  {
+    "id": "school-calendar-2025-summer",
+    "url": "https://www.swpu.edu.cn/info/1312/24828.htm",
+    "source_key": "portal-notices",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/info/1312/",
+    "unit": "党政办公室（校地合作办公室）",
+    "page_type": "校级放假与调休通知",
+    "topic": "school_calendar",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 180,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "published_at": "2025-06-18",
+    "chunk_scopes": [
+      {
+        "contains": [
+          "学生暑假时间为：7月3日-8月28日"
+        ],
+        "calendar_scope": {
+          "year": 2025,
+          "holiday": "暑假",
+          "effective_from": "2025-07-03",
+          "effective_to": "2025-08-28",
+          "makeup_dates": [],
+          "audience": "学生"
+        }
+      },
+      {
+        "contains": [
+          "教职工轮休时间为：7月9日-8月25日"
+        ],
+        "calendar_scope": {
+          "year": 2025,
+          "holiday": "暑假",
+          "effective_from": "2025-07-09",
+          "effective_to": "2025-08-25",
+          "makeup_dates": [],
+          "audience": "教职工"
+        }
+      }
+    ],
+    "exclude_blocks": [
+      {
+        "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+        "contains": "校内各单位："
+      },
+      {
+        "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2)",
+        "contains": "根据学校校历安排，结合工作实际，现将"
+      },
+      {
+        "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(3)",
+        "contains": "一、时间安排"
+      },
+      {
+        "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(6)",
+        "contains": "二、有关工作安排及要求"
+      },
+      {
+        "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(7)",
+        "contains": "1.各单位须在放假前组织开展安全大检"
+      },
+      {
+        "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(8)",
+        "contains": "2.各单位要按时按质完成学期结束的各"
+      },
+      {
+        "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(9)",
+        "contains": "3.按照时间节点，应在暑期完成的工作"
+      },
+      {
+        "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(10)",
+        "contains": "4.各单位要严格执行假期值班和领导带"
+      },
+      {
+        "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(11)",
+        "contains": "5.各单位要做好学生离校后的工作安排"
+      },
+      {
+        "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(12)",
+        "contains": "6.放假期间，如遇重大突发事件，要按"
+      },
+      {
+        "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(15)",
+        "contains": "党政办公室（校地合作办公室）"
+      },
+      {
+        "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(16)",
+        "contains": "2025年6月18日"
+      }
+    ]
+  },
+  {
+    "id": "school-calendar-2026-spring-holidays",
+    "url": "https://www.swpu.edu.cn/info/1312/38638.htm",
+    "source_key": "portal-notices",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/info/1312/",
+    "unit": "党政办公室（校地合作办公室）",
+    "page_type": "校级放假与调休通知",
+    "topic": "school_calendar",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 180,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "published_at": "2026-03-27",
+    "chunk_scopes": [
+      {
+        "contains": [
+          "清明节：4月4日（周六）至6日（周一）放假"
+        ],
+        "calendar_scope": {
+          "year": 2026,
+          "holiday": "清明节",
+          "effective_from": "2026-04-04",
+          "effective_to": "2026-04-06",
+          "makeup_dates": []
+        }
+      },
+      {
+        "contains": [
+          "5月9日（周六）正常上班上课"
+        ],
+        "calendar_scope": {
+          "year": 2026,
+          "holiday": "劳动节",
+          "effective_from": "2026-05-01",
+          "effective_to": "2026-05-05",
+          "makeup_dates": [
+            "2026-05-09"
+          ]
+        }
+      },
+      {
+        "contains": [
+          "端午节：6月19日（周五）至21日（周日）放假"
+        ],
+        "calendar_scope": {
+          "year": 2026,
+          "holiday": "端午节",
+          "effective_from": "2026-06-19",
+          "effective_to": "2026-06-21",
+          "makeup_dates": []
+        }
+      }
+    ],
+    "exclude_blocks": [
+      {
+        "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+        "contains": "校内各单位："
+      },
+      {
+        "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2)",
+        "contains": "根据《国务院办公厅关于2026年部分"
+      },
+      {
+        "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(6)",
+        "contains": "4.各单位要提前安排好假期值班工作，"
+      },
+      {
+        "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(7)",
+        "contains": "5.各单位要妥善安排好值班和安全、保"
+      },
+      {
+        "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(8)",
+        "contains": "特此通知。"
+      },
+      {
+        "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(11)",
+        "contains": "党政办公室（校地合作办公室）"
+      },
+      {
+        "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(12)",
+        "contains": "2026年3月26日"
+      }
+    ]
+  }
+]
