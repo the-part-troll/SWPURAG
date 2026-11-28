@@ -63,6 +63,8 @@ python -B -m swpurag serve --port 8765
 
 当前 21 篇默认库的验收、实测及回滚见 [校历资料验收与切换](reports/calendar-column-promotion.md)。此前的扩库记录见 [19 篇图书馆资料更新](reports/library-update-promotion.md)、[18 篇默认库切换](reports/school-calendar-promotion.md)、[图书馆假期日期修订](reports/library-holiday-promotion.md) 与 [15 篇默认库更新](reports/default-corpus-promotion.md)。
 
+学工部「推荐阅读」归档可用 `python -B -m swpurag.discover plan --column school-calendar` 生成计划。[离线对照、复跑命令与 U03/U04 浏览器补验](reports/calendar-column-discovery.md)
+
 图书馆栏目采集、离线导入和问答对照见 [图书馆栏目试点报告](reports/library-discovery-validation.md)。
 
 校级放假与调休的候选库导入、独立验收和浏览器合问实测见 [校级放假与调休试点](reports/school-calendar-pilot.md)。

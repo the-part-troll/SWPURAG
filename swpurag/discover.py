@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
 from .capture import capture, read_archive
-from .html import ERROR_TITLES, TreeParser, decode_html, elements, plain_text
+from .html import ERROR_TITLES, Element, TreeParser, decode_html, elements, find_region, plain_text
 
 
 YEAR = 2027
@@ -20,7 +20,9 @@ CURRENT_MANIFESTS = (
     Path("samples/library-discovery/pages.json"),
     Path("samples/school-calendar/pages.json"),
     Path("samples/library-update/pages.json"),
+    Path("samples/calendar-column/pages.json"),
 )
+SEPARATED_DATE = r"([0-9]+)\s*[/.]\s*([0-9]+)\s*[/.]\s*([0-9]+)"
 
 
 @dataclass(frozen=True)
@@ -30,6 +32,12 @@ class NoticeColumn:
     article_pattern: str
     records: Path
     max_details: int
+    title_contains: str
+    listing_selector: str
+    date_class: str
+    date_pattern: str = SEPARATED_DATE
+    link_class: str | None = None
+    register_only_path: str | None = None
 
     @property
     def host(self):
@@ -53,6 +61,11 @@ ADMISSIONS = NoticeColumn(
     article_pattern=r"/gs/info/1074/\d+\.htm",
     records=Path("samples/discovery"),
     max_details=8,
+    title_contains="通知公告",
+    listing_selector="tr",
+    date_class="timestyle200922",
+    link_class="c200922",
+    register_only_path="/gs/content.jsp",
 )
 LIBRARY = NoticeColumn(
     url="https://lib.swpu.edu.cn/1849.8080/noticex/index.html",
@@ -60,12 +73,32 @@ LIBRARY = NoticeColumn(
     article_pattern=r"/1849\.8080/noticex/\d{8}\.html",
     records=Path("samples/library-discovery"),
     max_details=4,
+    title_contains="通知公告",
+    listing_selector="ul#page_ul_1 li",
+    date_class="date",
 )
-COLUMNS = {"admissions": ADMISSIONS, "library": LIBRARY}
+SCHOOL_CALENDAR = NoticeColumn(
+    url="https://www.swpu.edu.cn/xgb/tjgz/tjyd.htm",
+    article_prefix="/info/1312/",
+    article_pattern=r"/info/1312/[0-9]+\.htm",
+    records=Path("samples/calendar-column"),
+    max_details=4,
+    title_contains="推荐阅读-学工部",
+    listing_selector="ul.list-ul > li",
+    date_class="fr",
+    date_pattern=r"([0-9]{4})\s*年\s*([0-9]{1,2})\s*月\s*([0-9]{1,2})\s*日",
+)
+COLUMNS = {"admissions": ADMISSIONS, "library": LIBRARY, "school-calendar": SCHOOL_CALENDAR}
 LIBRARY_TARGETS = {
     "20260915.html": "核对 2026 年中秋、国庆闭馆及恢复开放的适用日期与馆舍",
     "20251020.html": "核对 2025 年延时安排，并与已有的 2026 年同名公告按 URL 和实际日期区分",
 }
+HOLIDAY = r"(?:法定节假日|节假日|元旦节?|春节|清明节?|劳动节|五一(?:劳动节)?|端午节?|中秋节?|国庆节?|寒假|暑假)"
+SCHOOL_HOLIDAY_NOTICE = re.compile(
+    rf"(?:关于)?(?:西南石油大学|学校)?(?:20[0-9]{{2}}年)?(?:(?:春季|秋季)学期)?"
+    rf"{HOLIDAY}(?:[、，,和及与]{1,2}{HOLIDAY})*(?:期间)?"
+    r"(?:放假(?:(?:和|及|与)?调休)?(?:安排)?|调休(?:安排)?|安排)(?:的)?通知"
+)
 
 
 def read_json(path):
@@ -83,33 +116,37 @@ def dump_json(stream, value):
     stream.write("\n")
 
 
+def listing_row_fields(nodes, selector):
+    # 三类归档只用标签、唯一列表区域及直属/后代行，避免纳入导航和其他分页。
+    region, direct, row_tag = selector.partition(" > ")
+    if not direct:
+        region, _, row_tag = selector.rpartition(" ")
+    if region:
+        match = re.fullmatch(r"([a-z]+)([.#][a-zA-Z_][a-zA-Z_0-9-]*)", region)
+        if match is None:
+            raise ValueError(f"Unsupported listing region: {region}")
+        tag, region_selector = match.groups()
+        container = find_region((node for node in nodes if node.tag == tag), region_selector)
+        nodes = container.children if direct else elements(container)
+    for row in (node for node in nodes if isinstance(node, Element) and node.tag == row_tag):
+        # 直属列表行只取直属字段，外层空行不能把嵌套列表的条目提升到本栏。
+        yield [node for node in row.children if isinstance(node, Element)] if direct else list(elements(row))
+
+
 def listing_rows(body, charset, column=ADMISSIONS):
     tree = TreeParser()
     tree.feed(decode_html(body, charset))
     tree.close()
     nodes = list(elements(tree.root))
     title = next((plain_text(node) for node in nodes if node.tag == "title"), "")
-    if "通知公告" not in title or ERROR_TITLES.search(title):
+    if column.title_contains not in title or ERROR_TITLES.search(title):
         raise ValueError("Expected a notices listing, got an invalid title")
-    # 只取这一页公告表内的带日期条目，避免导航、分页和脚本中的链接扩大范围。
-    if column == LIBRARY:
-        # 后续分页也嵌在同一原件内，但本次发现范围限于默认显示的首页。
-        pages = [node for node in nodes if node.tag == "ul" and node.attrs.get("id") == "page_ul_1"]
-        if len(pages) != 1:
-            raise ValueError("Expected exactly one first library notice list")
-        nodes = list(elements(pages[0]))
-        row_tag, link_class, date_class = "li", None, "date"
-    else:
-        row_tag, link_class, date_class = "tr", "c200922", "timestyle200922"
     rows = []
     seen = set()
-    for row in nodes:
-        if row.tag != row_tag:
-            continue
-        children = list(elements(row))
+    for children in listing_row_fields(nodes, column.listing_selector):
         links = [node for node in children if node.tag == "a"
-                 and (link_class is None or node.attrs.get("class") == link_class)]
-        dates = [node for node in children if node.tag == "span" and node.attrs.get("class") == date_class]
+                 and (column.link_class is None or node.attrs.get("class") == column.link_class)]
+        dates = [node for node in children if node.tag == "span" and node.attrs.get("class") == column.date_class]
         if len(links) != 1 or len(dates) != 1:
             continue
         link = links[0]
@@ -117,16 +154,20 @@ def listing_rows(body, charset, column=ADMISSIONS):
         resolved = urlsplit(url)
         # 招生栏目还登记站内内容页，其地址仍不能通过正文 URL 检查。
         register_link = (
-            column == ADMISSIONS and resolved.scheme == "https" and resolved.netloc == column.host
-            and not resolved.fragment and resolved.path == "/gs/content.jsp"
+            resolved.scheme == "https" and resolved.netloc == column.host
+            and not resolved.fragment and resolved.path == column.register_only_path
         )
         if not (column.is_article(url) or register_link):
             continue
         if url in seen:
             continue
         seen.add(url)
-        published = date(*map(int, re.split(r"[/.]", plain_text(dates[0])))).isoformat()
-        rows.append({"title": plain_text(link), "url": url, "listing_date": published, "listing_line": link.line})
+        stamp = re.fullmatch(column.date_pattern, plain_text(dates[0]))
+        if stamp is None:
+            raise ValueError(f"Invalid listing date at line {dates[0].line}")
+        # 列表标注日期可能是转载时间，正文发布日期由对应的正文清单和原件确定。
+        listed_on = date(*map(int, stamp.groups())).isoformat()
+        rows.append({"title": plain_text(link), "url": url, "listing_date": listed_on, "listing_line": link.line})
     if not rows:
         raise ValueError("The archived listing contained no recognizable dated notices")
     return rows
@@ -141,6 +182,10 @@ def classify(row, existing, column=ADMISSIONS):
             return "fetch", target, None
         return "register", "非本轮指定的节假日开闭馆或同名延时公告，保留登记", None
     title = row["title"]
+    if column == SCHOOL_CALENDAR:
+        if SCHOOL_HOLIDAY_NOTICE.fullmatch(re.sub(r"\s+", "", title)):
+            return "fetch", "校级放假或调休候选，待核对正文的发布机关、适用对象和生效日期", None
+        return "register", "标题不指向校级放假或调休安排，保留登记", None
     year = re.search(r"(20\d{2})年", title)
     if re.search(r"博士|导师|推免|免试|单独考试|专项计划|交叉学科", title):
         return "register", "博士、导师或特定招生类别，不属于本轮普通硕士范围", None
