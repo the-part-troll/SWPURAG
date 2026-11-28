@@ -80,6 +80,23 @@ class SchoolCalendarTest(unittest.TestCase):
         self.assertEqual([row["locator"]["calendar_scope"]["year"] for row in evidence], [2026])
         self.assertIn("2025 年国庆节", scope["school_calendar"]["unsupported"][0])
 
+    def test_library_month_day_inherits_only_the_missing_year(self):
+        school = "2026年端午学校放哪几天？"
+        for query, expected in (("6月20日成都分馆开门吗？", "2026-06-20"),
+                                ("2025年10月6日成都分馆开门吗？", "2025-10-06")):
+            with self.subTest(query=query):
+                library = topic_questions(school + query)["library"]
+                self.assertEqual(_query_date(library, date(2027, 11, 15)), (expected, "explicit", None))
+
+    def test_two_date_comparison_reuses_one_library_notice(self):
+        question = "2026年国庆我想挑个不用上课、成都总馆又开门的日子。10月6日和10月2日，哪天合适？"
+        evidence, topics, scope = prepare_retrieval(self.store, question)
+        self.assertEqual(list(topics), ["school_calendar", "library"])
+        self.assertEqual([hit["evidence_topic"] for hit in evidence], list(topics))
+        daily = scope["library"]["hours_by_date"]
+        self.assertEqual(list(daily), ["2026-10-06", "2026-10-02"])
+        self.assertEqual([day["成都总馆"]["aspect"] for day in daily.values()], ["regular_resume", "closed"])
+
     def test_class_schedule_gap_retains_cited_school_arrangement(self):
         reply = {"status": "answered", "follow_up": "", "claims": [{
             "text": "10月10日学校正常上课。",

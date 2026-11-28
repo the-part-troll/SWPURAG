@@ -56,6 +56,17 @@ class AnswerTest(unittest.TestCase):
                 with self.assertRaises(AnswerError):
                     validate_answer(answer, evidence)
 
+    def test_one_evidence_block_can_supply_hours_and_exception_quotes(self):
+        evidence = [{"id": 1, "text": "常规开放时间为8:00至22:00。节假日安排以公告为准。"}]
+        citations = [{"id": 1, "quote": "常规开放时间为8:00至22:00。"},
+                     {"id": 1, "quote": "节假日安排以公告为准。"}]
+        answer = {"status": "answered", "claims": [{"text": evidence[0]["text"], "citations": citations}],
+                  "follow_up": ""}
+        self.assertEqual(validate_answer(answer, evidence), answer)
+        citations[1]["quote"] = "节假日也按常规开放。"
+        with self.assertRaises(AnswerError):
+            validate_answer(answer, evidence)
+
     def test_model_failure_keeps_evidence_without_presenting_an_answer(self):
         hit = {"chunk_id": 12, "version_id": 3, "ordinal": 2, "locator": {},
                "text": "只显示本次检索到的原文。"}

@@ -1,0 +1,31 @@
+{
+  "isolated_target": "data\\local\\calendar-column-switch-drill\\default.sqlite3",
+  "promoted": {
+    "action": "promote",
+    "default_sha256": "574a66bd74f29a3466604f010015370a39a016a545449382beb9768d27dccf19",
+    "backup_sha256": "d57cfdca30aadd6947723c546a215b5d56c32138678e680ee5427c3eda45161b",
+    "backup": "P:\\SWPURAG\\data\\local\\calendar-column-switch-drill\\before.sqlite3",
+    "stats": {
+      "sources": 8,
+      "documents": 21,
+      "versions": 21,
+      "chunks": 833,
+      "attempts": 38
+    },
+    "preserved_attempts": 34
+  },
+  "restored": {
+    "action": "rollback",
+    "default_sha256": "d57cfdca30aadd6947723c546a215b5d56c32138678e680ee5427c3eda45161b",
+    "backup_sha256": "d57cfdca30aadd6947723c546a215b5d56c32138678e680ee5427c3eda45161b",
+    "backup": "P:\\SWPURAG\\data\\local\\calendar-column-switch-drill\\before.sqlite3",
+    "stats": {
+      "sources": 8,
+      "documents": 19,
+      "versions": 19,
+      "chunks": 828,
+      "attempts": 34
+    },
+    "preserved_attempts": 34
+  }
+}

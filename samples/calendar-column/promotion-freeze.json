@@ -1,0 +1,11 @@
+{
+  "basis_date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "baseline_commit": "391c49f2fd5931a9b781d9ae8d7c03eb672d2333",
+  "sha256_lf": {
+    "samples/calendar-column/promotion-acceptance.json": "b159f4e7110c8fcc861871a9b545d31cf0e91d2201f1283d239baf15915a1325",
+    "reports/calendar-column-unseen-first.jsonl": "7ea9545f02bdae58bfca0e622a0071265992bb5c5f93b8ca70e9203d420bd7b9",
+    "reports/calendar-column-unseen-scores.csv": "86127add99471ce882a1461c8f1f6935411b5ae89aa39d20bfbf2e3f8749f736"
+  },
+  "protocol": "V01–V05 在修改检索及问答代码前冻结。原九题、原评分和两份库继续沿用 freeze.json 的记录。复测与默认入口验收写入新文件。"
+}

@@ -24,11 +24,17 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def verify_freeze(databases):
+def verify_freeze(databases, *, promotion=False):
     frozen = read_json(RECORDS / "freeze.json")
-    check = subprocess.run(["git", "diff", "--quiet", frozen["runtime_commit"], "--", "swpurag"])
-    if check.returncode:
-        raise ValueError("The production source differs from the frozen runtime commit")
+    if promotion:
+        repair = read_json(RECORDS / "promotion-freeze.json")
+        for path, expected in repair["sha256_lf"].items():
+            if hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest() != expected:
+                raise ValueError(f"The frozen acceptance artifact changed: {path}")
+    else:
+        check = subprocess.run(["git", "diff", "--quiet", frozen["runtime_commit"], "--", "swpurag"])
+        if check.returncode:
+            raise ValueError("The production source differs from the frozen runtime commit")
     for label, path in databases.items():
         if digest(path) != frozen[f"{label}_db_sha256"]:
             raise ValueError(f"The frozen {label} snapshot has changed")
@@ -47,12 +53,17 @@ def verify_freeze(databases):
         if set(original) != {"sample", "paragraph"} or set(original) != set(updated) or original["sample"] != updated["sample"]:
             raise ValueError("A correction must only change an HTML paragraph number within its original source")
         claim["evidence"][claim["evidence"].index(original)] = updated
+    if promotion:
+        questions.extend(read_json(RECORDS / "promotion-acceptance.json"))
     return questions
 
 
-def first_response(question, db):
+def first_response(question, db=None):
     env = dict(os.environ, PYTHONIOENCODING="utf-8", SWPURAG_MODEL=MODEL)
-    args = [sys.executable, "-B", "-m", "swpurag", "--db", str(db), "ask", question, "--json"]
+    args = [sys.executable, "-B", "-m", "swpurag"]
+    if db is not None:
+        args.extend(("--db", str(db)))
+    args.extend(("ask", question, "--json"))
     started = datetime.now(SHANGHAI).isoformat(timespec="seconds")
     start = perf_counter()
     try:
@@ -90,8 +101,10 @@ def evidence_coverage(case, evidence, archive):
             for spec in refs]
 
 
-def compare(databases, output, only=None, corpus=None):
-    questions = verify_freeze(databases)
+def compare(databases, output, only=None, corpus=None, *, promotion=False, use_default=False):
+    questions = verify_freeze(databases, promotion=promotion)
+    if use_default and digest(Path("data/corpus.sqlite3")) != digest(databases["candidate"]):
+        raise ValueError("The default database does not match the accepted candidate")
     if only is not None:
         questions = [case for case in questions if case["id"] in only]
         if {case["id"] for case in questions} != set(only):
@@ -115,13 +128,14 @@ def compare(databases, output, only=None, corpus=None):
             if index % 2:
                 order = tuple(reversed(order))
             for label in order:
-                entry = first_response(case["question"], databases[label])
+                entry = first_response(case["question"], None if use_default else databases[label])
                 result = entry["result"] or {}
                 hits = result.get("evidence", [])
                 if sum(row["rank"] is not None for row in hits) > 5:
                     raise ValueError("The default ask budget exceeded Top 5")
                 coverage = evidence_coverage(case, hits, archive)
-                record = dict(id=case["id"], corpus=label, question=case["question"], requested_model=MODEL,
+                record = dict(id=case["id"], corpus="default" if use_default else label,
+                              question=case["question"], requested_model=MODEL,
                               top_k=5, required_evidence=coverage,
                               all_required_found=all(ref["ranks"] for ref in coverage) if result and coverage else None,
                               returned_evidence_verified=all(archive.verify(row) for row in hits) if result else None,
@@ -129,7 +143,7 @@ def compare(databases, output, only=None, corpus=None):
                 stream.write(json.dumps(record, ensure_ascii=False) + "\n")
                 stream.flush()
                 print(case["id"], label, result.get("status", entry.get("error")), entry["elapsed_ms"], flush=True)
-    verify_freeze(databases)
+    verify_freeze(databases, promotion=promotion)
 
 
 def main():
@@ -139,8 +153,13 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--only", nargs="+", help="explicit retry subset; use a separate output file")
     parser.add_argument("--corpus", choices=("baseline", "candidate"), help="limit a retry to one snapshot")
+    parser.add_argument("--promotion", action="store_true", help="use the original rubric plus U03/U04 promotion controls")
+    parser.add_argument("--use-default", action="store_true", help="test ask without --db after the candidate is promoted")
     args = parser.parse_args()
-    compare({"baseline": args.baseline, "candidate": args.candidate}, args.output, args.only, args.corpus)
+    if args.use_default and not (args.promotion and args.corpus == "candidate" and args.only):
+        parser.error("--use-default requires --promotion, --corpus candidate and --only")
+    compare({"baseline": args.baseline, "candidate": args.candidate}, args.output, args.only, args.corpus,
+            promotion=args.promotion, use_default=args.use_default)
 
 
 if __name__ == "__main__":

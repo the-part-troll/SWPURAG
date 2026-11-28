@@ -57,6 +57,8 @@ def search_calendar(store, question, limit, *, ranker=None, trace=None, today=No
         return [], scope
     scope.update(year=next(iter(years)) if len(years) == 1 else None,
                  date=dates[0] if len(dates) == 1 else None, date_source=source)
+    if len(dates) > 1:
+        scope["dates"] = dates
     if len(years) > 1:
         # 只有一个节日且未另指定日历日期时，可逐年独立核对该节日。
         scope["years"] = sorted(years)

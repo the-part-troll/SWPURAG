@@ -210,7 +210,8 @@ def validate_answer(answer, evidence):
         if not isinstance(claim, dict) or not safe_prose(claim.get("text")) or not claim["text"].strip():
             raise AnswerError("回答条目无效")
         citations = claim.get("citations")
-        if not isinstance(citations, list) or not citations or len(citations) > len(evidence):
+        # 同一段可分别支持常规时段和适用例外，每条摘录仍逐字核对。
+        if not isinstance(citations, list) or not citations or len(citations) > max(2, len(evidence)):
             raise AnswerError("事实条目缺少可验证的引用")
         checked = []
         for citation in citations:
@@ -239,11 +240,19 @@ def topic_evidence(store, question, method, limit, *, ranker=None, trace=None):
     questions = topic_questions(question)
     scopes = {}
     groups = []
+    calendar = None
+    holiday_periods = ()
+    if "school_calendar" in questions and "library" in questions:
+        # 校历可说明查询日落在假期内，馆舍是否开放仍须用馆舍原文判断。
+        calendar = search_calendar(store, questions["school_calendar"], limit, ranker=ranker, trace=trace)
+        periods = [hit["locator"]["calendar_scope"] for hit in calendar[0]]
+        holiday_periods = tuple((period["effective_from"], period["effective_to"]) for period in periods)
     for topic, text in questions.items():
         if topic == "library":
-            hits, scope = search_library(store, text, limit, ranker=ranker, trace=trace)
+            hits, scope = search_library(store, text, limit, ranker=ranker, trace=trace,
+                                         holiday_periods=holiday_periods)
         elif topic == "school_calendar":
-            hits, scope = search_calendar(store, text, limit, ranker=ranker, trace=trace)
+            hits, scope = calendar or search_calendar(store, text, limit, ranker=ranker, trace=trace)
         elif method == "scoped":
             hits, scope = search_scoped(store, text, limit, ADMISSION_YEAR, ranker=ranker, trace=trace)
         else:
@@ -445,6 +454,7 @@ def _clarify_copy_checkout(evidence):
 def answer_library(question, scope, evidence):
     prompt = SYSTEM_PROMPT.replace("2027 年普通硕士招生", "成都校区图书馆服务", 1) + LIBRARY_PROMPT
     services = set(scope.get("services", ()))
+    model_scope = scope
     if "collections" in services:
         prompt += LIBRARY_COLLECTION_PROMPT
     if "electronic_access" in services:
@@ -459,6 +469,28 @@ def answer_library(question, scope, evidence):
         prompt += ("\n对已经明确办理外借复印的资料，按外借复印条款判断能否留到改日，"
                    "引用含当天闭馆前归还要求的完整原句。普通借阅及续借的读者类别规则另行适用。")
     schedules = scope.get("hours_schedule", {})
+    by_date = scope.get("hours_by_date")
+    if by_date:
+        available_ids = {row["chunk_id"]: row["id"] for row in evidence}
+        model_dates = {}
+        for day, buildings in by_date.items():
+            model_dates[day] = {}
+            for building, schedule in buildings.items():
+                primary = [available_ids[key] for key in schedule["primary_chunk_ids"] if key in available_ids]
+                context = [available_ids[key] for key in schedule["context_chunk_ids"] if key in available_ids]
+                model_dates[day][building] = {"aspect": schedule["aspect"] if primary else "unconfirmed",
+                                              "primary_evidence_ids": primary, "context_evidence_ids": context}
+        model_scope = dict(scope, hours_by_date=model_dates)
+        prompt += ("\nquery_scope.hours_by_date 按查询日期和馆舍给出实际选中的引文及其作用。"
+                   "逐日说明，不得把一日的结论套给另一日。同一公告覆盖多日时各日可共用编号，"
+                   "closed 用该日对应的闭馆原句，regular_resume 用恢复正常开放的原句，"
+                   "published_notice 可按该馆当日适用的公告原文说明开放时段。"
+                   "具体钟点另用当日有效公告或恢复条款所关联的同馆常规表作证。"
+                   "regular_fallback 和 unconfirmed 无法证明当日是否开放或开闭馆钟点，"
+                   "前者的常规表只能标明是参考，后者没有可用的当日依据。"
+                   "用户要求择日、且已确认其余查询日期闭馆而恰有一天开放时，"
+                   "在开放日的事实条目中说明应选这个日期，同一条目引用支持开放的公告原句，"
+                   "不要另写无引用的推荐条目。缺当天依据的日期不能作推荐。")
     if schedules:
         prompt += ("\nquery_scope.hours_schedule 按馆舍给出查询日期已匹配的开放安排。"
                    "closed 表示当天闭馆，用含查询日的闭馆原句逐字引用，直接说明无法入馆；"
@@ -471,11 +503,17 @@ def answer_library(question, scope, evidence):
         prompt += ("\n对 regular_fallback 的馆舍，只写常规时段并引用常规表。"
                    "事实条目不复述具体查询日期，不用‘当天’、‘当日’、‘当晚’确认实际开放时间。"
                    "示例：‘该馆常规开放至22:00。’系统另给查询范围说明，模型只写可引用的事实。")
+    if scope.get("date_notice_required"):
+        prompt += "\n只把常规表的钟点作为参考，不引用通用节假日规则判断这个日期开馆或闭馆。"
     gaps = " ".join(scope.get("unsupported") or [])
     if gaps and not evidence:
         return {"status": "insufficient", "claims": [], "follow_up": gaps, "answer_origin": "scope_check"}
-    model_scope = scope
-    if services and services <= {"hours", "devices"} and fallback_buildings == set((scope.get("building") or "").split("、")):
+    all_fallback = fallback_buildings == set((scope.get("building") or "").split("、"))
+    if scope.get("date_notice_required") and services == {"hours"} and all_fallback:
+        # 已知是校级假期，当天开放证据缺失。常规表留在证据卡供参考。
+        return {"status": "insufficient", "claims": [], "follow_up": gaps, "answer_origin": "scope_check",
+                "scope_note": "下方常规开放时间表仅供参考。"}
+    if services and services <= {"hours", "devices"} and all_fallback:
         # 全部馆舍只有常规证据时，生成事实不需要具体查询日期。
         question = regular_hours_question(question)
         model_scope = {key: value for key, value in scope.items() if key not in {"date", "date_source"}}
@@ -483,8 +521,10 @@ def answer_library(question, scope, evidence):
     if fallback_buildings:
         names = "、".join(sorted(fallback_buildings))
         result["scope_note"] = f"现有归档未找到{names}在{scope['date']}适用的临时开放安排。仅有常规时段可供参考。"
-    if gaps and (result["status"] == "answered" or
-                 (result["status"] == "insufficient" and services & {"electronic_access", "devices"})):
+    date_gap = by_date or scope.get("date_notice_required")
+    if gaps and (result["status"] == "answered"
+                 or (result["status"] == "insufficient" and services & {"electronic_access", "devices"})
+                 or (date_gap and result["status"] != "unavailable")):
         result.update(status="insufficient", follow_up=gaps)
     return result
 
@@ -495,6 +535,9 @@ def answer_calendar(question, scope, evidence):
         return {"status": "insufficient", "claims": [],
                 "follow_up": gaps or "本轮未找到适用的校级放假与调休通知。", "answer_origin": "scope_check"}
     prompt = SYSTEM_PROMPT.replace("2027 年普通硕士招生", "校级放假与调休", 1) + CALENDAR_PROMPT
+    if scope.get("dates"):
+        prompt += ("\n逐一标明用户查询的每个日期在校级通知中的安排。"
+                   "落在同一假期内的日期可以合并为一条并明确列出，不给出馆舍安排。")
     if scope.get("personal_timetable") and scope.get("date"):
         # 有据的子问是全校安排，个人时段是否有课由缺口提示说明。
         question = f"{scope['date']} 的校级放假或上课安排是什么？"

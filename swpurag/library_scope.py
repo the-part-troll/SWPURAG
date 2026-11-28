@@ -135,6 +135,29 @@ def _query_date(question, today):
     return None, "regular" if regular else None, None
 
 
+def _comparison_dates(question, today):
+    full = list(_FULL_DATE.finditer(question))
+    remaining = _FULL_DATE.sub(lambda match: " " * len(match[0]), question)
+    partial = list(_MONTH_DAY.finditer(remaining))
+    ordered = sorted(full + partial, key=lambda match: match.start())
+    if len(ordered) != 2 or _RELATIVE_DATE.search(question):
+        return []
+    between = question[ordered[0].end():ordered[1].start()]
+    if re.fullmatch(r"\s*(?:至|到|[-–—~～])\s*", between):
+        return []  # 区间的端点不能代替区间内逐日查询。
+    years = ({int(match[1]) for match in full} | {int(year) for year in _YEAR.findall(remaining)}
+             | {today.year + _RELATIVE_YEAR[word] for word in _RELATIVE_YEAR_WORD.findall(remaining)})
+    if partial and len(years) > 1:
+        return []
+    shared_year = next(iter(years), today.year)
+    try:
+        dates = [date(*map(int, match.groups())).isoformat() if len(match.groups()) == 3
+                 else date(shared_year, *map(int, match.groups())).isoformat() for match in ordered]
+    except ValueError:
+        return []
+    return dates if dates[0] != dates[1] else []
+
+
 def regular_hours_question(question):
     """Keep the services and clock question when only regular hours are supported."""
     question = _FULL_DATE.sub("", _search_text(question))
@@ -384,7 +407,7 @@ def split_library_return_question(question):
     return question, ""
 
 
-def search_library(store, question, limit=5, today=None, *, ranker=None, trace=None):
+def search_library(store, question, limit=5, today=None, *, ranker=None, trace=None, holiday_periods=()):
     """Return evidence and the resolved campus, building, date, and services."""
     if limit < 1:
         raise ValueError("Search limit must be positive")
@@ -456,10 +479,13 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
         else:
             scope["clarification"] = "请问要查询哪个校区、哪个馆舍？成都校区有一期总馆和二期分馆。"
         return [], scope
-    if date_error and hours:
+    comparison = _comparison_dates(question, today) if date_error and services == ["hours"] else []
+    if comparison:
+        scope.update(dates=comparison, hours_by_date={})
+    elif date_error and hours:
         scope["clarification"] = date_error
         return [], scope
-    if hours and not day and date_source != "regular" and any(
+    if hours and not (day or comparison) and date_source != "regular" and any(
         sc["service"] == "hours" and sc["notice_kind"] == "temporary"
         and any(_covers(sc, name) for name in buildings) for _, sc in rows
     ):
@@ -474,31 +500,60 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
                                           trace=trace, topic="library", stage="electronic_access", fallback=True))
         else:
             gaps.append("现有资料缺少成都校区图书馆校外访问电子资源的认证说明。")
-    for building in buildings if hours else ():
-        primary, regular, kind, aspect = _hours_rows(rows, building, day)
-        scope["notice_kind"] = kind
-        if aspect in ("closed", "regular_resume"):
-            scope.setdefault("hours_schedule", {})[building] = aspect
-        if kind == "regular" and day and primary:
-            scope.setdefault("hours_schedule", {})[building] = "regular_fallback"
+    hour_targets = [(target, building) for target in comparison or [day] for building in buildings] if hours else ()
+    comparison_context = []
+    notice_kinds = set()
+    for target, building in hour_targets:
+        primary, regular, kind, aspect = _hours_rows(rows, building, target)
+        notice_kinds.add(kind)
+        entry = None
+        if comparison:
+            default_aspect = "regular_fallback" if kind == "regular" else "published_notice"
+            entry = {"aspect": (aspect or default_aspect) if primary else "unconfirmed",
+                     "primary_chunk_ids": [], "context_chunk_ids": []}
+            scope["hours_by_date"].setdefault(target, {})[building] = entry
+        else:
+            scope["notice_kind"] = kind
+            if aspect in ("closed", "regular_resume"):
+                scope.setdefault("hours_schedule", {})[building] = aspect
+        if kind == "regular" and target and primary:
+            if not comparison:
+                scope.setdefault("hours_schedule", {})[building] = "regular_fallback"
             if _EXTENDED_HOURS.search(question):
                 scope["no_applicable_extension"] = True
         if primary and reading_hours:
-            groups.append(rank_candidates(store, question, 1, rows=primary, ranker=ranker,
-                                          trace=trace, topic="library", stage="hours", fallback=True))
+            ranked = rank_candidates(store, question, 1, rows=primary, ranker=ranker,
+                                     trace=trace, topic="library", stage="hours", fallback=True)
+            groups.append(ranked)
+            if entry is not None:
+                entry["primary_chunk_ids"] = [row["chunk_id"] for row in ranked]
         if not primary and reading_hours:
-            gaps.append("现有资料没有{}在所问日期适用的开放时间。".format(building))
+            when = target if comparison else "所问日期"
+            gaps.append(f"现有资料没有{building}在{when}适用的开放时间。")
+        if (reading_hours and kind == "regular" and target and primary
+                and (comparison or any(start <= target <= end for start, end in holiday_periods))):
+            if not comparison:
+                scope["date_notice_required"] = True
+            note = "常规开放时间仅供参考。" if comparison else ""
+            gaps.append(f"现有归档没有{building}在{target}适用的开放公告，无法确认当天是否开放或具体开闭馆时间。{note}")
+        context = []
         # 晚间延时只调整截止时间。兼问几点开馆时，才补充常规开馆资料。
         if aspect == "evening_only" and re.search(r"开馆|开门|几点(?:开|能进)", hours_text):
-            groups.append(rank_candidates(store, question, 1, rows=regular, ranker=ranker,
-                                          trace=trace, topic="library", stage="regular_opening", fallback=True))
+            context = rank_candidates(store, question, 1, rows=regular, ranker=ranker,
+                                      trace=trace, topic="library", stage="regular_opening", fallback=True)
         if reading_hours and aspect == "regular_resume" and _CLOCK_QUESTION.search(hours_text):
             # 恢复公告证明当天正常开放，具体钟点由同馆的常规表证明。
             if regular:
-                groups.append(rank_candidates(store, question, 1, rows=regular, ranker=ranker,
-                                              trace=trace, topic="library", stage="resumed_hours", fallback=True))
+                context = rank_candidates(store, question, 1, rows=regular, ranker=ranker,
+                                          trace=trace, topic="library", stage="resumed_hours", fallback=True)
             else:
                 gaps.append("现有资料没有{}恢复常规开放后的具体时段。".format(building))
+        if context:
+            if entry is not None:
+                entry["context_chunk_ids"] = [row["chunk_id"] for row in context]
+                comparison_context.append(context)
+            else:
+                groups.append(context)
         if machine:
             # 常规表的设备安排只覆盖有明确设备描述的常规开放，不外推到临时延时。
             device_rows = [row for row in primary if _MACHINE.search(row["text"])] if kind == "regular" else []
@@ -508,11 +563,15 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
             else:
                 times = set(_CLOCK_VALUE.findall(question))
                 when = next(iter(times)) if len(times) == 1 else "所问时段"
-                if day:
-                    when = f"{day} {when}"
+                if target:
+                    when = f"{target} {when}"
                 device = "自助还书机" if "还书机" in question else "自助借还设备"
                 prefix = "延时公告只说明馆舍开放时间。" if aspect == "evening_only" else ""
                 gaps.append(f"{prefix}现有资料无法确认{building}在{when}的{device}是否可用。")
+    # 优先为每个日期保留公告，再补时间表；同一段覆盖两日时只占一个名额。
+    groups.extend(comparison_context)
+    if comparison and len(notice_kinds) == 1:
+        scope["notice_kind"] = next(iter(notice_kinds))
 
     if collection:
         codes = set(_COLLECTION_CODE.findall(question))

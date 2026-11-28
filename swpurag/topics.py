@@ -25,23 +25,33 @@ _HOLIDAY_QUESTION = re.compile(
     r"(?:怎么[休放]|如何[休放]|休几天|休哪几天|哪天开始休|从哪天放到哪天|休到几号|什么时候休)"
 )
 _DATE_TEXT = r"(?:(?:(?:19|20)\d{2}\s*年)?\s*\d{1,2}\s*月\s*\d{1,2}\s*[日号]?|(?:19|20)\d{2}[-/.]\d{1,2}[-/.]\d{1,2})"
+_ABSOLUTE_DAY = re.compile(_DATE_TEXT)
 _DATE_PREFIX = re.compile(r"\s*" + _DATE_TEXT + r"\s*")
 _RELATIVE_DAY = {"前天": -2, "昨天": -1, "昨晚": -1, "今天": 0, "今晚": 0, "今日": 0,
                  "明天": 1, "明晚": 1, "后天": 2}
 _SHARED_DAY = re.compile(_DATE_TEXT + "|" + "|".join(_RELATIVE_DAY))
-_YEAR_REFERENCE = re.compile(r"(?<!\d)\d{4}\s*年|前年|去年|今年|明年|后年")
+_EXPLICIT_YEAR = re.compile(r"(?<!\d)((?:19|20)\d{2})(?:\s*年|(?=[-/.]\d{1,2}[-/.]\d{1,2}))")
+_YEAR_REFERENCE = re.compile(_EXPLICIT_YEAR.pattern + r"|前年|去年|今年|明年|后年")
 _SAME_DAY = re.compile(r"同一天|同一日|同日|那天|当日|当天")
+_SAME_DAYS = re.compile(r"这两[天日]|那两[天日]|这两个(?:日期|日子)|上述(?:两天|两个日期)")
 _RANGE_END = re.compile(r"\s*(?:至|到|[-–—~～])\s*\d")
 _DEPENDENT_HOLIDAY = re.compile(r"(?:放假|假期)(?:的)?(?:时候|时|期间)\s*$")
 _OWN_SCHEDULE = re.compile(r"平时|平常|常规|平日|通常|周[一二三四五六日天]|星期[一二三四五六日天]|周末")
 _ASK_DATE_RANGE = re.compile(r"从哪天|哪[一两几]天|哪两个|哪天|几天|几号|从何|什么时候|起止|哪周")
 _BREAK = re.compile(r"([。？！?!；;，,])|(?:另外|还有|以及|同时)(?=.{2,})|"
-                    r"(?:和|那)(?=(?:成都|南充)?.{0,6}图书馆|学校.{0,8}(?:放假|调休|上课))")
+                    r"(?:和|那(?![天日]|两[天日]))(?=(?:成都|南充)?.{0,6}图书馆|学校.{0,8}(?:放假|调休|上课))")
 _IMPLICIT_QUESTION_BREAK = re.compile(
     r"(?<=[吗嘛])(?=\s*(?:学校|全校|校级|西南石油大学|"
     r"(?:(?:成都|南充)(?:校区)?)?(?:一期|二期)?(?:图书馆|总馆|分馆)))"
 )
 _CLAUSE = re.compile(r"([。？！?!；;])")
+_DATE_CHOICE = re.compile(r"哪(?:一)?[天日](?:更)?(?:合适|方便|可以|能|去)|(?:选|挑)(?:哪(?:一)?|一个)[天日个]?")
+_SCHOOL_FREE = r"(?:不用|不必|无需)上课|(?:学校|全校|校级)放假"
+_LIBRARY_OPEN = r"开门|开馆|开放"
+_JOINT_VISIT = re.compile(
+    rf"(?:{_SCHOOL_FREE})[^。！？!?；;]{{0,24}}(?:又|也|且|同时)[^。！？!?；;]{{0,12}}(?:{_LIBRARY_OPEN})|"
+    rf"(?:{_LIBRARY_OPEN})[^。！？!?；;]{{0,24}}(?:又|也|且|同时)[^。！？!?；;]{{0,12}}(?:{_SCHOOL_FREE})"
+)
 
 
 def _explicit_topic(fragment, has_library, catalog_question, calendar_context, admission_request):
@@ -67,6 +77,31 @@ def _single_shared_day(question):
     return None
 
 
+def _absolute_days(question):
+    dates = list(_ABSOLUTE_DAY.finditer(question))
+    # 范围起止不是两个独立备选日期。
+    if any(_RANGE_END.match(question, day.end()) for day in dates):
+        return []
+    return [day.group().strip() for day in dates]
+
+
+def _shared_year(question, dates):
+    years = set(_EXPLICIT_YEAR.findall(question))
+    return next(iter(years)) + "年 " if len(years) == 1 and not _YEAR_REFERENCE.search(dates) else ""
+
+
+def _joint_visit_questions(question):
+    if not (_LIBRARY.search(question) and _JOINT_VISIT.search(question) and _DATE_CHOICE.search(question)):
+        return None
+    dates = _absolute_days(question)
+    if len(dates) != 2:
+        return None
+    # 择日条件涉及校级上课和馆舍开放。校级子问只查安排，无需推断个人课表。
+    date_text = "、".join(dates)
+    school = _shared_year(question, date_text) + date_text + "学校分别放假还是正常上课？"
+    return {"school_calendar": school, "library": question}
+
+
 def _match_month_day(day):
     if day in _RELATIVE_DAY:
         today = datetime.now(timezone(timedelta(hours=8))).date()
@@ -82,21 +117,39 @@ def _share_calendar_day(questions):
         return questions
     for origin, recipient in (("school_calendar", "library"), ("library", "school_calendar")):
         text = questions[recipient]
-        anchor = _single_shared_day(questions[origin])
         # 本子问自带日期或独立时段时，保留它的范围。
-        if (not anchor or _SHARED_DAY.search(text) or _OWN_SCHEDULE.search(text)
+        if (_SHARED_DAY.search(text) or _OWN_SCHEDULE.search(text)
                 or (recipient == "school_calendar" and _ASK_DATE_RANGE.search(text))):
+            continue
+        origin_text = questions[origin]
+        if _SAME_DAYS.search(text):
+            # 同一组日期只在明确指代两个独立日期时继承。
+            days = _absolute_days(origin_text)
+            if len(days) == 2:
+                if _YEAR_REFERENCE.search(text):
+                    days = [_match_month_day(day) for day in days]
+                date_text = "、".join(days) + " " + text
+                questions[recipient] = _shared_year(origin_text, date_text) + date_text
+            continue
+        anchor = _single_shared_day(origin_text)
+        if not anchor:
             continue
         if not _YEAR_REFERENCE.search(text):
             questions[recipient] = anchor + " " + text
         elif _SAME_DAY.search(text):
             # 「去年同一天」只继承月日，年份仍由本子问的表达决定。
             questions[recipient] = _SAME_DAY.sub(_match_month_day(anchor), text, count=1)
+    # 馆舍子问有自己的月日时，只补问句共享的明确年份，不替换月日。
+    library = questions["library"]
+    if _ABSOLUTE_DAY.search(library):
+        questions["library"] = _shared_year(school, library) + library
     return questions
 
 
 def topic_questions(question):
     """Separate explicit cross-topic clauses and retain nearby context."""
+    if questions := _joint_visit_questions(question):
+        return questions
     groups = {}
     pending = []
     last = None
