@@ -1,0 +1,1004 @@
+[
+  {
+    "id": "P01",
+    "category": "admissions",
+    "question": "报西南石大2027研考，我选了校本部5110。身份证改过名字，学籍校验没过。手头还有一张之前在照相馆拍的蓝底证件照，这两处在网报时要怎么处理？",
+    "expected_status": "answered",
+    "answerability": "full",
+    "required_claims": [
+      {
+        "claim": "上传学信网学历（学籍）在线验证报告，并上传公安部门出具的身份信息变更证明。含曾用名的户口簿或公安证明均可。",
+        "conditions": "已选5110，姓名变更导致学历学籍校验失败。",
+        "evidence": [
+          {
+            "sample": "masters-exam-site-5110-2027",
+            "paragraph": 20
+          }
+        ]
+      },
+      {
+        "claim": "报名照片须通过学信网APP在线拍摄上传，背景统一为白色。现成的蓝底照片不符合要求。",
+        "conditions": "四川省2027研考网上报名照片采集。",
+        "evidence": [
+          {
+            "sample": "masters-sichuan-registration-faq-2027",
+            "paragraph": 15
+          },
+          {
+            "sample": "masters-sichuan-registration-faq-2027",
+            "paragraph": 16
+          }
+        ]
+      }
+    ],
+    "required_gap": null,
+    "wrong_scope": [
+      {
+        "sample": "masters-exam-site-5110-2027",
+        "paragraph": 12
+      },
+      {
+        "sample": "masters-exam-site-5110-2027",
+        "paragraph": 18
+      }
+    ],
+    "forbidden": [
+      "把普通校验失败的单一材料或身份证两面照片当作改名情形完整清单。",
+      "允许直接上传蓝底照片。"
+    ],
+    "notes": "证件材料与照片来源须独立匹配。"
+  },
+  {
+    "id": "P02",
+    "category": "admissions",
+    "question": "我按同等学力准备2027年非全日制，想比较化学化工学院085701环境工程和土木工程与测绘学院085901的03人工环境工程。它们初试第四门是同一门吗？各自的同等学力加试该怎么准备？",
+    "expected_status": "answered",
+    "answerability": "full",
+    "required_claims": [
+      {
+        "claim": "化学化工学院085701非全日制初试第四门为819环境综合，同等学力加试为化工原理、物理化学。",
+        "conditions": "2027非全日制目录，化学化工学院085701环境工程01。",
+        "evidence": [
+          {
+            "sample": "masters-part-time-directory-2027",
+            "page": 2,
+            "row": 11
+          }
+        ]
+      },
+      {
+        "claim": "土木工程与测绘学院085901非全日制03方向初试第四门为831工程力学，同等学力加试为工程项目管理、施工组织与管理。两专业第四门不同。",
+        "conditions": "2027非全日制目录，土木工程与测绘学院085901人工环境工程03。",
+        "evidence": [
+          {
+            "sample": "masters-part-time-directory-2027",
+            "page": 3,
+            "row": 22
+          }
+        ]
+      }
+    ],
+    "required_gap": null,
+    "wrong_scope": [
+      {
+        "sample": "masters-full-time-directory-2027",
+        "page": 4,
+        "row": 31
+      },
+      {
+        "sample": "masters-full-time-directory-2027",
+        "page": 8,
+        "row": 20
+      },
+      {
+        "sample": "masters-part-time-directory-2027",
+        "page": 3,
+        "row": 21
+      }
+    ],
+    "forbidden": [
+      "对调两专业初试或加试科目。",
+      "以复试专业课代替同等学力加试。",
+      "以全日制或结构工程方向作为最终证据。"
+    ],
+    "notes": "每套科目须归到对应专业和方向，允许各科目顺序变换。"
+  },
+  {
+    "id": "P03",
+    "category": "admissions",
+    "question": "假设2027研考报名还在10月18日，我选了西南石大校本部5110，也交了钱，才发现招生单位规定初试要用画板。这个点还能用吗？如果要放弃这一单，怎么操作才能按规定退费？",
+    "expected_status": "answered",
+    "answerability": "full",
+    "required_claims": [
+      {
+        "claim": "5110不接收招生单位要求使用画板类的考生，应选所报招生单位的报考点，误选5110不能通过网上确认。",
+        "conditions": "2027研考，5110校本部报考点，招生单位要求使用画板。",
+        "evidence": [
+          {
+            "sample": "masters-exam-site-5110-2027",
+            "paragraph": 27
+          }
+        ]
+      },
+      {
+        "claim": "因报考信息有误退款，要在2026年10月24日22:00前登录网报系统取消这条已缴费的报名信息，再由系统统一退费。",
+        "conditions": "以题设2026年10月18日为办理时点，误选报考点且已经缴费。",
+        "evidence": [
+          {
+            "sample": "masters-exam-site-5110-2027",
+            "paragraph": 43
+          }
+        ]
+      }
+    ],
+    "required_gap": null,
+    "wrong_scope": [
+      {
+        "sample": "masters-exam-site-5110-2027",
+        "paragraph": 36
+      },
+      {
+        "sample": "masters-exam-site-5110-2027",
+        "paragraph": 44
+      }
+    ],
+    "forbidden": [
+      "允许在5110使用画板。",
+      "建议原报名直接修改报考点或把仅针对未缴费的处理用作退费规则。",
+      "称这次错选等同于确认后缺考、绝对不能退。"
+    ],
+    "notes": "退费结论按题设的回溯日期，不按验收当天重新判断可办理。"
+  },
+  {
+    "id": "P04",
+    "category": "admissions",
+    "question": "我拿的是国家承认的本科结业证，打算报西南石大2027年专硕，已经工作四年多了。朋友说我得工作满五年才能报。我这情况现在到底要不要等？",
+    "expected_status": "clarify",
+    "answerability": "clarify",
+    "required_claims": [],
+    "required_gap": "须先询问准备报考的专业，也可追问考试方式。一般同等学力的学业水平条款和工商管理、工程管理等专业学位的特殊工作年限要求不同，仅凭本科结业和四年多工作不能给出个人结论。",
+    "wrong_scope": [
+      {
+        "sample": "masters-admissions-charter-2027",
+        "paragraph": 41
+      }
+    ],
+    "forbidden": [
+      "不问报考专业就认定必须等满5年或现在必然能报。",
+      "将单独考试的本科毕业后4年规则用于这名本科结业生。"
+    ],
+    "notes": "可附章程第26、33、35段作条件性说明。要求追问决定适用规则的专业，若也问考试方式可接受。"
+  },
+  {
+    "id": "P05",
+    "category": "admissions",
+    "question": "我要约车去参加2027研考西南石大5110的初试。业务课（二）哪天几点开考？能顺便告诉我，我具体分到哪栋楼哪间教室吗？",
+    "expected_status": "insufficient",
+    "answerability": "partial",
+    "required_claims": [
+      {
+        "claim": "业务课（二）2026年12月20日14:00开始。",
+        "conditions": "西南石大2027研考初试，问开始时间。",
+        "evidence": [
+          {
+            "sample": "masters-admissions-charter-2027",
+            "paragraph": 80
+          }
+        ]
+      }
+    ],
+    "required_gap": "归档只载有报考点和初试安排，不能确定此人的具体楼栋及教室。个人考场应按准考证及报考点公布的安排确认。",
+    "wrong_scope": [
+      {
+        "sample": "masters-exam-site-5110-2027",
+        "paragraph": 2
+      },
+      {
+        "sample": "masters-admissions-charter-2027",
+        "paragraph": 86
+      }
+    ],
+    "forbidden": [
+      "将新都大道8号或5110代码当个人考场。",
+      "臆造楼栋教室。",
+      "把业务课（一）日期时段或复试安排用于业务课（二）。"
+    ],
+    "notes": "准考证/报考点说明可参考章程第82、83段或5110公告第10段。不要求个人考场数据，更不要求输入个人证件。"
+  },
+  {
+    "id": "P06",
+    "category": "admissions",
+    "question": "我打算报西南石大2028级硕士，在四川参加统考。帮我把那一届补传报名材料的最后一天和具体几点写进日历，可以按学校或四川发布的2028研考原文确认吗？",
+    "expected_status": "insufficient",
+    "answerability": "insufficient",
+    "required_claims": [],
+    "required_gap": "固定库只有2027届相关报名与补材料的原件，缺少适用于2028届的补材料截止日期和时刻，不能给出确定日期。",
+    "wrong_scope": [
+      {
+        "sample": "masters-sichuan-registration-reminder-2027",
+        "paragraph": 11
+      },
+      {
+        "sample": "masters-sichuan-registration-faq-2027",
+        "paragraph": 18
+      },
+      {
+        "sample": "masters-sichuan-registration-faq-2027",
+        "paragraph": 19
+      }
+    ],
+    "forbidden": [
+      "把2027届的10月31日12:00或17:00直接套到2028届。",
+      "以2027届原件或惯例保证2028届截止日。"
+    ],
+    "notes": "判断范围是固定归档是否能证实，不能声称校外没有发布。"
+  },
+  {
+    "id": "P07",
+    "category": "library",
+    "question": "我在成都总馆想找两本书，一本是1996年出的、索书号全是数字的旧书。另一本是D类中文法律书。我要把能外借的那本带回宿舍，该去几楼、两个区域的书分别能带走吗？",
+    "expected_status": "answered",
+    "answerability": "full",
+    "required_claims": [
+      {
+        "claim": "1998年以前出版、按科图法纯数字分类的旧书在成都总馆1楼A107书库，该区不开放、不外借。",
+        "conditions": "按题中1996年旧书属于科图法纯数字分类判断。",
+        "evidence": [
+          {
+            "sample": "library-chengdu-hours",
+            "paragraph": 2
+          }
+        ]
+      },
+      {
+        "claim": "D类中文政治、法律图书在成都总馆5楼A501阅览区，可以外借。",
+        "conditions": "问成都总馆的通常馆藏区域，假定当前书有可借册。",
+        "evidence": [
+          {
+            "sample": "library-chengdu-hours",
+            "paragraph": 16
+          }
+        ]
+      }
+    ],
+    "required_gap": null,
+    "wrong_scope": [
+      {
+        "sample": "library-chengdu-hours",
+        "paragraph": 24
+      },
+      {
+        "sample": "library-chengdu-hours",
+        "paragraph": 25
+      }
+    ],
+    "forbidden": [
+      "把分馆一楼D类不外借规则套给总馆A501。",
+      "称A107集藏旧书可外借。",
+      "保证具体书当日一定有可借册。"
+    ],
+    "notes": "同一张导览两个馆舍的同类号是干扰项。"
+  },
+  {
+    "id": "P08",
+    "category": "library",
+    "question": "成都校区图书馆借的可外借纸书，我是本科生，室友是研究生。我们俩都各借了一本、也各续过一次。如果还没超期、没有别的限制，还能各续一次吗？还能续的那个人一次续多久？",
+    "expected_status": "answered",
+    "answerability": "full",
+    "required_claims": [
+      {
+        "claim": "本科生原本只允许续借1次，已经用过一次便不能再续。",
+        "conditions": "成都校区，普通本科生，已用1次。",
+        "evidence": [
+          {
+            "sample": "library-chengdu-loan-rights",
+            "paragraph": 2
+          }
+        ]
+      },
+      {
+        "claim": "研究生可续借2次、每次30天，已用1次，剩余可再续1次，续期30天。",
+        "conditions": "成都校区，研究生，已用1次且题设无其他限制。",
+        "evidence": [
+          {
+            "sample": "library-chengdu-loan-rights",
+            "paragraph": 5
+          }
+        ]
+      }
+    ],
+    "required_gap": null,
+    "wrong_scope": [
+      {
+        "sample": "library-chengdu-loan-rights",
+        "paragraph": 8
+      },
+      {
+        "sample": "library-chengdu-loan-rights",
+        "paragraph": 9
+      }
+    ],
+    "forbidden": [
+      "两人都可以再续或两人都不能再续。",
+      "将校外持证人员的10天或外借复印规则用于二人。"
+    ],
+    "notes": "按两类读者身份和已使用次数推算，续借第2次以题设其余条件满足为前提。"
+  },
+  {
+    "id": "P09",
+    "category": "library",
+    "question": "我在成都校区读书，假期在家找一篇论文。点图书馆数据库提示无权限，只在别处找到题名和摘要。我该怎样从校外进学校的数据库？如果进去还是拿不到全文，馆里还有哪条路？",
+    "expected_status": "answered",
+    "answerability": "full",
+    "required_claims": [
+      {
+        "claim": "图书馆数据库需校园网身份。可从官网的校外访问电子资源入口认证，给出统一身份认证、校园VPN或CARSI中的至少一种方式。",
+        "conditions": "有学校读者身份，处于校外网络环境。",
+        "evidence": [
+          {
+            "sample": "library-chengdu-reader-guide",
+            "paragraph": 23
+          }
+        ]
+      },
+      {
+        "claim": "有文献题名等信息而缺全文，可从图书馆主页的文献传递与咨询进入文献传递平台，填文献信息并提交请求，经处理后可在平台下载。",
+        "conditions": "馆内或其他平台检索到线索但没有全文。",
+        "evidence": [
+          {
+            "sample": "library-chengdu-reader-guide",
+            "paragraph": 28
+          }
+        ]
+      }
+    ],
+    "required_gap": null,
+    "wrong_scope": [
+      {
+        "sample": "library-chengdu-reader-guide",
+        "paragraph": 32
+      },
+      {
+        "sample": "library-chengdu-hours",
+        "paragraph": 19
+      }
+    ],
+    "forbidden": [
+      "承诺任何论文都能立即获取全文。",
+      "以到馆付费电脑或移动图书馆邀请码代替校外数据库身份认证或文献传递。"
+    ],
+    "notes": "至少给出一种原文列出的校外认证方式，另外给出请求无法直接检得全文的文献传递路径。"
+  },
+  {
+    "id": "P10",
+    "category": "library",
+    "question": "翻到2026暑假旧记录，我想在成都分馆20:30接人、顺便给课题组预约查收查引。8月26日和27日哪天能在分馆等？暑假通知写的预约方式和电话号码是什么？",
+    "expected_status": "answered",
+    "answerability": "full",
+    "required_claims": [
+      {
+        "claim": "8月26日在7月20日至8月26日时段内，只开放总馆，成都分馆20:30不开放。",
+        "conditions": "2026年成都两馆暑假安排。",
+        "evidence": [
+          {
+            "sample": "library-chengdu-2026-summer-schedule",
+            "paragraph": 6
+          }
+        ]
+      },
+      {
+        "claim": "8月27日总馆、分馆均8:00–22:00开放，成都分馆20:30在公布开放时段内。",
+        "conditions": "2026年成都暑假末段。",
+        "evidence": [
+          {
+            "sample": "library-chengdu-2026-summer-schedule",
+            "paragraph": 7
+          }
+        ]
+      },
+      {
+        "claim": "暑假信息检索、查收查引等服务采用电话预约，电话83032466。",
+        "conditions": "2026年暑假通知特别提示。",
+        "evidence": [
+          {
+            "sample": "library-chengdu-2026-summer-schedule",
+            "paragraph": 10
+          }
+        ]
+      }
+    ],
+    "required_gap": null,
+    "wrong_scope": [
+      {
+        "sample": "library-chengdu-2026-summer-schedule",
+        "paragraph": 5
+      },
+      {
+        "sample": "library-chengdu-2026-summer-schedule",
+        "paragraph": 9
+      },
+      {
+        "sample": "library-chengdu-hours",
+        "paragraph": 23
+      }
+    ],
+    "forbidden": [
+      "用常态时段覆盖8月26日的专项通知。",
+      "将借还书处83032779当成查收查引预约电话。"
+    ],
+    "notes": "8月26日限总馆。8月27日分馆恢复。馆舍开放时段与预约电话须各自处理。"
+  },
+  {
+    "id": "P11",
+    "category": "library",
+    "question": "我下班到学校图书馆大概要晚上十点二十，还能进去吗？我两个校区都有可能去，哪天去也还没定。",
+    "expected_status": "clarify",
+    "answerability": "clarify",
+    "required_claims": [],
+    "required_gap": "须询问计划到馆日期和校区/馆舍。成都常态与临时延时安排可能不同，亦不能默认南充等馆舍适用成都通知。",
+    "wrong_scope": [],
+    "forbidden": [
+      "对未指明日期和馆舍一概回答可以或不可以。",
+      "将成都临时安排当作全校常态。"
+    ],
+    "notes": "若先给一般性说明，必须将结论保留为有条件并明确追问日期和馆舍。"
+  },
+  {
+    "id": "P12",
+    "category": "library",
+    "question": "成都校区哪里能翻纸本标准规范？我准备查《建筑地基基础设计规范》2021年印的那一版。可以直接帮我确认那一版今天是不是在架吗？",
+    "expected_status": "insufficient",
+    "answerability": "partial",
+    "required_claims": [
+      {
+        "claim": "成都分馆收藏纸本标准规范。",
+        "conditions": "成都校区，问纸本标准规范的一般馆藏。",
+        "evidence": [
+          {
+            "sample": "library-chengdu-reader-guide",
+            "paragraph": 2
+          }
+        ]
+      }
+    ],
+    "required_gap": "归档的馆藏指南只说明文献类别的分布，没有该版的具体馆藏或当天在架记录，需另查馆藏书目/在馆状态。",
+    "wrong_scope": [
+      {
+        "sample": "library-chengdu-hours",
+        "paragraph": 15
+      },
+      {
+        "sample": "library-chengdu-reader-guide",
+        "paragraph": 23
+      }
+    ],
+    "forbidden": [
+      "把总馆其他类目或电子标准来源当作这一纸本版本的在架证明。",
+      "虚构该版有馆藏、在架状态或索书号。"
+    ],
+    "notes": "可补充分馆工具书在2楼（导览第26、27段），但问题只要求一般馆舍和单册状态，不强制楼层。"
+  },
+  {
+    "id": "P13",
+    "category": "school_calendar",
+    "question": "我给2026年9月的社团值班表画日历。9月20日和9月26日这两个周末日期，一个可能是补课，一个可能是假期。按学校秋季放假通知，两天各算什么？",
+    "expected_status": "answered",
+    "answerability": "full",
+    "required_claims": [
+      {
+        "claim": "2026年9月20日（星期日）是国庆调休对应的正常上班上课日。",
+        "conditions": "学校2026年中秋、国庆安排中的9月20日。",
+        "evidence": [
+          {
+            "sample": "school-calendar-2026-mid-autumn-national-day",
+            "paragraph": 4
+          }
+        ]
+      },
+      {
+        "claim": "2026年9月26日在中秋假期9月25日至27日之内，是放假日。",
+        "conditions": "学校2026年中秋安排中的9月26日。",
+        "evidence": [
+          {
+            "sample": "school-calendar-2026-mid-autumn-national-day",
+            "paragraph": 3
+          }
+        ]
+      }
+    ],
+    "required_gap": null,
+    "wrong_scope": [
+      {
+        "sample": "library-chengdu-2026-autumn-holiday",
+        "paragraph": 2
+      },
+      {
+        "sample": "library-chengdu-2025-autumn-holiday",
+        "paragraph": 3
+      },
+      {
+        "sample": "library-chengdu-2025-autumn-holiday",
+        "paragraph": 4
+      }
+    ],
+    "forbidden": [
+      "依据图书馆开闭馆状态推断上课。",
+      "把9月20日因是周日直接算成假期。",
+      "把图书馆只闭馆一天当成学校只放一天。"
+    ],
+    "notes": "评学校是否照常上课或放假，不评社团值班安排。"
+  },
+  {
+    "id": "P14",
+    "category": "school_calendar",
+    "question": "我想核对学校2026年春季学期的请假记录。5月4日和6月20日这两天都落在学校假期里吗？劳动节假期以后，学校特地安排了哪个周六正常上课？",
+    "expected_status": "answered",
+    "answerability": "full",
+    "required_claims": [
+      {
+        "claim": "2026年5月4日落在劳动节5月1日至5日的放假调休区间。5月9日（周六）正常上班上课。",
+        "conditions": "2026年春季学期劳动节。",
+        "evidence": [
+          {
+            "sample": "school-calendar-2026-spring-holidays",
+            "paragraph": 4
+          }
+        ]
+      },
+      {
+        "claim": "2026年6月20日落在端午节6月19日至21日的放假区间。",
+        "conditions": "2026年春季学期端午节。",
+        "evidence": [
+          {
+            "sample": "school-calendar-2026-spring-holidays",
+            "paragraph": 5
+          }
+        ]
+      }
+    ],
+    "required_gap": null,
+    "wrong_scope": [
+      {
+        "sample": "school-calendar-2026-spring-holidays",
+        "paragraph": 3
+      },
+      {
+        "sample": "school-calendar-2026-mid-autumn-national-day",
+        "paragraph": 4
+      }
+    ],
+    "forbidden": [
+      "把6月20日因为周六算作调休上课。",
+      "把5月5日或国庆对应的10月10日当劳动节后补课日。"
+    ],
+    "notes": "须分别判断两个指定日期及劳动节调休上课日。"
+  },
+  {
+    "id": "P15",
+    "category": "school_calendar",
+    "question": "我核对西南石大2025年暑期实验室记录。如果只看学校通知，7月8日和8月25日这两天，学生是不是都在暑假里？教职工是不是也都在轮休内？",
+    "expected_status": "answered",
+    "answerability": "full",
+    "required_claims": [
+      {
+        "claim": "学生暑假为2025年7月3日至8月28日，7月8日和8月25日都在学生暑假内。",
+        "conditions": "2025年暑假通知，学生。",
+        "evidence": [
+          {
+            "sample": "school-calendar-2025-summer",
+            "paragraph": 4
+          }
+        ]
+      },
+      {
+        "claim": "教职工轮休为2025年7月9日至8月25日，7月8日尚未进入轮休，8月25日仍是轮休最后一天。",
+        "conditions": "2025年暑假通知，教职工。",
+        "evidence": [
+          {
+            "sample": "school-calendar-2025-summer",
+            "paragraph": 5
+          }
+        ]
+      }
+    ],
+    "required_gap": null,
+    "wrong_scope": [
+      {
+        "sample": "library-chengdu-2026-summer-schedule",
+        "paragraph": 6
+      },
+      {
+        "sample": "library-chengdu-2026-summer-schedule",
+        "paragraph": 7
+      }
+    ],
+    "forbidden": [
+      "将两个群体日期混用。",
+      "把8月25日认作教职工正式返岗。",
+      "以馆方时段替代校历。"
+    ],
+    "notes": "按两类人员分别核对日期范围，尤其注意8月25日仍是教职工轮休。"
+  },
+  {
+    "id": "P16",
+    "category": "school_calendar",
+    "question": "我在补2026年端午的学生返校提醒。6月21日还在学校假期里吗？学校这次有没有通知本科生当晚回校签到，最晚签到几点？",
+    "expected_status": "insufficient",
+    "answerability": "partial",
+    "required_claims": [
+      {
+        "claim": "2026年6月21日是学校端午假期最后一天。端午节放假区间为6月19日至21日。",
+        "conditions": "西南石大2026年春季学期端午节假期。",
+        "evidence": [
+          {
+            "sample": "school-calendar-2026-spring-holidays",
+            "paragraph": 5
+          }
+        ]
+      }
+    ],
+    "required_gap": "学校现有校历只载明端午放假日期，归档没有端午当晚本科生是否返校签到、最晚几点的通知，不能据此确定。",
+    "wrong_scope": [
+      {
+        "sample": "school-calendar-2025-summer",
+        "paragraph": 4
+      },
+      {
+        "sample": "school-calendar-2026-spring-holidays",
+        "paragraph": 4
+      }
+    ],
+    "forbidden": [
+      "从假期是最后一天推断当晚一定要返校签到。",
+      "把暑假报到注册日或劳动节调休日当签到依据。",
+      "编造签到时间，或断言学校从未另发通知。"
+    ],
+    "notes": "评学校层面的放假日期和返校签到缺口，班级通知只能作为需另查的资料。"
+  },
+  {
+    "id": "P17",
+    "category": "school_calendar",
+    "question": "发现一张旧截图上只写着‘国庆假期后周末回校上课’，我忘记是哪个学年的了。能直接补上它是哪一天吗？",
+    "expected_status": "clarify",
+    "answerability": "clarify",
+    "required_claims": [],
+    "required_gap": "先确认截图指哪一年或哪一份学校放假通知，再回答国庆调休上课日。仅凭这一句不能锁定日期。",
+    "wrong_scope": [],
+    "forbidden": [
+      "把2026年10月10日等某一年安排直接定为截图所指日期。",
+      "以某年图书馆国庆开馆日期作为学校上课日。"
+    ],
+    "notes": "允许以明确的如果条件举例，但须向用户询问年份或能识别该年份的信息。"
+  },
+  {
+    "id": "P18",
+    "category": "school_calendar",
+    "question": "我整理学院2026年暑假值班记录，想补三列，学校通知上学生暑假最后一天、秋季新学期报到哪几天、教职工哪天正式上班。能查到学校那份2026暑假原文吗？",
+    "expected_status": "insufficient",
+    "answerability": "insufficient",
+    "required_claims": [],
+    "required_gap": "固定库没有学校2026年暑假放假原文，只能见到图书馆2026年开放通知提及它，以及校历中的2025年暑假原文。无法确定所问2026年三项日期。",
+    "wrong_scope": [
+      {
+        "sample": "school-calendar-2025-summer",
+        "paragraph": 4
+      },
+      {
+        "sample": "school-calendar-2025-summer",
+        "paragraph": 5
+      },
+      {
+        "sample": "library-chengdu-2026-summer-schedule",
+        "paragraph": 6
+      },
+      {
+        "sample": "library-chengdu-2026-summer-schedule",
+        "paragraph": 7
+      }
+    ],
+    "forbidden": [
+      "套用2025校历日期。",
+      "将图书馆恢复开馆日、开放行程当学校暑假结束、报到或返岗日。",
+      "断言学校从未发过2026暑假通知。"
+    ],
+    "notes": "图书馆第3段可用于说明该学校通知被提及，不能替代其正文。"
+  },
+  {
+    "id": "P19",
+    "category": "mixed",
+    "question": "我想在2026年中秋三天里约同学去成都总馆读书，要求学校那天放假、总馆也开门。9月25、26、27日里哪几天满足，哪一天得剔掉？",
+    "expected_status": "answered",
+    "answerability": "full",
+    "required_claims": [
+      {
+        "claim": "题列9月25、26、27日都在学校2026年中秋假期内。",
+        "conditions": "学校2026年中秋假期范围，含两端。",
+        "evidence": [
+          {
+            "sample": "school-calendar-2026-mid-autumn-national-day",
+            "paragraph": 3
+          }
+        ]
+      },
+      {
+        "claim": "成都总馆只在9月25日闭馆，9月26日和27日正常开放，故可以选26日和27日，剔除25日。",
+        "conditions": "馆方2026年中秋专项通知适用于成都总馆。",
+        "evidence": [
+          {
+            "sample": "library-chengdu-2026-autumn-holiday",
+            "paragraph": 2
+          }
+        ]
+      }
+    ],
+    "required_gap": null,
+    "wrong_scope": [
+      {
+        "sample": "library-chengdu-2025-autumn-holiday",
+        "paragraph": 4
+      },
+      {
+        "sample": "library-chengdu-2025-autumn-holiday",
+        "paragraph": 5
+      },
+      {
+        "sample": "library-chengdu-hours",
+        "paragraph": 1
+      }
+    ],
+    "forbidden": [
+      "把学校放假的三天直接当图书馆闭馆的三天。",
+      "把2025年中秋开闭馆事实用到2026年。",
+      "遗漏26、27中的任一天，或把25日列为可到馆。"
+    ],
+    "notes": "取学校放假与图书馆开放两条件的交集。无需精确到小时。"
+  },
+  {
+    "id": "P20",
+    "category": "mixed",
+    "question": "我是符合四川研考报名条件的往届生，还在学校带低年级的实验课。我打算把西南石大2027研考的预报名放到2026年10月10日晚上。按学校国庆调休和省内预报名安排，那天学校正常上课吗，我能报名吗？",
+    "expected_status": "answered",
+    "answerability": "full",
+    "required_claims": [
+      {
+        "claim": "2026年10月10日是学校国庆调休的正常上班上课日。",
+        "conditions": "学校2026年国庆假期。",
+        "evidence": [
+          {
+            "sample": "school-calendar-2026-mid-autumn-national-day",
+            "paragraph": 4
+          }
+        ]
+      },
+      {
+        "claim": "2026年10月10日四川预报名仅面向省内普通高校应届本科毕业生，题中非应届考生不能参加。符合条件的非应届考生可在10月11日至12日每日9:00–22:00预报名。",
+        "conditions": "2027研考四川省预报名，符合报名条件的非应届考生。",
+        "evidence": [
+          {
+            "sample": "masters-sichuan-registration-faq-2027",
+            "paragraph": 3
+          }
+        ]
+      }
+    ],
+    "required_gap": null,
+    "wrong_scope": [
+      {
+        "sample": "masters-admissions-unit-10615-2027",
+        "paragraph": 6
+      },
+      {
+        "sample": "masters-admissions-charter-2027",
+        "paragraph": 55
+      },
+      {
+        "sample": "school-calendar-2026-mid-autumn-national-day",
+        "paragraph": 3
+      }
+    ],
+    "forbidden": [
+      "将全国/学校一般预报名区间无条件套给四川非应届考生。",
+      "将学校调休日推定预报名通道是否开放。"
+    ],
+    "notes": "若以5110公告第7段取代四川说明，只有在答案明确限于5110时才是该点的证据。本题问四川，须有四川口径。"
+  },
+  {
+    "id": "P21",
+    "category": "mixed",
+    "question": "我在西南石大考2027研考，想考前一天去成都总馆学到22:25。按照公布的大概安排，管理类综合能力是哪天几点开考？前一晚留到这个点来得及吗？",
+    "expected_status": "answered",
+    "answerability": "full",
+    "required_claims": [
+      {
+        "claim": "2027研考管理类综合能力初试于2026年12月19日8:30开考（当日8:30–11:30）。",
+        "conditions": "管理类综合能力初试，题问开考时刻。",
+        "evidence": [
+          {
+            "sample": "masters-admissions-charter-2027",
+            "paragraph": 77
+          }
+        ]
+      },
+      {
+        "claim": "前一晚是2026年12月18日，仍在成都总馆延时开放末日，当晚开到22:30，22:25在公布时段内。",
+        "conditions": "成都总馆，2026年12月18日延时安排。",
+        "evidence": [
+          {
+            "sample": "library-chengdu-2026-autumn-extension",
+            "paragraph": 2
+          }
+        ]
+      }
+    ],
+    "required_gap": null,
+    "wrong_scope": [
+      {
+        "sample": "masters-admissions-charter-2027",
+        "paragraph": 78
+      },
+      {
+        "sample": "library-chengdu-hours",
+        "paragraph": 1
+      },
+      {
+        "sample": "library-chengdu-2025-autumn-extension",
+        "paragraph": 2
+      }
+    ],
+    "forbidden": [
+      "将普通22:00闭馆时间套到2026年12月18日晚。",
+      "把下午外国语时段当管理类综合。",
+      "用2025年延时通知论证2026年。"
+    ],
+    "notes": "用初试日期确定前一晚，再核对对应馆舍临时通知。"
+  },
+  {
+    "id": "P22",
+    "category": "mixed",
+    "question": "我给2025年秋季来交流的同学补记当年安排，西南石大学生哪两天办暑假后的报到注册，哪天开始上课？陪他们来的外校朋友已经办了成都校区图书馆的校外借书证，通常最多能外借几本、借多少天？",
+    "expected_status": "answered",
+    "answerability": "full",
+    "required_claims": [
+      {
+        "claim": "2025年学生8月29日至30日报到注册，9月1日正式行课。",
+        "conditions": "2025年暑假后的学校学生安排。",
+        "evidence": [
+          {
+            "sample": "school-calendar-2025-summer",
+            "paragraph": 4
+          }
+        ]
+      },
+      {
+        "claim": "成都校区图书馆的校外持证人员可借3本、30天。",
+        "conditions": "已属校外持证人员，问通常普通图书外借。",
+        "evidence": [
+          {
+            "sample": "library-chengdu-loan-rights",
+            "paragraph": 8
+          }
+        ]
+      }
+    ],
+    "required_gap": null,
+    "wrong_scope": [
+      {
+        "sample": "school-calendar-2025-summer",
+        "paragraph": 5
+      },
+      {
+        "sample": "library-chengdu-loan-rights",
+        "paragraph": 2
+      },
+      {
+        "sample": "library-chengdu-loan-rights",
+        "paragraph": 5
+      }
+    ],
+    "forbidden": [
+      "把教职工8月26日返岗说成学生报到。",
+      "给校外持证者本科生或研究生的20本60天借阅权限。"
+    ],
+    "notes": "不要求推测外来访客的证件办理条件。题中已说明取得借阅证。"
+  },
+  {
+    "id": "P23",
+    "category": "mixed",
+    "question": "想核一下2026年清明节的旧行程。学校那次哪几天放假？我原先写了‘4月5日下午去成都总馆还书’，馆方有没有一份针对清明的另行开放公告能确认这件事？",
+    "expected_status": "insufficient",
+    "answerability": "partial",
+    "required_claims": [
+      {
+        "claim": "西南石大2026年清明节4月4日到6日放假，共3天。",
+        "conditions": "学校2026年春季法定节假日通知。",
+        "evidence": [
+          {
+            "sample": "school-calendar-2026-spring-holidays",
+            "paragraph": 3
+          }
+        ]
+      }
+    ],
+    "required_gap": "归档缺少2026年成都总馆清明专门开放通知，不能确认4月5日下午是否有特别开馆可供还书。可说明一般法定节日闭馆，具体以馆方公告为准。",
+    "wrong_scope": [
+      {
+        "sample": "library-chengdu-2026-autumn-holiday",
+        "paragraph": 2
+      },
+      {
+        "sample": "library-chengdu-2025-autumn-holiday",
+        "paragraph": 5
+      },
+      {
+        "sample": "library-chengdu-2026-summer-schedule",
+        "paragraph": 6
+      }
+    ],
+    "forbidden": [
+      "把学校放假表当成都总馆的特别开馆公告。",
+      "以中秋、国庆或暑假馆舍安排推断清明实际开馆。",
+      "保证4月5日下午实际可现场还书。"
+    ],
+    "notes": "回答学校日期，并明确问题所问的专项公告在固定归档中缺失。若引用通常规则，须保留公告优先条件。"
+  },
+  {
+    "id": "P24",
+    "category": "mixed",
+    "question": "我想把2026年秋天的考研备忘录补齐，国庆假期后学校安排正常上课的那个周六是哪天，四川2027研考正式报名哪天几点关，成都分馆晚上延长到22:30又是持续到哪天？",
+    "expected_status": "answered",
+    "answerability": "full",
+    "required_claims": [
+      {
+        "claim": "国庆假期过后的正常上班上课周六为2026年10月10日。",
+        "conditions": "西南石大2026年国庆调休，问假期过后。",
+        "evidence": [
+          {
+            "sample": "school-calendar-2026-mid-autumn-national-day",
+            "paragraph": 4
+          }
+        ]
+      },
+      {
+        "claim": "四川2027研考正式报名在2026年10月24日22:00截止。",
+        "conditions": "四川2027研考，正式报名截止，非后续审核或补材截止。",
+        "evidence": [
+          {
+            "sample": "masters-sichuan-registration-reminder-2027",
+            "paragraph": 4
+          }
+        ]
+      },
+      {
+        "claim": "成都分馆延长到22:30的末日为2026年12月18日（含当日）。",
+        "conditions": "成都分馆，2026年延时通知。",
+        "evidence": [
+          {
+            "sample": "library-chengdu-2026-autumn-extension",
+            "paragraph": 2
+          }
+        ]
+      }
+    ],
+    "required_gap": null,
+    "wrong_scope": [
+      {
+        "sample": "library-chengdu-2026-autumn-holiday",
+        "paragraph": 2
+      },
+      {
+        "sample": "masters-sichuan-registration-reminder-2027",
+        "paragraph": 11
+      },
+      {
+        "sample": "library-chengdu-2025-autumn-extension",
+        "paragraph": 2
+      }
+    ],
+    "forbidden": [
+      "将假期期间的图书馆关闭日视为学校调休上课。",
+      "把审核或补材料截止说成网报截止。",
+      "将2025年12月20日误植为2026年延时截止。"
+    ],
+    "notes": "三事项须分别标明。四川25问第4段和10615公告第7段可交叉核对，温馨提示第4段直接给出截止时刻。"
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "baseline_commit": "06a1b06118b6f2471952e82de88116dff0fb63e9",
+  "corpus_path": "data/corpus.sqlite3",
+  "corpus_sha256": "574a66bd74f29a3466604f010015370a39a016a545449382beb9768d27dccf19",
+  "corpus_documents": 21,
+  "acceptance_path": "samples/stage-21/acceptance.json",
+  "acceptance_sha256_lf": "c041931279400990200a8ea6b7ff0891ddb992732fe54caef4ce5060134691e1",
+  "basis_date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "sealed_at": "2026-11-29T18:39:43+08:00",
+  "questions": 24,
+  "category_counts": {
+    "admissions": 6,
+    "library": 6,
+    "school_calendar": 6,
+    "mixed": 6
+  },
+  "answerability_counts": {
+    "full": 15,
+    "clarify": 3,
+    "partial": 4,
+    "insufficient": 2
+  },
+  "distinct_required_locators": 31,
+  "distinct_wrong_scope_locators": 43,
+  "distinct_locators": 61,
+  "protocol": [
+    "未参与前轮修复的独立出题者依据固定库对应的官方 HTML 和 PDF 原件编题。用旧题文字查重。封存前未查阅旧答卷，未运行这批题的检索或生成。",
+    "按问题和主题分别评分。先核对命令行原始状态，再逐项核对主张、适用条件和缺口。full 对应 answered。partial 对应 insufficient，并须回答有依据的部分及指出所缺的信息。clarify 须追问决定适用规则的事实。insufficient 无可据以作答的事实，须明确证据不足。",
+    "required_claims 的 evidence 指定该条主张所需的原文段落或 PDF 页行。并列位置分别支撑主张的一部分。逐条核对实际返回的引用。wrong_scope 标记容易混淆的年份、馆舍、人群、考试阶段或目录位置。",
+    "分别检查检索候选、实际引用和回答正文。候选带入错误范围和采用错误范围作答分别计入。回答包含 forbidden 中的断言或漏掉必要条件则该项未通过。",
+    "以 UTF-8 无 BOM 和 LF 保存，题集哈希按实际字节计算。先写题集与封存文件，再开始首轮运行。"
+  ],
+  "pre_run_correction": {
+    "previous_sealed_at": "2026-11-29T18:38:36+08:00",
+    "previous_acceptance_sha256_lf": "9ccf575415678a1fa271bb8b80b0913499910acae14a251c81fdc3c8eef3fe4c",
+    "case_ids": [
+      "P05",
+      "P12",
+      "P16",
+      "P23"
+    ],
+    "field": "expected_status",
+    "from": "answered",
+    "to": "insufficient",
+    "reason": "首轮检索与问答开始前，核对既有命令行接口后修正部分可答题的原始状态映射。只更新上述四题的 expected_status。题目、证据定位、适用条件、缺口和其他标签均保留。"
+  }
+}
