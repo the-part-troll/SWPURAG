@@ -1,0 +1,13 @@
+{
+  "basis_date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "baseline_commit": "93e19bce4f5641d05ad491c10fd8fb8bfe03892c",
+  "corpus_sha256": "574a66bd74f29a3466604f010015370a39a016a545449382beb9768d27dccf19",
+  "acceptance_sha256_lf": "1517134cffdad3a2b15feba5dddfb836b8c35b446c8f8278685f1ed30a99f4ff",
+  "prior_sha256_lf": {
+    "samples/qa-independent/freeze.json": "1ebff9c6f3e23c9da4f74c659335738f918bf97c6f04ff1ea619de923ce3cd93",
+    "reports/qa-independent-first.jsonl": "efc82835eeca74bfc29b134864bb146caf1dd52638b672faab3b37c5835ad8c6",
+    "reports/qa-independent-scores.csv": "9efd0fab9de9fc95810c13919dadaab331f4665b95ec09806f83168c3c83af85",
+    "reports/library-service-independent-scores.csv": "8e32167b786a77539186a081a1a6f60c3dbd536142b2c80aa4feb00bb03dfc3a"
+  }
+}

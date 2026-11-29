@@ -463,7 +463,8 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
             gaps.append("当前资料未收录南充校区的适用图书馆证据。")
         return [], scope
     if realtime:
-        gaps.append("现有公开存档没有该时点的实时剩余座位信息。")
+        branch = "、".join(buildings) or "所问馆舍"
+        gaps.append(f"现有公开存档无法确认{branch}所问楼层此刻的剩余座位，请以馆方提供的实时信息为准。")
     if personal_access:
         gaps.append("现有资料无法确认您的个人账号权限，也无法确认该账号能否登录所问的数据库。")
     if not services:

@@ -11,6 +11,7 @@ from urllib.request import Request, build_opener
 from .calendar_scope import search_calendar
 from .capture import NoRedirect
 from .catalog_scope import search_scoped
+from .exam_scope import exam_candidates, exam_step_sentences
 from .library_scope import regular_hours_question, search_library, split_library_return_question
 from .retrieval import explicit_subquestions, search_admission_question
 from .review_scope import review_candidates, review_question, status_quote
@@ -59,7 +60,28 @@ PDF_PROMPT = """
 PDF 专业目录每条证据对应表格中的具体方向行。专业代码、方向、学习方式和科目应来自
 同一匹配行，或逐行列明差异并分别引用。核对目录标题和适用对象；一种学习方式或招生类别
 的目录不能证明另一类的考试安排或是否招生。以目录证明科目和方向，以章程证明报考条件，
-需要两类事实时分别引用。区分拟招生人数和实际计划。正文的空字段不能用于推断缺失信息。"""
+需要两类事实时分别引用。回答科目时从该行逐字摘录支持结论的考试科目代码和名称，不能只引用专业或方向名。
+区分拟招生人数和实际计划。正文的空字段不能用于推断缺失信息。"""
+
+LAW_QUALIFICATION_PROMPT = """
+本题只问法律硕士报考条件。法学和非法学两类均须符合章程第十条中的各项要求，
+分别说明报考前所学专业并保留法学第二学士学位例外。根据已说明的经历给出条件性说明，
+不能据此确认考生已符合第十条全部要求。引用包含适用条件和例外的章程原句。"""
+
+EXAM_CLAIM_MARKERS = {
+    "ticket_download": (("考前", "研招网", "自行下载打印"), ("A4", "正、反", "不得涂改或书写")),
+    "initial_scores": (("初试成绩", "研究生院网站通知"),),
+    "personal_seating": (("查询考试信息", "准考证"), ("报考点指定的考场",)),
+    "first_exam_date": (("初试时间",),),
+    "entrance_documents": (("下载打印", "有效居民身份证"),),
+    "retest_arrangements": (("复试时间", "研究生院网站", "相关学院联系"),),
+}
+
+EXAM_GAPS = {
+    "initial_scores": "现有归档没有初试查分的具体日期和开放时刻，请关注研究生院网站后续通知。",
+    "personal_seating": "公开归档无法确认您的具体考场和座号。请核对研招网本人准考证或所选报考点的考试通知。",
+    "retest_arrangements": "现有归档无法确认具体的复试时间或地点。",
+}
 
 LIBRARY_PROMPT = """
 图书馆问题只使用图书馆证据。区分校区、馆舍、服务类型和读者类别。证据的适用范围在
@@ -538,7 +560,11 @@ def answer_calendar(question, scope, evidence):
     if scope.get("dates"):
         prompt += ("\n逐一标明用户查询的每个日期在校级通知中的安排。"
                    "落在同一假期内的日期可以合并为一条并明确列出，不给出馆舍安排。")
-    if scope.get("personal_timetable") and scope.get("date"):
+    if scope.get("notice_schedule_gap"):
+        prompt += ("\n用户在核对一份已归档的校级通知。引用原文中明列的正常上课日期作范围说明。"
+                   "不能从未列某个日期推断当天要不要上课、补哪一天的课或个人课表；系统会另行说明这些缺口。"
+                   "若还问某日是否在假期内，可按通知列明的假期范围回答。")
+    elif scope.get("personal_timetable") and scope.get("date"):
         # 有据的子问是全校安排，个人时段是否有课由缺口提示说明。
         question = f"{scope['date']} 的校级放假或上课安排是什么？"
     result = synthesize(question, evidence, prompt, query_scope=scope)
@@ -621,6 +647,31 @@ def _answer_personal_review(intent, evidence):
             **({"model": model} if model else {}), **({"error": " ".join(errors)} if errors else {})}
 
 
+def _answer_exam_steps(intent, evidence):
+    claims, gaps = [], []
+    for step, rows in exam_candidates(evidence, intent["purposes"], seat_source=intent["seat_source"]):
+        cited = False
+        if rows:
+            row = rows[0]
+            # 只复述所问环节的原句。章程准考证段也含入场证件，不能混作下载规则。
+            for quote in exam_step_sentences(row, step):
+                if any(all(marker in quote for marker in group) for group in EXAM_CLAIM_MARKERS[step]):
+                    text = re.sub(r"^\d+\.\s*", "", quote.strip())
+                    if step == "personal_seating" and row["role"] == "exam_site":
+                        text = "报考点公告指引考生到研招网查询考试信息、下载并打印准考证。"
+                    claims.append({"text": text, "citations": [{"id": row["id"], "quote": quote.strip()}]})
+                    cited = True
+        if step == "ticket_download" and intent["precise_download"]:
+            time = intent["download_time"] or "所问的具体时刻"
+            gaps.append(f"归档无法确认{time}是否已经开放准考证下载，请以研招网实际开放为准。")
+        elif step in EXAM_GAPS and (step != "initial_scores" or intent["score_timing"]):
+            gaps.append(EXAM_GAPS[step])
+        elif not cited:
+            gaps.append("现有归档缺少适用于这一考试环节的公开规则。")
+    answer = {"status": "insufficient" if gaps else "answered", "claims": claims, "follow_up": " ".join(gaps)}
+    return dict(validate_answer(answer, evidence), answer_origin="scope_check")
+
+
 def answer_question(store, question, method="natural", limit=5):
     question = question.strip()
     evidence, questions, scopes = prepare_retrieval(store, question, method, limit)
@@ -648,6 +699,10 @@ def answer_question(store, question, method="natural", limit=5):
                 result = answer_library(text, scope, relevant)
         elif topic == "school_calendar":
             result = answer_calendar(text, scope, relevant)
+        elif scope.get("exam"):
+            result = _answer_exam_steps(scope["exam"], relevant)
+        elif scope.get("law_qualification") and relevant:
+            result = synthesize(text, relevant, SYSTEM_PROMPT + LAW_QUALIFICATION_PROMPT, query_scope=scope)
         else:
             result = synthesize(text, relevant, subquestions=explicit_subquestions(text))
         parts[topic] = result

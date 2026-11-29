@@ -21,6 +21,7 @@ _CLASS = re.compile(r"调休|上课|上班|有(?:没有)?课|没课|补课|补�
 _HOLIDAY_DATES = re.compile(r"放.{0,8}假|怎么放|放(?:哪[几一]?|几)天|假期|休假|休几天|休哪几天|哪天开始休|休到几号|从哪天放到哪天")
 _MAKEUP_DATES = re.compile(r"补课|补班|调休.{0,12}(?:哪些|哪天|几号|哪几天|哪两个|周末|上课|上班)")
 _SCHEDULE = re.compile(r"课表|课程|补.{0,8}(?:的课|星期几|周几)|(?:具体|哪[一门些])[^？?。]{0,8}上什么课")
+_NOTICE = re.compile(r"通知|公告|通告")
 _PERSONAL_CLASS = re.compile(
     r"(?:我|本人|我们班|上午|下午|晚上|第[一二三四五六七八九十\d]+节)[^，。！？!?]{0,10}"
     r"(?:有(?:没有)?课|没课|上(?:什么|哪门|哪节)?课)"
@@ -63,11 +64,14 @@ def search_calendar(store, question, limit, *, ranker=None, trace=None, today=No
         # 只有一个节日且未另指定日历日期时，可逐年独立核对该节日。
         scope["years"] = sorted(years)
     gaps = scope["unsupported"]
+    schedule_question = bool(_SCHEDULE.search(query))
+    notice_lookup = schedule_question and len(dates) == len(holidays) == 1 and bool(_NOTICE.search(query))
     if _PERSONAL_CLASS.search(query):
         scope["personal_timetable"] = True
         gaps.append("只查到校级安排，缺少个人课表，无法确认你所问时段是否有课。请查看教务系统中的本人课表。")
-    if _SCHEDULE.search(query):
-        gaps.append("现有校级通知未说明补哪天的课或具体课表，请查阅教务通知或所在学院的安排。")
+    schedule_gap = "现有校级通知未说明补哪天的课或具体课表，请查阅教务通知或所在学院的安排。"
+    if schedule_question and not notice_lookup:
+        gaps.append(schedule_gap)
     if _COLLEGE.search(query):
         gaps.append("现有资料无法确认所问学院、校区或班级是否另有安排，请查阅对应单位通知。")
 
@@ -75,6 +79,8 @@ def search_calendar(store, question, limit, *, ranker=None, trace=None, today=No
     holiday_question = bool(_HOLIDAY_DATES.search(query))
     makeup_only = class_question and not holiday_question and bool(_MAKEUP_DATES.search(query))
     candidates = []
+    named_notice_context = []
+    date_in_notice = False
     covered_days = set()
     covered_holidays = set()
     for row in store.current_chunks(topic="school_calendar"):
@@ -86,6 +92,9 @@ def search_calendar(store, question, limit, *, ranker=None, trace=None, today=No
         if dates:
             days = [day for day in dates if day in makeup
                     or (not makeup_only and period["effective_from"] <= day <= period["effective_to"])]
+            if notice_lookup:
+                named_notice_context.append(row)
+                date_in_notice = date_in_notice or bool(days)
             # 问某日是不是指定假期时，也可以用已知起止判断该日是否在范围外。
             if holidays and holiday_question and not makeup_only:
                 days = dates
@@ -98,11 +107,23 @@ def search_calendar(store, question, limit, *, ranker=None, trace=None, today=No
         covered_holidays.add((period["year"], name))
         candidates.append(row)
 
+    if named_notice_context and not date_in_notice:
+        # 用户明确在核对哪份通知时，保留它作为范围依据，但该日期仍没有课表证据。
+        candidates = named_notice_context
+        notice_year = next(iter(years))
+        covered_holidays.add((notice_year, holidays[0]))
+        day = dates[0]
+        scope["notice_schedule_gap"] = day
+        gaps.append(f"已归档的{notice_year}年{holidays[0]}校级通知未规定{day}是否需要补课或补哪天的课，"
+                    "也无法据此确定你的个人课表。请查看教务系统中的本人课表或所在学院的安排。")
+    elif notice_lookup:
+        gaps.append(schedule_gap)
+
     missing_holidays = {(year, name) for year in years for name in holidays} - covered_holidays
     if missing_holidays:
         names = "、".join(f"{year} 年{name}" for year, name in sorted(missing_holidays))
         gaps.append(f"现有归档缺少{names}适用的校级通知，无法确认相应的放假或上课安排。")
-    elif not candidates or set(dates) - covered_days:
+    elif "notice_schedule_gap" not in scope and (not candidates or set(dates) - covered_days):
         gaps.append("现有校级通知未覆盖所问的假期、年份或日期，无法确认相应的放假或上课安排。")
     ranked = rank_candidates(store, question, limit, rows=candidates, ranker=ranker, trace=trace,
                              topic="school_calendar", stage="calendar_dates", fallback=True)

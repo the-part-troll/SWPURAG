@@ -3,6 +3,8 @@
 import re
 
 from .admission_paragraphs import admission_process_only, applicable_admission_paragraphs
+from .exam_scope import exam_candidates, exam_question
+from .law_scope import law_qualification, law_qualification_rows
 from .retrieval import (
     exam_site_refund_scenarios, explicit_subquestions, mentions_exam_site, rank_candidates,
     search_admission_question,
@@ -136,6 +138,19 @@ def search_scoped(store, question, limit, admission_year, *, ranker=None, trace=
     if external_site:
         # 此处的招生单位公告、章程和目录均面向报考西南石油大学的考生。
         rows = [row for row in rows if row.get("role") not in {"admission_unit", "admission_directory"}]
+    law_scope = law_qualification(question)
+    if law_scope:
+        return rank_candidates(store, question, limit, admission_year, law_qualification_rows(rows),
+                               ranker=ranker, trace=trace, stage="law:prior_study", fallback=True), law_scope
+    exam = exam_question(question)
+    if exam:
+        # 明确问的是考试办理或查询环节时，只交付该环节的章程，避免目录、网报或考点地址挤占依据。
+        hits = {}
+        for purpose, group in exam_candidates(rows, exam["purposes"], seat_source=exam["seat_source"]):
+            for row in rank_candidates(store, question, 1, admission_year, group, ranker=ranker,
+                                       trace=trace, stage="exam:" + purpose, fallback=True):
+                hits.setdefault(row["chunk_id"], row)
+        return list(hits.values())[:limit], {"exam": exam}
     directories = [row for row in rows if row.get("role") == "admission_directory"]
     directions = [row for row in directories if row["locator"].get("row_type") == "direction"]
     modes = tuple(dict.fromkeys(_MODE.findall(query)))

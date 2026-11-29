@@ -88,6 +88,33 @@ class ExamSiteScopeTest(unittest.TestCase):
         candidates = [self.rows[key] for batch in trace for key in batch["candidate_ids"]]
         return hits, candidates
 
+    def test_exam_result_channel_and_timing_have_separate_statuses(self):
+        for question, expected in (
+            ("西南石油大学2027年硕士初试成绩在哪儿查？", "answered"),
+            ("西南石油大学2027年硕士初试成绩哪天几点能查？", "insufficient"),
+        ):
+            with self.subTest(question=question), patch("swpurag.answer.request_model") as model:
+                result = answer_question(self.store, question, "scoped")
+                model.assert_not_called()
+                self.assertEqual(result["status"], expected)
+                self.assertIn("研究生院网站", result["claims"][0]["text"])
+                self.assertEqual([row["locator"]["paragraph"] for row in result["evidence"]], [84])
+
+    def test_personal_exam_room_uses_only_specified_site_guide(self):
+        result = answer_question(self.store, "2027年硕士初试选了5110，我分到哪个考场、坐几号？", "scoped")
+        self.assertEqual(result["status"], "insufficient")
+        self.assertIn("具体考场和座号", result["follow_up"])
+        self.assertEqual([(row["role"], row["locator"]["paragraph"]) for row in result["evidence"]], [("exam_site", 10)])
+        self.assertNotIn("考前10天", result["claims"][0]["citations"][0]["quote"])
+
+    def test_law_selection_asks_for_prior_study_with_both_rules_present(self):
+        with patch("swpurag.answer.request_model") as model:
+            result = answer_question(self.store, "我想报西南石油大学2027年法硕，按我的学历应选哪类？", "scoped")
+        model.assert_not_called()
+        self.assertEqual(result["status"], "clarify")
+        self.assertIn("报考前所学专业", result["follow_up"])
+        self.assertEqual({row["locator"]["paragraph"] for row in result["evidence"]}, {31, 32})
+
     def test_external_applicant_excludes_unit_rules_before_ranking(self):
         hits, candidates = self.search("我报外校，不报10615，只想在西油本部5110考，初试超过三小时可以吗？")
         self.assertTrue(candidates)
