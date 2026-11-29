@@ -4,13 +4,14 @@ import re
 
 from .admission_paragraphs import admission_process_only, applicable_admission_paragraphs
 from .exam_scope import exam_candidates, exam_question
-from .law_scope import law_qualification, law_qualification_rows
+from .law_scope import law_program_codes, law_qualification, law_qualification_rows
 from .retrieval import (
     exam_site_refund_scenarios, explicit_subquestions, mentions_exam_site, rank_candidates,
     search_admission_question,
 )
 from .review_scope import review_candidates, review_question
 from .store import _search_text
+from .topics import interleave_hits
 
 
 MODES = ("全日制", "非全日制")
@@ -34,6 +35,16 @@ _OWN_UNIT = re.compile(
 _REFUND_EVIDENCE = {
     "cancel": re.compile(r"取消[^。]{0,18}报名[^。]{0,60}退费"),
     "absent": re.compile(r"确认[^。]{0,14}未参加考试[^。]{0,24}(?:不予退还|不退费)"),
+}
+_SUBJECT_REQUEST = re.compile(
+    r"第[一二三四1234](?:门|科)|(?:初试|专业课|考试)[^。？！?]{0,10}(?:科目|考什么|考啥|考哪)|"
+    r"(?:哪[几些门]|哪些|什么)(?:门)?科目"
+)
+_PURPOSE_MARKERS = {
+    "exam": re.compile(r"准考证|查分|出分|初试成绩|考场|考室|座号|座位号"),
+    "refund": re.compile(r"退(?:报名费|考试费|费|款|钱|吗)|缺考|未参加考试|没去考"),
+    "law": re.compile(r"报考(?:条件|资格|要求|限制)|(?:报考|报名)前|(?:所学|原|前置|本科)专业|第二学士学位"),
+    "directory": _SUBJECT_REQUEST,
 }
 _DETAIL_FIELDS = {
     "subjects": re.compile(r"科目|初试|第[一二三四1234]门|考什么|考哪|专业课"),
@@ -128,6 +139,53 @@ def _refund_rows(rows):
     return groups
 
 
+def _exam_hits(store, question, limit, year, rows, intent, ranker, trace):
+    hits = {}
+    for purpose, group in exam_candidates(rows, intent["purposes"], seat_source=intent["seat_source"],
+                                          ticket_source=intent["ticket_source"]):
+        for row in rank_candidates(store, question, 1, year, group, ranker=ranker,
+                                   trace=trace, stage="exam:" + purpose, fallback=True):
+            hits.setdefault(row["chunk_id"], row)
+    return list(hits.values())[:limit]
+
+
+def _part_text(question, kind):
+    pattern = _PURPOSE_MARKERS[kind]
+    clauses = re.split(r"[。！？?!；;]", question)
+    relevant = [clause.strip() for clause in clauses if pattern.search(_compact(clause))]
+    return "。".join(relevant) or question
+
+
+def _compound_hits(store, question, limit, year, rows, intents, ranker, trace):
+    groups, parts = [], []
+    query = _compact(question)
+    # 每个事项先独立筛选，再在用户问及的事项之间轮取，重复原文只占一个名额。
+    def position(kind):
+        match = _PURPOSE_MARKERS[kind].search(query)
+        return match.start() if match else len(query)
+
+    for kind in sorted(intents, key=position):
+        text = _part_text(question, kind)
+        scope = intents[kind]
+        if kind == "exam":
+            selected = _exam_hits(store, question, limit, year, rows, scope, ranker, trace)
+        elif kind == "law":
+            selected = rank_candidates(store, text, limit, year, law_qualification_rows(rows, scope),
+                                       ranker=ranker, trace=trace, stage="law:prior_study", fallback=True)
+        elif kind == "refund":
+            refund_rows = _refund_rows(rows)
+            selected = [row for scenario in scope["scenarios"]
+                        for row in rank_candidates(store, text, 1, year, refund_rows[scenario], ranker=ranker,
+                                                   trace=trace, stage="refund:" + scenario, fallback=True)]
+        else:
+            selected, scope = _search_catalog(store, question, limit, year, rows, ranker=ranker, trace=trace,
+                                              directory_only=True)
+        groups.append(selected)
+        parts.append({"kind": kind, "question": text, "scope": scope,
+                      "chunk_ids": [row["chunk_id"] for row in selected]})
+    return interleave_hits(groups, limit), {"admission_parts": parts}
+
+
 def search_scoped(store, question, limit, admission_year, *, ranker=None, trace=None):
     """Return ranked evidence and any missing scope that changes the answer."""
     query = _compact(question)
@@ -138,19 +196,34 @@ def search_scoped(store, question, limit, admission_year, *, ranker=None, trace=
     if external_site:
         # 此处的招生单位公告、章程和目录均面向报考西南石油大学的考生。
         rows = [row for row in rows if row.get("role") not in {"admission_unit", "admission_directory"}]
-    law_scope = law_qualification(question)
-    if law_scope:
-        return rank_candidates(store, question, limit, admission_year, law_qualification_rows(rows),
-                               ranker=ranker, trace=trace, stage="law:prior_study", fallback=True), law_scope
     exam = exam_question(question)
     if exam:
-        # 明确问的是考试办理或查询环节时，只交付该环节的章程，避免目录、网报或考点地址挤占依据。
-        hits = {}
-        for purpose, group in exam_candidates(rows, exam["purposes"], seat_source=exam["seat_source"]):
-            for row in rank_candidates(store, question, 1, admission_year, group, ranker=ranker,
-                                       trace=trace, stage="exam:" + purpose, fallback=True):
-                hits.setdefault(row["chunk_id"], row)
-        return list(hits.values())[:limit], {"exam": exam}
+        exam["ticket_source"] = "exam_site" if external_site else "admission_unit"
+    directory_request = bool(_SUBJECT_REQUEST.search(query))
+    law_scope = law_qualification(question, allow_subjects=directory_request)
+    if exam or law_scope:
+        intents = {kind: scope for kind, scope in (("exam", exam), ("law", law_scope)) if scope}
+        if refunds := exam_site_refund_scenarios(question):
+            intents["refund"] = {"scenarios": refunds}
+        if directory_request:
+            intents["directory"] = {}
+        if len(intents) > 1:
+            return _compound_hits(store, question, limit, admission_year, rows, intents, ranker, trace)
+    if law_scope:
+        return rank_candidates(store, question, limit, admission_year, law_qualification_rows(rows, law_scope),
+                               ranker=ranker, trace=trace, stage="law:prior_study", fallback=True), law_scope
+    if exam:
+        return _exam_hits(store, question, limit, admission_year, rows, exam, ranker, trace), {"exam": exam}
+    return _search_catalog(store, question, limit, admission_year, rows, ranker=ranker, trace=trace)
+
+
+def _search_catalog(store, question, limit, admission_year, rows, *, ranker, trace, directory_only=False):
+    query = _compact(question)
+    if directory_only:
+        rows = [row for row in rows if row.get("role") == "admission_directory"
+                and row["locator"].get("row_type") == "direction"]
+    exam_site = mentions_exam_site(query)
+    own_unit = bool(_OWN_UNIT.search(query))
     directories = [row for row in rows if row.get("role") == "admission_directory"]
     directions = [row for row in directories if row["locator"].get("row_type") == "direction"]
     modes = tuple(dict.fromkeys(_MODE.findall(query)))
@@ -163,8 +236,8 @@ def search_scoped(store, question, limit, admission_year, *, ranker=None, trace=
         target = _TARGET_MODE.search(query)
         modes = (target.group(1),) if target else ()
     colleges = sorted(_mentioned_colleges(query, {_college(row) for row in directions if _college(row)}))
-    codes = sorted(set(_CODE.findall(query)))
-    fields = [field for field, pattern in _DETAIL_FIELDS.items() if pattern.search(query)]
+    codes = sorted(set(_CODE.findall(query)) or (law_program_codes(question) if directory_only else set()))
+    fields = ["subjects"] if directory_only else [field for field, pattern in _DETAIL_FIELDS.items() if pattern.search(query)]
     catalog_lookup = bool(fields or modes or colleges or comparison)
     special_exam = bool(_SPECIAL_EXAM.search(query))
     identified = [row for row in directions if
@@ -196,6 +269,8 @@ def search_scoped(store, question, limit, admission_year, *, ranker=None, trace=
         ):
             clarify.append("研究方向")
     eligible_ids = {row["chunk_id"] for row in targets}
+    if directory_only and not (codes or identified) and rows and not special_exam:
+        clarify.append("报考专业或专业代码")
     pool = []
     for row in rows:
         if row.get("role") == "admission_directory":
@@ -205,20 +280,22 @@ def search_scoped(store, question, limit, admission_year, *, ranker=None, trace=
             if row["locator"].get("row_type") == "direction":
                 if (modes and _mode(row) not in modes) or (colleges and _college(row) not in colleges):
                     continue
-                if catalog_lookup and (codes or identified) and row["chunk_id"] not in eligible_ids:
+                if (directory_only or catalog_lookup and (codes or identified)) and row["chunk_id"] not in eligible_ids:
                     continue
             elif modes and _mode(row) not in modes:
                 continue
         pool.append(row)
 
-    pool, paragraph_groups = applicable_admission_paragraphs(pool, query, own_unit=own_unit, exam_site=exam_site)
-    if admission_process_only(query):
+    paragraph_groups = {}
+    if not directory_only:
+        pool, paragraph_groups = applicable_admission_paragraphs(pool, query, own_unit=own_unit, exam_site=exam_site)
+    if not directory_only and admission_process_only(query):
         # 已按所问考试事项收窄至章程，目录中同专业的方向行不再预留名额。
         targets = []
         clarify = []
     # 对比时为每侧预留证据。兼问政策时另留政策段落，避免都被目录条目占用。
     reserved = []
-    refunds = exam_site_refund_scenarios(question)
+    refunds = () if directory_only else exam_site_refund_scenarios(question)
     if refunds:
         groups = _refund_rows(pool)
         excluded = {row["chunk_id"] for kind, matches in groups.items() if kind not in refunds for row in matches}
@@ -243,7 +320,7 @@ def search_scoped(store, question, limit, admission_year, *, ranker=None, trace=
             reserved.extend(rank_candidates(store, question, 1, admission_year, targets,
                                             ranker=ranker, trace=trace, stage="reserved_directory"))
 
-        if _POLICY.search(query):
+        if not directory_only and _POLICY.search(query):
             policy_rows = [row for row in pool if row.get("role") != "admission_directory"]
             policy_query = next((part for part in explicit_subquestions(question) if _POLICY.search(part)), question)
             reserved.extend(rank_candidates(store, policy_query, 1, admission_year, policy_rows,
@@ -253,7 +330,7 @@ def search_scoped(store, question, limit, admission_year, *, ranker=None, trace=
         if group:
             reserved.extend(rank_candidates(store, question, 1, admission_year, group, ranker=ranker,
                                             trace=trace, stage="paragraph:" + purpose, fallback=True))
-    review = review_question(question)
+    review = None if directory_only else review_question(question)
     if review:
         for purpose, group in review_candidates(pool, review):
             if group:

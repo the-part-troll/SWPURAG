@@ -33,15 +33,15 @@ def freeze_check():
     return freeze
 
 
-def run(phase, output, only=None):
-    freeze = freeze_check()
-    if phase == "before":
-        subprocess.run(["git", "diff", "--exit-code", freeze["baseline_commit"], "--", "swpurag"], check=True)
+def questions_from_freeze():
     questions = []
     for filename, ids in SOURCES:
         rows = {row["id"]: row for row in read_json(Path(filename))}
         questions.extend(rows[id_] for id_ in ids)
-    questions.extend(read_json(HERE / "acceptance.json"))
+    return questions + read_json(HERE / "acceptance.json")
+
+
+def record_cases(questions, phase, output, freeze, only=None):
     if only is not None:
         questions = [case for case in questions if case["id"] in only]
         if {case["id"] for case in questions} != set(only):
@@ -64,6 +64,13 @@ def run(phase, output, only=None):
             stream.write(json.dumps(record, ensure_ascii=False) + "\n")
             stream.flush()
             print(case["id"], result.get("status", response.get("error")), result.get("error", ""), flush=True)
+
+
+def run(phase, output, only=None):
+    freeze = freeze_check()
+    if phase == "before":
+        subprocess.run(["git", "diff", "--exit-code", freeze["baseline_commit"], "--", "swpurag"], check=True)
+    record_cases(questions_from_freeze(), phase, output, freeze, only)
     freeze_check()
 
 

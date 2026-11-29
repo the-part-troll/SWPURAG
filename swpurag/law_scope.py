@@ -23,14 +23,22 @@ _PREVIOUS_FIELD = re.compile(
     r"(非法学|法学)(?:专业)?"
 )
 _OTHER_FIELD = re.compile(r"(?:和|或|与|还是|、|/)(?:非)?法学")
-_LAW_RULE = re.compile(r"报考法律\((?:非)?法学\)专业学位的,?须符合第十条中的各项要求")
+_LAW_CODES = {"法学": "035102", "非法学": "035101"}
+_LAW_VARIANT = re.compile(r"法律(?:硕士)?\((法学|非法学)\)|(?<!\d)(03510[12])(?!\d)")
+_LAW_RULE = re.compile(r"报考法律\((法学|非法学)\)专业学位的,?须符合第十条中的各项要求")
 
 
-def law_qualification(question):
+def law_program_codes(question):
+    """Match explicit law-degree variants by their official name or program code."""
+    query = re.sub(r"\s+", "", _search_text(question))
+    return {code or _LAW_CODES[field] for field, code in _LAW_VARIANT.findall(query)}
+
+
+def law_qualification(question, *, allow_subjects=False):
     """Return the eligibility scope only when the question asks how to qualify or choose."""
     query = re.sub(r"\s+", "", _search_text(question))
     choice = _OPTION.search(query)
-    if (not _LAW_PROGRAM.search(query) or _SUBJECT_REQUEST.search(query)
+    if (not _LAW_PROGRAM.search(query) or (not allow_subjects and _SUBJECT_REQUEST.search(query))
             or not (choice or _QUALIFICATION.search(query))):
         return None
 
@@ -43,13 +51,17 @@ def law_qualification(question):
             prior = "non_law" if "非法学" in fields else "law"
 
     scope = {"law_qualification": True, "prior_study": prior}
+    if codes := law_program_codes(query):
+        scope["law_program_codes"] = sorted(codes)
     # 只有替本人选择时才需补充学历背景。一般报考条件可直接引用公开条款。
     if prior is None and choice and _PERSONAL.search(query):
         scope["clarification"] = LAW_PRIOR_STUDY_REQUEST
     return scope
 
 
-def law_qualification_rows(rows):
-    """Match both rules by their text and authority rather than directory labels."""
+def law_qualification_rows(rows, scope=None):
+    """Match the applicable rules by their text and authority."""
+    codes = (scope or {}).get("law_program_codes")
     return [row for row in rows if row.get("role") == "admission_unit" and "招生章程" in row["title"]
-            and _LAW_RULE.search(re.sub(r"\s+", "", _search_text(row["text"])))]
+            and (match := _LAW_RULE.search(re.sub(r"\s+", "", _search_text(row["text"]))))
+            and (not codes or _LAW_CODES[match[1]] in codes)]

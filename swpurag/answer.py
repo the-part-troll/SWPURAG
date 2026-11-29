@@ -69,7 +69,8 @@ LAW_QUALIFICATION_PROMPT = """
 不能据此确认考生已符合第十条全部要求。引用包含适用条件和例外的章程原句。"""
 
 EXAM_CLAIM_MARKERS = {
-    "ticket_download": (("考前", "研招网", "自行下载打印"), ("A4", "正、反", "不得涂改或书写")),
+    "ticket_download": (("考前", "研招网", "自行下载打印"), ("A4", "正、反", "不得涂改或书写"),
+                        ("考前", "研招网", "下载并打印准考证")),
     "initial_scores": (("初试成绩", "研究生院网站通知"),),
     "personal_seating": (("查询考试信息", "准考证"), ("报考点指定的考场",)),
     "first_exam_date": (("初试时间",),),
@@ -82,6 +83,9 @@ EXAM_GAPS = {
     "personal_seating": "公开归档无法确认您的具体考场和座号。请核对研招网本人准考证或所选报考点的考试通知。",
     "retest_arrangements": "现有归档无法确认具体的复试时间或地点。",
 }
+
+ADMISSION_PART_LABELS = {"exam": "考试流程", "refund": "报考点退费", "law": "法律硕士报考资格", "directory": "目录考试科目"}
+SUBJECT_ORDINAL = re.compile(r"第([一二三四1234])(?:门|科)")
 
 LIBRARY_PROMPT = """
 图书馆问题只使用图书馆证据。区分校区、馆舍、服务类型和读者类别。证据的适用范围在
@@ -649,7 +653,8 @@ def _answer_personal_review(intent, evidence):
 
 def _answer_exam_steps(intent, evidence):
     claims, gaps = [], []
-    for step, rows in exam_candidates(evidence, intent["purposes"], seat_source=intent["seat_source"]):
+    for step, rows in exam_candidates(evidence, intent["purposes"], seat_source=intent["seat_source"],
+                                      ticket_source=intent.get("ticket_source")):
         cited = False
         if rows:
             row = rows[0]
@@ -672,6 +677,74 @@ def _answer_exam_steps(intent, evidence):
     return dict(validate_answer(answer, evidence), answer_origin="scope_check")
 
 
+def _answer_law_qualification(question, scope, evidence):
+    prompt = SYSTEM_PROMPT + LAW_QUALIFICATION_PROMPT
+    if len(scope.get("law_program_codes", ())) == 1:
+        prompt += "\n只说明用户已指定的法律硕士类别，不把另一类别或专业考试科目作为本项答案。"
+    return synthesize(question, evidence, prompt, query_scope=scope)
+
+
+def _answer_catalog_subject(question, evidence):
+    ordinal = SUBJECT_ORDINAL.findall(question)
+    if len(evidence) != 1 or len(set(ordinal)) != 1:
+        return None
+    row = evidence[0]
+    cells = row["locator"].get("cells", {})
+    if row["locator"].get("row_type") != "direction" or not {"subjects", "program", "college"} <= cells.keys():
+        return None
+    index = "一二三四1234".index(ordinal[0]) % 4
+    mark = "①②③④"[index]
+    # 目录已保存真实考试科目单元格。序号明确时直接摘其中一门，保留原始换行供校验。
+    match = re.search(mark + r"([^①②③④]+)", cells["subjects"]["text"])
+    if not match or not match[1].strip():
+        return None
+    quote = match[0].strip()
+    subject = "".join(match[1].splitlines()).strip()
+    college = re.sub(r"^\d+\s*", "", cells["college"]["text"])
+    scope = f"{row['admission_year']} 年{college}{row['locator']['study_mode']}{cells['program']['text']}"
+    claim = {"text": f"{scope}初试第{'一二三四'[index]}门为{subject}。",
+             "citations": [{"id": row["id"], "quote": quote}]}
+    answer = validate_answer({"status": "answered", "claims": [claim], "follow_up": ""}, evidence)
+    return dict(answer, answer_origin="scope_check")
+
+
+def _answer_admission_parts(plan, evidence):
+    parts = []
+    for item in plan:
+        kind, question, scope = item["kind"], item["question"], item["scope"]
+        chunk_ids = set(item["chunk_ids"])
+        # 分配预算后，只用实际进 Top 5 且属于本事项的证据，编号仍为本次全局编号。
+        relevant = [row for row in evidence if row["chunk_id"] in chunk_ids]
+        if scope.get("clarification"):
+            result = {"status": "clarify", "claims": [], "follow_up": scope["clarification"],
+                      "answer_origin": "scope_check"}
+        elif kind == "exam":
+            result = _answer_exam_steps(scope, relevant)
+        elif not relevant:
+            result = {"status": "insufficient", "claims": [],
+                      "follow_up": f"现有证据无法确认所问的{ADMISSION_PART_LABELS[kind]}。",
+                      "answer_origin": "scope_check"}
+        elif kind == "law":
+            result = _answer_law_qualification(question, scope, relevant)
+        else:
+            result = _answer_catalog_subject(question, relevant) if kind == "directory" else None
+            if result is None:
+                prompt = SYSTEM_PROMPT + f"\n本次只回答用户问句中关于{ADMISSION_PART_LABELS[kind]}的事项。"
+                if kind == "refund":
+                    prompt += "明确报考点与触发情形，区分确认后缺考与主动取消报名，引用对应原文。"
+                result = synthesize(question, relevant, prompt, query_scope=scope)
+        parts.append(dict(result, id=len(parts) + 1, question=question, kind=kind))
+
+    statuses = {part["status"] for part in parts}
+    status = next(value for value in ("unavailable", "insufficient", "clarify", "answered") if value in statuses)
+    errors = [part["error"] for part in parts if part.get("error")]
+    model = next((part["model"] for part in parts if part.get("model")), None)
+    return {"status": status, "parts": parts,
+            "claims": [claim for part in parts for claim in part["claims"]],
+            "follow_up": " ".join(part["follow_up"] for part in parts if part.get("follow_up")),
+            **({"model": model} if model else {}), **({"error": " ".join(errors)} if errors else {})}
+
+
 def answer_question(store, question, method="natural", limit=5):
     question = question.strip()
     evidence, questions, scopes = prepare_retrieval(store, question, method, limit)
@@ -685,6 +758,8 @@ def answer_question(store, question, method="natural", limit=5):
         review = review_question(text) if topic == "admissions" else None
         if topic == "library" and return_policy.get("kind") == "overlap":
             result = _library_overlap_answer(text, scope, relevant)
+        elif scope.get("admission_parts"):
+            result = _answer_admission_parts(scope["admission_parts"], relevant)
         elif review and review["personal"]:
             result = _answer_personal_review(review, relevant)
         elif topic == "library" and scope.get("copy_checkout_ambiguous"):
@@ -702,7 +777,7 @@ def answer_question(store, question, method="natural", limit=5):
         elif scope.get("exam"):
             result = _answer_exam_steps(scope["exam"], relevant)
         elif scope.get("law_qualification") and relevant:
-            result = synthesize(text, relevant, SYSTEM_PROMPT + LAW_QUALIFICATION_PROMPT, query_scope=scope)
+            result = _answer_law_qualification(text, scope, relevant)
         else:
             result = synthesize(text, relevant, subquestions=explicit_subquestions(text))
         parts[topic] = result

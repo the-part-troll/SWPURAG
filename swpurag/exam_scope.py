@@ -10,6 +10,11 @@ from .store import _search_text
 _SENTENCE = re.compile(r"[。；;？！?!]")
 _TICKET = re.compile(r"准考证")
 _DOWNLOAD = re.compile(r"下载|打印|开放|开通|发放|放出来|能(?:不能|否)?下(?:吗|[，,、]|$)|白纸|正反|背面|a4")
+_PRINTED_TICKET = re.compile(
+    r"(?:下载(?:并)?\s*)?(?:已(?:经)?\s*)?打印(?:(?:好|过|出来)?\s*的|版)(?=\s*《?准考证)|"
+    r"(?<=准考证)打印[版件]"
+)
+_ENTRANCE_REQUEST = re.compile(r"(?:进|进入)考场|入场|进场|(?:带|出示|凭).{0,12}(?:证件|身份证|学生证|准考证)")
 _CLOCK = r"(?:(?:凌晨|早上|上午|中午|下午|晚上)\s*)?(?:[0-9]{1,2}(?::[0-9]{2}|\s*[点时](?:\s*(?:半|[0-9]{1,2}\s*分))?)|[一二三四五六七八九十]{1,3}\s*[点时](?:半)?)"
 _DAY = r"(?:(?:20[0-9]{2})\s*年\s*)?[0-9]{1,2}\s*月\s*[0-9]{1,2}\s*[日号]"
 _OPENING_TIME = re.compile(rf"(?:{_DAY}(?:\s*{_CLOCK})?|{_CLOCK})")
@@ -31,6 +36,7 @@ _OTHER_SCORE_TASK = re.compile(r"分数线|复查|复核")
 _OTHER_SCORE_STAGE = re.compile(r"复试|总成绩")
 _CHARTER_CONTEXT = re.compile(r"西南石油大学|西油|我校|本校|(?<![0-9])10615(?![0-9])")
 _SITE_SEATING_GUIDE = re.compile(r"登[录陆][“\"]研招网[”\"]查询考试信息[,，]下载并打印准考证")
+_SITE_TICKET_GUIDE = re.compile(r"打印准考证时间[:：].*考前(?:10|十)天左右.*研招网.*下载并打印准考证")
 _SITE_GUIDE_EXCERPT = re.compile(r"登[录陆][“\"]研招网[”\"]查询考试信息[^。]*准考证。?")
 _STEP_PARAGRAPHS = {
     **_PROCESS_PARAGRAPHS,
@@ -38,17 +44,21 @@ _STEP_PARAGRAPHS = {
     "initial_scores": re.compile(r"考生初试成绩相关信息见我校研究生院网站通知"),
     "personal_seating": re.compile(r"考生须到报考点指定的考场考试"),
 }
+_SITE_PARAGRAPHS = {"personal_seating": _SITE_SEATING_GUIDE, "ticket_download": _SITE_TICKET_GUIDE}
 
 
 def exam_question(question):
     """Identify explicit steps without mixing score release, entry or private records."""
     query = _search_text(question)
     sections = _SENTENCE.split(query)
-    ticket_parts = [part for part in sections if _TICKET.search(part) and _DOWNLOAD.search(part)]
+    # 「带打印的准考证」问的是携带证件。仅在真正询问下载或打印时才加入这一事项。
+    ticket_parts = [part for part in sections if _TICKET.search(part)
+                    and _DOWNLOAD.search(_PRINTED_TICKET.sub("", part))]
+    printed_entry = any(_PRINTED_TICKET.search(part) and _ENTRANCE_REQUEST.search(part) for part in sections)
     score_parts = [part for part in sections if _SCORE_QUERY.search(part) and not _OTHER_SCORE_TASK.search(part)
                    and ("初试成绩" in part or not _OTHER_SCORE_STAGE.search(part))]
     personal_seating = bool(_EXAM_CONTEXT.search(query) and _PERSONAL_SEATING.search(query))
-    if not (ticket_parts or score_parts or personal_seating):
+    if not (ticket_parts or score_parts or personal_seating or printed_entry):
         return None
 
     purposes = []
@@ -61,7 +71,7 @@ def exam_question(question):
     # 复合问句仍为另问到的初试日期、入场证件或复试指引保留其原文。
     for purpose in admission_process_purposes(query):
         if purpose == "entrance_documents" and (personal_seating or ticket_parts):
-            if not re.search(r"身份证|学生证|带.{0,6}证件|出示.{0,6}证件|入场证件", query):
+            if not (printed_entry or re.search(r"身份证|学生证|带.{0,6}证件|出示.{0,6}证件|入场证件", query)):
                 continue
         purposes.append(purpose)
 
@@ -75,7 +85,7 @@ def exam_question(question):
             "score_timing": score_timing, "seat_source": seat_source}
 
 
-def exam_candidates(rows, purposes, *, seat_source=None):
+def exam_candidates(rows, purposes, *, seat_source=None, ticket_source=None):
     """Match each requested step to its applicable charter or test-center guide."""
     relevant = [(row, re.sub(r"\s+", "", _search_text(row["text"]))) for row in rows
                 if (row.get("role") == "admission_unit" and "招生章程" in row["title"])
@@ -86,8 +96,11 @@ def exam_candidates(rows, purposes, *, seat_source=None):
             role = row["role"]
             if purpose == "personal_seating" and seat_source is not None and role != seat_source:
                 continue
+            if purpose == "ticket_download" and ticket_source is not None and role != ticket_source:
+                continue
             if role == "exam_site":
-                if purpose == "personal_seating" and _SITE_SEATING_GUIDE.search(text):
+                guide = _SITE_PARAGRAPHS.get(purpose)
+                if guide is not None and guide.search(text):
                     matches.append(row)
             elif _STEP_PARAGRAPHS[purpose].search(text):
                 matches.append(row)

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "J01",
+    "question": "2027 年我选了 5110 报考点，准考证如何下载打印？如果确认后缺考还能退报名费吗？",
+    "expected_status": "answered",
+    "required": ["考前约十天从研招网下载打印准考证。", "5110 考生网上确认后缺考不退报名费。"],
+    "evidence": [{"sample": "masters-admissions-charter-2027", "paragraph": 82}, {"sample": "masters-exam-site-5110-2027", "paragraph": 44}]
+  },
+  {
+    "id": "J02",
+    "question": "2027 年我选了 5110 报考点，网上确认以后没去考，报名费还能退吗？另外准考证怎么从网上下载打印？",
+    "expected_status": "answered",
+    "required": ["确认后缺考不退报名费。", "考前约十天从研招网下载打印准考证。"],
+    "evidence": [{"sample": "masters-exam-site-5110-2027", "paragraph": 44}, {"sample": "masters-admissions-charter-2027", "paragraph": 82}]
+  },
+  {
+    "id": "J03",
+    "question": "西南石油大学2027年计算机与软件学院全日制085404，初试第四门考什么？准考证什么时候能下载？",
+    "expected_status": "answered",
+    "required": ["第四门为 408 计算机学科专业基础。", "考前约十天从研招网下载。"],
+    "evidence": [{"sample": "masters-full-time-directory-2027", "page": 6, "row": 22}, {"sample": "masters-admissions-charter-2027", "paragraph": 82}]
+  },
+  {
+    "id": "J04",
+    "question": "西南石油大学2027年硕士准考证什么时候能下载？我还想确认计算机与软件学院全日制085404初试第四门考什么。",
+    "expected_status": "answered",
+    "required": ["考前约十天从研招网下载。", "第四门为 408 计算机学科专业基础。"],
+    "evidence": [{"sample": "masters-admissions-charter-2027", "paragraph": 82}, {"sample": "masters-full-time-directory-2027", "page": 6, "row": 22}]
+  },
+  {
+    "id": "J05",
+    "question": "西南石油大学2027年计算机与软件学院全日制085404初试第四门考什么？2026年12月9日上午8点能下载准考证吗？",
+    "expected_status": "insufficient",
+    "required": ["第四门为 408 计算机学科专业基础。", "考前约十天从研招网下载。"],
+    "gap": "归档无法确认 2026 年 12 月 9 日 8:00 是否已开放准考证下载。",
+    "evidence": [{"sample": "masters-full-time-directory-2027", "page": 6, "row": 22}, {"sample": "masters-admissions-charter-2027", "paragraph": 82}]
+  },
+  {
+    "id": "J06",
+    "question": "西南石油大学2027年硕士初试进考场要带打印的准考证吗？",
+    "expected_status": "answered",
+    "required": ["须带打印的准考证和有效居民身份证，并以入场原句作证。"],
+    "evidence": [{"sample": "masters-admissions-charter-2027", "paragraph": 82}]
+  },
+  {
+    "id": "J07",
+    "question": "西南石油大学2027年硕士初试的准考证如何下载打印？",
+    "expected_status": "answered",
+    "required": ["考前约十天从研招网下载打印准考证。"],
+    "evidence": [{"sample": "masters-admissions-charter-2027", "paragraph": 82}]
+  },
+  {
+    "id": "J08",
+    "question": "2027年我选了5110报考点，网上确认以后缺考还能退报名费吗？",
+    "expected_status": "answered",
+    "required": ["5110 考生网上确认后缺考不退报名费。"],
+    "evidence": [{"sample": "masters-exam-site-5110-2027", "paragraph": 44}]
+  },
+  {
+    "id": "J09",
+    "question": "西南石油大学2027年计算机与软件学院全日制085404，初试第四门考什么？",
+    "expected_status": "answered",
+    "required": ["第四门为 408 计算机学科专业基础。"],
+    "evidence": [{"sample": "masters-full-time-directory-2027", "page": 6, "row": 22}]
+  },
+  {
+    "id": "J10",
+    "question": "我本科是法学，想报西南石油大学2027年法学院全日制035102法律（法学），报考资格要满足什么条件？初试第四门考什么？",
+    "expected_status": "answered",
+    "required": ["法律（法学）须符合章程第十条和报名前所学专业条件，保留法学第二学士学位例外。", "初试第四门为 497 法律硕士综合（法学）。"],
+    "evidence": [{"sample": "masters-admissions-charter-2027", "paragraph": 31}, {"sample": "masters-full-time-directory-2027", "page": 10, "row": 15}]
+  },
+  {
+    "id": "J11",
+    "question": "西南石油大学2027年法学院全日制035102法律（法学）初试第四门考什么？我本科是法学，想报这个专业还须满足哪些报考条件？",
+    "expected_status": "answered",
+    "required": ["初试第四门为 497 法律硕士综合（法学）。", "法律（法学）须符合章程第十条和报名前所学专业条件，保留法学第二学士学位例外。"],
+    "evidence": [{"sample": "masters-full-time-directory-2027", "page": 10, "row": 15}, {"sample": "masters-admissions-charter-2027", "paragraph": 31}]
+  }
+]

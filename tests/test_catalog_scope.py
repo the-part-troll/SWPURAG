@@ -64,6 +64,20 @@ class CatalogScopeTest(unittest.TestCase):
         self.assertIn("报考学院", result["follow_up"])
         self.assertEqual(result["claims"], [])
 
+    def test_single_directory_row_reuses_exact_subject_quote_when_ticket_has_no_evidence(self):
+        row = self.rows[0]
+        source = "①101政治\n②201英语\n③301数学\n④408计算机学科\n专业基础"
+        row["locator"]["cells"]["subjects"]["text"] = source
+        row["text"] += "考试科目：" + source
+        question = "甲学院全日制085400初试第四门考什么？准考证能下载了吗？"
+        with patch("swpurag.answer.request_model") as model:
+            result = answer_question(self, question, "scoped")
+        model.assert_not_called()
+        self.assertEqual(result["status"], "insufficient")
+        self.assertEqual([part["status"] for part in result["parts"]], ["answered", "insufficient"])
+        self.assertIn("408计算机学科专业基础", result["claims"][0]["text"])
+        self.assertEqual(result["claims"][0]["citations"][0]["quote"], "④408计算机学科\n专业基础")
+
 
 class ExamSiteScopeTest(unittest.TestCase):
     @classmethod
@@ -144,3 +158,37 @@ class ExamSiteScopeTest(unittest.TestCase):
         sections = explicit_subquestions(cancel + absent)
         self.assertEqual(len(sections), 2)
         self.assertIn("缺考", sections[1])
+
+    def test_ticket_and_refund_share_evidence_budget_but_keep_separate_answers(self):
+        ticket = "准考证如何下载打印？"
+        refund = "网上确认后缺考还退报名费吗？"
+        prefix = "2027年我选了5110报考点，"
+        for clauses, expected_order in ((ticket + refund, [82, 44]), (refund + ticket, [44, 82])):
+            with self.subTest(clauses=clauses):
+                question = prefix + clauses
+                hits, _ = search_scoped(self.store, question, 2, 2027)
+                self.assertEqual([row["locator"]["paragraph"] for row in hits], expected_order)
+                with patch("swpurag.answer.request_model") as model:
+                    def respond(_, evidence, *args):
+                        self.assertEqual(len(evidence), 1)
+                        self.assertIn("不予退还", evidence[0]["text"])
+                        return "mock", {"status": "answered", "follow_up": "", "claims": [
+                            {"text": "网上确认后缺考不退报名费。", "citations": [
+                                {"id": evidence[0]["id"], "quote": "已支付的报名考试费不予退还。"}]}]}
+                    model.side_effect = respond
+                    answer = answer_question(self.store, question, "scoped", 2)
+                self.assertEqual(answer["status"], "answered")
+                self.assertEqual([part["kind"] for part in answer["parts"]],
+                                 ["exam", "refund"] if expected_order[0] == 82 else ["refund", "exam"])
+
+    def test_missing_catalog_evidence_keeps_ticket_rule(self):
+        result = answer_question(self.store, "西南石油大学2027年准考证如何下载？099999初试第四门是什么？", "scoped")
+        self.assertEqual(result["status"], "insufficient")
+        self.assertEqual([part["status"] for part in result["parts"]], ["answered", "insufficient"])
+        self.assertIn("考前十天左右", result["claims"][0]["text"])
+
+    def test_printed_ticket_in_entrance_question_is_an_entry_document(self):
+        result = answer_question(self.store, "西南石油大学2027年硕士初试进考场要带打印的准考证吗？", "scoped")
+        self.assertEqual(result["status"], "answered")
+        self.assertEqual(len(result["claims"]), 1)
+        self.assertIn("有效居民身份证", result["claims"][0]["text"])
