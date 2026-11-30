@@ -57,6 +57,7 @@ _EXTENDED_HOURS = re.compile(
     r"延时|延长|延后(?:闭馆|关门)|多开(?:一会|一阵|多久|多少)|"
     rf"比(?:{_REGULAR_WORDS})(?:关得|开得|待得|更)?晚"
 )
+_PERIOD_END = re.compile(r'持续|到哪天|到几号|截止|何时结束|哪天结束|适用期|有效期|最后一天')
 _UNRESOLVED_PERIOD = re.compile(r"暑假|暑期|寒假|节假日|法定假日|节日期间|放假(?:时|期间)|这几天|最近几天|下(?:一)?周|本周")
 _FULL_DATE = re.compile(r"(?<!\d)(\d{4})(?:\s*年\s*|[-/.])(\d{1,2})(?:\s*月\s*|[-/.])(\d{1,2})(?:\s*[日号])?(?!\d)")
 _MONTH_DAY = re.compile(r"(?<!\d)(\d{1,2})\s*月\s*(\d{1,2})\s*[日号]?")
@@ -445,7 +446,7 @@ def split_library_return_question(question):
     return question, ""
 
 
-def search_library(store, question, limit=5, today=None, *, ranker=None, trace=None, holiday_periods=()):
+def search_library(store, question, limit=5, today=None, *, ranker=None, trace=None, holiday_periods=(), reference_year=None):
     """Return evidence and the resolved campus, building, date, and services."""
     if limit < 1:
         raise ValueError("Search limit must be positive")
@@ -454,6 +455,7 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
     if isinstance(today, str):
         today = date.fromisoformat(today)
     day, date_source, date_error = _query_date(question, today)
+    period_query = bool(_EXTENDED_HOURS.search(question) and _PERIOD_END.search(question))
     buildings = [name for name, pattern in _BUILDINGS.items() if re.search(pattern, question)]
     machine = bool(_MACHINE.search(question))
     collection = bool(_COLLECTION_OBJECT.search(question) and
@@ -481,7 +483,7 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
         # 带有设备的分句保留设备前的独立开放问题，设备后的时间与动作由设备查询处理。
         hours_text = "，".join(_MACHINE_PERIOD.sub("", _MACHINE.split(clause, maxsplit=1)[0])
                               for clause in _DATE_CLAUSE.split(hours_text))
-    reading_hours = bool(_HOURS.search(hours_text) or (not holiday_return and "几点" in hours_text)) and not realtime
+    reading_hours = bool(period_query or _HOURS.search(hours_text) or (not holiday_return and "几点" in hours_text)) and not realtime
     hours = machine or reading_hours
     services = (["hours"] if reading_hours else []) + (["devices"] if machine else [])
     services += (["collections"] if collection else []) + (["loans"] if loan_question else [])
@@ -535,7 +537,7 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
     location_missing = ((hours or collection) and
                         (not buildings or bool(_UNDECIDED_BUILDING.search(question))))
     comparison = _comparison_dates(question, today) if date_error and services == ["hours"] else []
-    needs_date = hours and not (day or comparison) and date_source != 'regular' and any(
+    needs_date = hours and not period_query and not (day or comparison) and date_source != 'regular' and any(
         sc['service'] == 'hours' and sc['notice_kind'] == 'temporary'
         and (not buildings or any(_covers(sc, name) for name in buildings)) for _, sc in rows)
     questions = []
@@ -544,7 +546,7 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
             questions.append("请问要查询成都一期总馆，还是二期分馆？")
         else:
             questions.append("请问要查询哪个校区、哪个馆舍？成都校区有一期总馆和二期分馆。")
-    if hours and date_error and not comparison:
+    if hours and date_error and not comparison and not period_query:
         questions.append(date_error)
     elif needs_date:
         questions.append("请问想查询哪一天，还是只想了解常规开放时间？")
@@ -559,6 +561,24 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
         scope.update(dates=comparison, hours_by_date={})
 
     groups = []
+    if period_query:
+        years = set(_YEAR.findall(question))
+        if len(years) > 1:
+            scope['clarification'] = '请分别说明要查询哪一年的延时公告。'
+            return [], scope
+        year = int(next(iter(years))) if years else reference_year or today.year
+        scope['extension_period'] = {'year': year, 'year_source': 'explicit' if years else
+                                     'school_calendar' if reference_year else 'assumed_year'}
+        scope['notice_kind'] = 'temporary'
+        for building in buildings:
+            applicable = [row for row, sc in rows if sc['service'] == 'hours'
+                          and sc['notice_kind'] == 'temporary' and sc.get('hours_aspect') == 'evening_only'
+                          and _covers(sc, building) and (sc.get('effective_from') or '').startswith(str(year))]
+            if applicable:
+                groups.append(rank_candidates(store, question, 1, rows=applicable, ranker=ranker,
+                                              trace=trace, topic='library', stage='extension_period', fallback=True))
+            else:
+                gaps.append(f'现有归档缺少{year}年{building}延时开放适用期的公告。')
     if authentication_methods:
         applicable = _electronic_access_rows(rows)
         if applicable:
@@ -574,7 +594,7 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
                                           trace=trace, topic='library', stage='document_delivery', fallback=True))
         else:
             gaps.append('现有资料缺少文献传递的公开办理流程。')
-    hour_targets = [(target, building) for target in comparison or [day] for building in buildings] if hours else ()
+    hour_targets = [(target, building) for target in comparison or [day] for building in buildings] if hours and not period_query else ()
     comparison_context = []
     notice_kinds = set()
     for target, building in hour_targets:

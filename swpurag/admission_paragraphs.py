@@ -2,6 +2,8 @@
 
 import re
 
+from .preregistration import preregistration_request
+
 
 _FRESH = re.compile(
     r"(?<!非)(?<!不是)(?<!不属)应届|(?:本科|高校|大学).{0,12}(?:届时|预计|将于|明年)(?:20\d{2}年)?毕业"
@@ -55,6 +57,8 @@ REGISTRATION_PARAGRAPHS = {
     'formal_deadline': ('provincial_general', re.compile(r'报名通道将于.*准时关闭.*无法补报')),
     'site_restriction': ('exam_site', re.compile(r'我报考点不接收招生单位要求使用画板类.*选择所报招生单位的报考点')),
     'cancel_refund': ('exam_site', re.compile(r'报名截止时间.*取消已缴费的报名信息.*统一进行退费处理')),
+    'preregistration_general': ('provincial_general', re.compile(r'预报名时间是.*面向省内普通高校应届本科毕业生')),
+    'preregistration_other': ('provincial_general', re.compile(r'非应届毕业的其他考生只要符合我省报名条件.*参加预报名')),
 }
 
 
@@ -72,6 +76,8 @@ def registration_purposes(question, exam_site):
         'formal_deadline': bool('正式报名' in question and re.search(r'截止|关闭|几点关|哪天.{0,5}关|结束', question)),
         'site_restriction': exam_site and bool(re.search(r'画板|非常规考试用纸|超过三小时', question)),
         'cancel_refund': exam_site and bool(re.search(r'取消|撤单|撤销|放弃', question) and re.search(r'退费|退钱|退报名费|退吗', question)),
+        'preregistration_general': preregistration_request(question),
+        'preregistration_other': preregistration_request(question),
     }
 
 

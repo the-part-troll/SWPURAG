@@ -49,6 +49,23 @@ class LibraryScopeTest(unittest.TestCase):
         self.assertTrue(scope["no_applicable_extension"])
         self.assertTrue(all("22:30" not in hit["text"] for hit in hits))
 
+    def test_extension_period_uses_its_own_year_without_an_arrival_date(self):
+        hits, scope = self.search('成都分馆2026年延时开放到22:30的安排，有效期最后一天是哪日？')
+        self.assertEqual(scope['extension_period']['year'], 2026)
+        self.assertIsNone(scope['clarification'])
+        self.assertEqual([r['effective_to'] for r in hits], ['2026-12-18'])
+        with Store(':memory:', data_dir=ROOT / 'data') as trial:
+            self.store.db.backup(trial.db)
+            folder = ROOT / 'samples/library-discovery'
+            sample = next(r for r in json.loads((folder / 'pages.json').read_text(encoding='utf-8'))
+                          if r['id'] == 'library-chengdu-2025-autumn-extension')
+            receipt = next(r for r in json.loads((folder / 'captures.json').read_text(encoding='utf-8'))
+                           if r['url'] == sample['url'])
+            self.assertEqual(import_capture(trial, sample, receipt, ROOT / 'data')['status'], 'new')
+            hits, scope = search_library(trial, '成都分馆2025年延时到22:30持续到哪天？')
+            self.assertEqual([r['effective_to'] for r in hits], ['2025-12-20'])
+            self.assertTrue(all(r['url'].endswith('20251020.html') for r in hits))
+
     def test_summer_row_does_not_establish_branch_hours(self):
         # 暑假此段仅列总馆，分别验证查分馆、未指定馆舍和查总馆的结果。
         hits, scope = self.search("2026年8月1日成都分馆几点关门？")

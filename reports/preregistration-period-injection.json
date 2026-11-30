@@ -1,0 +1,554 @@
+{
+  "id": "P20",
+  "mode": "offline_clarification_injection",
+  "question": "我是符合四川研考报名条件的往届生，还在学校带低年级的实验课。我打算把西南石大2027研考的预报名放到2026年10月10日晚上。按学校国庆调休和省内预报名安排，那天学校正常上课吗，我能报名吗？",
+  "database_sha256": "574a66bd74f29a3466604f010015370a39a016a545449382beb9768d27dccf19",
+  "model_calls": [
+    {
+      "question": "我是符合四川研考报名条件的往届生，还在学校带低年级的实验课。我打算把西南石大2027研考的预报名放到2026年10月10日晚上。我能报名吗？",
+      "evidence": [
+        {
+          "id": 1,
+          "title": "转发《四川省2027年全国硕士研究生招生考试网上报名相关问题解读25问》",
+          "role": "provincial_general",
+          "audience": "参加2027年全国硕士研究生招生考试四川省网上报名的考生，各报考点的具体受理条件另行核对",
+          "admission_year": 2027,
+          "published_at": "2026-10-08",
+          "context": null,
+          "text": "答：预报名时间是2026年10月9日至12日每天9:00—22:00，其中10月9日至10日，面向省内普通高校应届本科毕业生；10月11日至12日，面向全省符合报名条件的所有考生。"
+        },
+        {
+          "id": 3,
+          "title": "转发《四川省2027年全国硕士研究生招生考试网上报名相关问题解读25问》",
+          "role": "provincial_general",
+          "audience": "参加2027年全国硕士研究生招生考试四川省网上报名的考生，各报考点的具体受理条件另行核对",
+          "admission_year": 2027,
+          "published_at": "2026-10-08",
+          "context": null,
+          "text": "答：根据报名时间安排，非应届毕业的其他考生只要符合我省报名条件的，可在2026年10月11日至12日每天9:00—22:00，登录研招网系统参加预报名。"
+        },
+        {
+          "id": 4,
+          "title": "2027年全国硕士研究生招生考试西南石油大学校本部考点（考点代码：5110）公告（一）",
+          "role": "exam_site",
+          "audience": "拟选择西南石油大学校本部报考点5110的考生",
+          "admission_year": 2027,
+          "published_at": "2026-10-06",
+          "context": null,
+          "text": "网上预报名\n2026年10月9日至12日，每天9:00-22:00\n温馨提示：根据《四川省2027年全国硕士研究生招生考试网上报名公告》要求，本考点10月9日至10日，面向省内普通高校应届本科毕业生；10月11日至12日，面向全省符合报名条件的所有考生。"
+        },
+        {
+          "id": 5,
+          "title": "转发《四川省2027年全国硕士研究生招生考试网上报名相关问题解读25问》",
+          "role": "provincial_general",
+          "audience": "参加2027年全国硕士研究生招生考试四川省网上报名的考生，各报考点的具体受理条件另行核对",
+          "admission_year": 2027,
+          "published_at": "2026-10-08",
+          "context": null,
+          "text": "正式报名时间是2026年10月15日至24日每天9:00—22:00，面向全省符合报名条件的所有考生。"
+        },
+        {
+          "id": 6,
+          "title": "2027年全国硕士研究生招生考试西南石油大学校本部考点（考点代码：5110）公告（一）",
+          "role": "exam_site",
+          "audience": "拟选择西南石油大学校本部报考点5110的考生",
+          "admission_year": 2027,
+          "published_at": "2026-10-06",
+          "context": "table_header",
+          "text": "时间\n备注"
+        }
+      ],
+      "model_output": {
+        "status": "clarify",
+        "claims": [],
+        "follow_up": "您指招生单位还是报考点？请补充晚上具体几点。"
+      }
+    },
+    {
+      "question": "2026年10月10日 按学校国庆调休和省内预报名安排，那天学校正常上课吗",
+      "evidence": [
+        {
+          "id": 2,
+          "title": "关于2026年中秋节、国庆节放假安排的通知",
+          "role": null,
+          "audience": null,
+          "admission_year": null,
+          "published_at": "2026-09-11",
+          "context": null,
+          "text": "2.国庆节：10月1日（星期四）至7日（星期三）放假调休，共7天。9月20日（星期日）、10月10日（星期六）正常上班上课。",
+          "calendar_scope": {
+            "year": 2026,
+            "holiday": "国庆节",
+            "effective_from": "2026-10-01",
+            "effective_to": "2026-10-07",
+            "makeup_dates": [
+              "2026-09-20",
+              "2026-10-10"
+            ]
+          }
+        }
+      ],
+      "model_output": {
+        "status": "answered",
+        "claims": [
+          {
+            "text": "2.国庆节：10月1日（星期四）至7日（星期三）放假调休，共7天。9月20日（星期日）、10月10日（星期六）正常上班上课。",
+            "citations": [
+              {
+                "id": 2,
+                "quote": "2.国庆节：10月1日（星期四）至7日（星期三）放假调休，共7天。9月20日（星期日）、10月10日（星期六）正常上班上课。"
+              }
+            ]
+          }
+        ],
+        "follow_up": ""
+      }
+    }
+  ],
+  "result": {
+    "status": "answered",
+    "topic_answers": {
+      "admissions": {
+        "status": "answered",
+        "claims": [
+          {
+            "text": "按题设2026年10月10日，作为符合四川省报名条件的非应届考生，不能在该日预报名。适用预报名时段为2026年10月11日至12日每天9:00—22:00，请在该时段内登录研招网系统办理。",
+            "citations": [
+              {
+                "id": 1,
+                "quote": "答：预报名时间是2026年10月9日至12日每天9:00—22:00，其中10月9日至10日，面向省内普通高校应届本科毕业生；10月11日至12日，面向全省符合报名条件的所有考生。"
+              },
+              {
+                "id": 3,
+                "quote": "答：根据报名时间安排，非应届毕业的其他考生只要符合我省报名条件的，可在2026年10月11日至12日每天9:00—22:00，登录研招网系统参加预报名。"
+              }
+            ]
+          }
+        ],
+        "follow_up": "",
+        "model": "offline-injected",
+        "answer_origin": "retrieved_rule_check",
+        "model_status": "clarify",
+        "discarded_model_follow_up": "您指招生单位还是报考点？请补充晚上具体几点。"
+      },
+      "school_calendar": {
+        "status": "answered",
+        "claims": [
+          {
+            "text": "2.国庆节：10月1日（星期四）至7日（星期三）放假调休，共7天。9月20日（星期日）、10月10日（星期六）正常上班上课。",
+            "citations": [
+              {
+                "id": 2,
+                "quote": "2.国庆节：10月1日（星期四）至7日（星期三）放假调休，共7天。9月20日（星期日）、10月10日（星期六）正常上班上课。"
+              }
+            ]
+          }
+        ],
+        "follow_up": "",
+        "model": "offline-injected"
+      }
+    },
+    "claims": [
+      {
+        "text": "按题设2026年10月10日，作为符合四川省报名条件的非应届考生，不能在该日预报名。适用预报名时段为2026年10月11日至12日每天9:00—22:00，请在该时段内登录研招网系统办理。",
+        "citations": [
+          {
+            "id": 1,
+            "quote": "答：预报名时间是2026年10月9日至12日每天9:00—22:00，其中10月9日至10日，面向省内普通高校应届本科毕业生；10月11日至12日，面向全省符合报名条件的所有考生。"
+          },
+          {
+            "id": 3,
+            "quote": "答：根据报名时间安排，非应届毕业的其他考生只要符合我省报名条件的，可在2026年10月11日至12日每天9:00—22:00，登录研招网系统参加预报名。"
+          }
+        ]
+      },
+      {
+        "text": "2.国庆节：10月1日（星期四）至7日（星期三）放假调休，共7天。9月20日（星期日）、10月10日（星期六）正常上班上课。",
+        "citations": [
+          {
+            "id": 2,
+            "quote": "2.国庆节：10月1日（星期四）至7日（星期三）放假调休，共7天。9月20日（星期日）、10月10日（星期六）正常上班上课。"
+          }
+        ]
+      }
+    ],
+    "follow_up": "",
+    "scope": {
+      "admissions": {
+        "study_modes": [],
+        "colleges": [],
+        "program_codes": [],
+        "compare_modes": false,
+        "special_exam": false,
+        "registration_tasks": [
+          "preregistration_general",
+          "preregistration_other"
+        ]
+      },
+      "school_calendar": {
+        "topic": "school_calendar",
+        "holidays": [
+          "国庆节"
+        ],
+        "unsupported": [],
+        "year": 2026,
+        "date": "2026-10-10",
+        "date_source": "explicit"
+      }
+    },
+    "question": "我是符合四川研考报名条件的往届生，还在学校带低年级的实验课。我打算把西南石大2027研考的预报名放到2026年10月10日晚上。按学校国庆调休和省内预报名安排，那天学校正常上课吗，我能报名吗？",
+    "topics": [
+      "admissions",
+      "school_calendar"
+    ],
+    "retriever": "scoped",
+    "evidence": [
+      {
+        "url": "https://www.swpu.edu.cn/gs/info/1074/8710.htm",
+        "document_id": 15,
+        "title": "转发《四川省2027年全国硕士研究生招生考试网上报名相关问题解读25问》",
+        "unit": "西南石油大学研究生院招生办公室（转载）",
+        "page_type": "四川省硕士研究生网报问题解读",
+        "published_at": "2026-10-08",
+        "updated_at": null,
+        "content_sha256": "004d49a27d4577458a56908f929e10045964f2ecf2be5b2aef373eb55edeefa8",
+        "raw_sha256": "add6b01932d9000c5df690cf8757d5da4e5cd2cc02928a45c8e972c664adfc73",
+        "raw_path": "raw/add6b01932d9000c5df690cf8757d5da4e5cd2cc02928a45c8e972c664adfc73.html",
+        "fetched_at": "2026-11-14T12:31:38+08:00",
+        "final_url": "https://www.swpu.edu.cn/gs/info/1074/8710.htm",
+        "admission_year": 2027,
+        "role": "provincial_general",
+        "audience": "参加2027年全国硕士研究生招生考试四川省网上报名的考生，各报考点的具体受理条件另行核对",
+        "topic": null,
+        "campus": null,
+        "building": null,
+        "notice_kind": null,
+        "effective_from": null,
+        "effective_to": null,
+        "service": null,
+        "chunk_id": 765,
+        "ordinal": 3,
+        "text": "答：预报名时间是2026年10月9日至12日每天9:00—22:00，其中10月9日至10日，面向省内普通高校应届本科毕业生；10月11日至12日，面向全省符合报名条件的所有考生。",
+        "locator": {
+          "kind": "html",
+          "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(3)",
+          "line": 200,
+          "column": 2840,
+          "anchor": null,
+          "paragraph": 3
+        },
+        "source_key": "graduate-admissions-notices",
+        "host": "www.swpu.edu.cn",
+        "path_prefix": "/gs/info/1074/",
+        "latest_success_fetched_at": "2026-11-14T12:31:38+08:00",
+        "version_id": 15,
+        "matched_terms": [
+          "10",
+          "2026",
+          "名条",
+          "报名",
+          "月",
+          "条件",
+          "符合",
+          "预报"
+        ],
+        "snippet": "答：预报名时间是2026年10月9日至12日每天9:00—22:00，其中10月9日至10日，面向省内普通高校应届本科毕业生；10月11日至12日，面向全省符合报名条件的所有考生。",
+        "evidence_topic": "admissions",
+        "id": 1,
+        "rank": 1
+      },
+      {
+        "url": "https://www.swpu.edu.cn/info/1312/44668.htm",
+        "document_id": 18,
+        "title": "关于2026年中秋节、国庆节放假安排的通知",
+        "unit": "党政办公室（校地合作办公室）",
+        "page_type": "校级放假与调休通知",
+        "published_at": "2026-09-11",
+        "updated_at": null,
+        "content_sha256": "11a771045a17ea8df88e5bf8c42691726c40f234de3e5c21c59cef22ca662bbd",
+        "raw_sha256": "d41e34e862c3f5bc23f76635867632eff7a89bb88bcd89658a379cba251449a5",
+        "raw_path": "raw/d41e34e862c3f5bc23f76635867632eff7a89bb88bcd89658a379cba251449a5.html",
+        "fetched_at": "2026-11-14T20:48:44+08:00",
+        "final_url": "https://www.swpu.edu.cn/info/1312/44668.htm",
+        "admission_year": null,
+        "role": null,
+        "audience": null,
+        "topic": "school_calendar",
+        "campus": null,
+        "building": null,
+        "notice_kind": null,
+        "effective_from": null,
+        "effective_to": null,
+        "service": null,
+        "chunk_id": 821,
+        "ordinal": 2,
+        "text": "2.国庆节：10月1日（星期四）至7日（星期三）放假调休，共7天。9月20日（星期日）、10月10日（星期六）正常上班上课。",
+        "locator": {
+          "kind": "html",
+          "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(4)",
+          "line": 145,
+          "column": 7492,
+          "anchor": null,
+          "calendar_scope": {
+            "year": 2026,
+            "holiday": "国庆节",
+            "effective_from": "2026-10-01",
+            "effective_to": "2026-10-07",
+            "makeup_dates": [
+              "2026-09-20",
+              "2026-10-10"
+            ]
+          },
+          "paragraph": 4
+        },
+        "source_key": "portal-notices",
+        "host": "www.swpu.edu.cn",
+        "path_prefix": "/info/1312/",
+        "latest_success_fetched_at": "2026-11-14T20:48:44+08:00",
+        "version_id": 18,
+        "matched_terms": [
+          "10",
+          "上课",
+          "国庆",
+          "常上",
+          "日",
+          "月",
+          "正常",
+          "调休"
+        ],
+        "snippet": "2.国庆节：10月1日（星期四）至7日（星期三）放假调休，共7天。9月20日（星期日）、10月10日（星期六）正常上班上课。",
+        "evidence_topic": "school_calendar",
+        "id": 2,
+        "rank": 2
+      },
+      {
+        "url": "https://www.swpu.edu.cn/gs/info/1074/8710.htm",
+        "document_id": 15,
+        "title": "转发《四川省2027年全国硕士研究生招生考试网上报名相关问题解读25问》",
+        "unit": "西南石油大学研究生院招生办公室（转载）",
+        "page_type": "四川省硕士研究生网报问题解读",
+        "published_at": "2026-10-08",
+        "updated_at": null,
+        "content_sha256": "004d49a27d4577458a56908f929e10045964f2ecf2be5b2aef373eb55edeefa8",
+        "raw_sha256": "add6b01932d9000c5df690cf8757d5da4e5cd2cc02928a45c8e972c664adfc73",
+        "raw_path": "raw/add6b01932d9000c5df690cf8757d5da4e5cd2cc02928a45c8e972c664adfc73.html",
+        "fetched_at": "2026-11-14T12:31:38+08:00",
+        "final_url": "https://www.swpu.edu.cn/gs/info/1074/8710.htm",
+        "admission_year": 2027,
+        "role": "provincial_general",
+        "audience": "参加2027年全国硕士研究生招生考试四川省网上报名的考生，各报考点的具体受理条件另行核对",
+        "topic": null,
+        "campus": null,
+        "building": null,
+        "notice_kind": null,
+        "effective_from": null,
+        "effective_to": null,
+        "service": null,
+        "chunk_id": 797,
+        "ordinal": 35,
+        "text": "答：根据报名时间安排，非应届毕业的其他考生只要符合我省报名条件的，可在2026年10月11日至12日每天9:00—22:00，登录研招网系统参加预报名。",
+        "locator": {
+          "kind": "html",
+          "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(35)",
+          "line": 200,
+          "column": 27480,
+          "anchor": null,
+          "paragraph": 35
+        },
+        "source_key": "graduate-admissions-notices",
+        "host": "www.swpu.edu.cn",
+        "path_prefix": "/gs/info/1074/",
+        "latest_success_fetched_at": "2026-11-14T12:31:38+08:00",
+        "version_id": 15,
+        "matched_terms": [
+          "10",
+          "2026",
+          "名条",
+          "报名",
+          "月",
+          "条件",
+          "符合",
+          "预报"
+        ],
+        "snippet": "答：根据报名时间安排，非应届毕业的其他考生只要符合我省报名条件的，可在2026年10月11日至12日每天9:00—22:00，登录研招网系统参加预报名。",
+        "evidence_topic": "admissions",
+        "id": 3,
+        "rank": 3
+      },
+      {
+        "url": "https://www.swpu.edu.cn/gs/info/1074/8650.htm",
+        "document_id": 6,
+        "title": "2027年全国硕士研究生招生考试西南石油大学校本部考点（考点代码：5110）公告（一）",
+        "unit": "西南石油大学研究生院招生办公室",
+        "page_type": "硕士研究生报考点公告",
+        "published_at": "2026-10-06",
+        "updated_at": null,
+        "content_sha256": "c3833d3d71b60fd5a4115dcae8a5951c8e0b161243e4bc35e03aae158d8f934f",
+        "raw_sha256": "1b734cc864f976fdfbc821944d8ed67d971cdf337e2ba1fe7ab432a80eb632ff",
+        "raw_path": "raw/1b734cc864f976fdfbc821944d8ed67d971cdf337e2ba1fe7ab432a80eb632ff.html",
+        "fetched_at": "2026-11-12T15:29:23+08:00",
+        "final_url": "https://www.swpu.edu.cn/gs/info/1074/8650.htm",
+        "admission_year": 2027,
+        "role": "exam_site",
+        "audience": "拟选择西南石油大学校本部报考点5110的考生",
+        "topic": null,
+        "campus": null,
+        "building": null,
+        "notice_kind": null,
+        "effective_from": null,
+        "effective_to": null,
+        "service": null,
+        "chunk_id": 327,
+        "ordinal": 7,
+        "text": "网上预报名\n2026年10月9日至12日，每天9:00-22:00\n温馨提示：根据《四川省2027年全国硕士研究生招生考试网上报名公告》要求，本考点10月9日至10日，面向省内普通高校应届本科毕业生；10月11日至12日，面向全省符合报名条件的所有考生。",
+        "locator": {
+          "kind": "html",
+          "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2)",
+          "line": 200,
+          "column": 10076,
+          "anchor": null,
+          "paragraph": 7
+        },
+        "source_key": "graduate-admissions-notices",
+        "host": "www.swpu.edu.cn",
+        "path_prefix": "/gs/info/1074/",
+        "latest_success_fetched_at": "2026-11-12T15:29:23+08:00",
+        "version_id": 6,
+        "matched_terms": [
+          "名条",
+          "2026",
+          "2027",
+          "四川",
+          "预报",
+          "月",
+          "条件",
+          "符合",
+          "10",
+          "报名"
+        ],
+        "snippet": "网上预报名\n2026年10月9日至12日，每天9:00-22:00\n温馨提示：根据《四川省2027年全国硕士研究生招生考试网上报名公告》要求，本考点10月9日至10日，面向省内普通高校应届本科毕业生；10月11日至12日，面向全省符合报名条件的所有考生。",
+        "evidence_topic": "admissions",
+        "id": 4,
+        "rank": 4
+      },
+      {
+        "url": "https://www.swpu.edu.cn/gs/info/1074/8710.htm",
+        "document_id": 15,
+        "title": "转发《四川省2027年全国硕士研究生招生考试网上报名相关问题解读25问》",
+        "unit": "西南石油大学研究生院招生办公室（转载）",
+        "page_type": "四川省硕士研究生网报问题解读",
+        "published_at": "2026-10-08",
+        "updated_at": null,
+        "content_sha256": "004d49a27d4577458a56908f929e10045964f2ecf2be5b2aef373eb55edeefa8",
+        "raw_sha256": "add6b01932d9000c5df690cf8757d5da4e5cd2cc02928a45c8e972c664adfc73",
+        "raw_path": "raw/add6b01932d9000c5df690cf8757d5da4e5cd2cc02928a45c8e972c664adfc73.html",
+        "fetched_at": "2026-11-14T12:31:38+08:00",
+        "final_url": "https://www.swpu.edu.cn/gs/info/1074/8710.htm",
+        "admission_year": 2027,
+        "role": "provincial_general",
+        "audience": "参加2027年全国硕士研究生招生考试四川省网上报名的考生，各报考点的具体受理条件另行核对",
+        "topic": null,
+        "campus": null,
+        "building": null,
+        "notice_kind": null,
+        "effective_from": null,
+        "effective_to": null,
+        "service": null,
+        "chunk_id": 766,
+        "ordinal": 4,
+        "text": "正式报名时间是2026年10月15日至24日每天9:00—22:00，面向全省符合报名条件的所有考生。",
+        "locator": {
+          "kind": "html",
+          "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(4)",
+          "line": 200,
+          "column": 3937,
+          "anchor": null,
+          "paragraph": 4
+        },
+        "source_key": "graduate-admissions-notices",
+        "host": "www.swpu.edu.cn",
+        "path_prefix": "/gs/info/1074/",
+        "latest_success_fetched_at": "2026-11-14T12:31:38+08:00",
+        "version_id": 15,
+        "matched_terms": [
+          "名条",
+          "2026",
+          "月",
+          "条件",
+          "符合",
+          "10",
+          "报名"
+        ],
+        "snippet": "正式报名时间是2026年10月15日至24日每天9:00—22:00，面向全省符合报名条件的所有考生。",
+        "evidence_topic": "admissions",
+        "id": 5,
+        "rank": 5
+      },
+      {
+        "url": "https://www.swpu.edu.cn/gs/info/1074/8650.htm",
+        "document_id": 6,
+        "title": "2027年全国硕士研究生招生考试西南石油大学校本部考点（考点代码：5110）公告（一）",
+        "unit": "西南石油大学研究生院招生办公室",
+        "page_type": "硕士研究生报考点公告",
+        "published_at": "2026-10-06",
+        "updated_at": null,
+        "content_sha256": "c3833d3d71b60fd5a4115dcae8a5951c8e0b161243e4bc35e03aae158d8f934f",
+        "raw_sha256": "1b734cc864f976fdfbc821944d8ed67d971cdf337e2ba1fe7ab432a80eb632ff",
+        "raw_path": "raw/1b734cc864f976fdfbc821944d8ed67d971cdf337e2ba1fe7ab432a80eb632ff.html",
+        "fetched_at": "2026-11-12T15:29:23+08:00",
+        "final_url": "https://www.swpu.edu.cn/gs/info/1074/8650.htm",
+        "admission_year": 2027,
+        "role": "exam_site",
+        "audience": "拟选择西南石油大学校本部报考点5110的考生",
+        "topic": null,
+        "campus": null,
+        "building": null,
+        "notice_kind": null,
+        "effective_from": null,
+        "effective_to": null,
+        "service": null,
+        "chunk_id": 326,
+        "ordinal": 6,
+        "text": "时间\n备注",
+        "locator": {
+          "kind": "html",
+          "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1)",
+          "line": 200,
+          "column": 9448,
+          "anchor": null,
+          "paragraph": 6
+        },
+        "source_key": "graduate-admissions-notices",
+        "host": "www.swpu.edu.cn",
+        "path_prefix": "/gs/info/1074/",
+        "latest_success_fetched_at": "2026-11-12T15:29:23+08:00",
+        "version_id": 6,
+        "id": 6,
+        "rank": null,
+        "context": "table_header",
+        "evidence_topic": "admissions"
+      }
+    ]
+  },
+  "citation_checks": [
+    {
+      "claim": 1,
+      "id": 1,
+      "archive_verified": true,
+      "quote_verified": true
+    },
+    {
+      "claim": 1,
+      "id": 3,
+      "archive_verified": true,
+      "quote_verified": true
+    },
+    {
+      "claim": 2,
+      "id": 2,
+      "archive_verified": true,
+      "quote_verified": true
+    }
+  ],
+  "passed": true
+}

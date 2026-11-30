@@ -1,0 +1,16 @@
+{
+  "strict_pass": 19,
+  "questions": 24,
+  "supported_claims": 28,
+  "required_claims": 36,
+  "formal_citations": 43,
+  "failures": [
+    "P05",
+    "P07",
+    "P10",
+    "P12",
+    "P21"
+  ],
+  "controls_first_pass": 4,
+  "controls_final_pass": 5
+}

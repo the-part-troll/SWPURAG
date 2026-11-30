@@ -16,6 +16,7 @@ from .library_scope import regular_hours_question, search_library, split_library
 from .retrieval import explicit_subquestions, search_admission_question
 from .review_scope import review_candidates, review_question, status_quote
 from .registration_answer import complete_registration_actions
+from .preregistration import checked_preregistration
 from .topics import interleave_hits, topic_questions
 
 
@@ -278,7 +279,8 @@ def topic_evidence(store, question, method, limit, *, ranker=None, trace=None):
     for topic, text in questions.items():
         if topic == "library":
             hits, scope = search_library(store, text, limit, ranker=ranker, trace=trace,
-                                         holiday_periods=holiday_periods)
+                                         holiday_periods=holiday_periods,
+                                         reference_year=calendar[1].get('year') if calendar else None)
         elif topic == "school_calendar":
             hits, scope = calendar or search_calendar(store, text, limit, ranker=ranker, trace=trace)
         elif method == "scoped":
@@ -513,6 +515,9 @@ def answer_library(question, scope, evidence):
     prompt = SYSTEM_PROMPT.replace("2027 年普通硕士招生", "成都校区图书馆服务", 1) + LIBRARY_PROMPT
     services = set(scope.get("services", ()))
     model_scope = scope
+    if scope.get('extension_period'):
+        prompt += ('\n用户在查询所标年份延时公告的适用期，不是在询问某次到馆。'
+                   '直接引用该年份公告，说明晚间截止钟点和适用期末日（含当日），不要求先提供到馆日期。')
     if "collections" in services:
         prompt += LIBRARY_COLLECTION_PROMPT
     if "electronic_access" in services:
@@ -841,6 +846,16 @@ def answer_question(store, question, method="natural", limit=5):
                            '正式报名截止须写明公历日期与钟点，不以总天数或预报名时段代替。')
             result = synthesize(text, relevant, prompt, subquestions=explicit_subquestions(text),
                                 query_scope=scope if scope.get('registration_tasks') else None)
+            checked = checked_preregistration(text, relevant)
+            if checked and result['status'] != 'unavailable':
+                # 已明确身份和日期的省级时段不依赖招生单位/考点角色或窗口外的具体钟点。
+                # 只覆盖这一可完整核对的事项，其他主题的答复仍由各自分支合并。
+                checked.update(model_status=result['status'])
+                if result.get('follow_up'):
+                    checked['discarded_model_follow_up'] = result['follow_up']
+                result = dict(result, **checked)
+                result.pop('parts', None)
+                result.update(validate_answer(result, relevant))
             if scope.get('registration_tasks'):
                 complete_registration_actions(text, result, relevant, scope['registration_tasks'])
                 if result['status'] != 'unavailable':

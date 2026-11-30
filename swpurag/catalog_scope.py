@@ -10,6 +10,7 @@ from .retrieval import (
     search_admission_question,
 )
 from .review_scope import review_candidates, review_question
+from .preregistration import admission_role_unclear
 from .store import _search_text
 from .topics import interleave_hits
 
@@ -210,6 +211,8 @@ def _compound_hits(store, question, limit, year, rows, intents, ranker, trace):
 def search_scoped(store, question, limit, admission_year, *, ranker=None, trace=None):
     """Return ranked evidence and any missing scope that changes the answer."""
     query = _compact(question)
+    if admission_role_unclear(query):
+        return [], {'clarification': '您是想报考西南石油大学作为招生单位，还是选择西南石油大学校本部报考点参加考试？'}
     rows = [row for row in store.current_chunks() if row.get("admission_year") == admission_year]
     exam_site = mentions_exam_site(query)
     own_unit = bool(_OWN_UNIT.search(query))
