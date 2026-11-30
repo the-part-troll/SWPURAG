@@ -1,0 +1,183 @@
+[
+  {
+    "id": "K01",
+    "category": "admissions",
+    "question": "我报西南石大2027研考，选了校本部5110。手头只有照相馆的蓝底证件照，网报照片怎么处理？另外身份证改过名字导致学籍校验没过，该上传哪些证明？",
+    "expected_status": "answered",
+    "answerability": "full",
+    "required_claims": [
+      {
+        "claim": "上传学信网学历（学籍）在线验证报告，并上传公安部门出具的身份信息变更证明。含曾用名的户口簿或公安证明均可。",
+        "conditions": "已选5110，姓名变更导致学历学籍校验失败。",
+        "evidence": [
+          {
+            "sample": "masters-exam-site-5110-2027",
+            "paragraph": 20
+          }
+        ]
+      },
+      {
+        "claim": "报名照片须通过学信网APP在线拍摄上传，背景统一为白色。现成的蓝底照片不符合要求。",
+        "conditions": "四川省2027研考网上报名照片采集。",
+        "evidence": [
+          {
+            "sample": "masters-sichuan-registration-faq-2027",
+            "paragraph": 15
+          },
+          {
+            "sample": "masters-sichuan-registration-faq-2027",
+            "paragraph": 16
+          }
+        ]
+      }
+    ],
+    "required_gap": null,
+    "wrong_scope": [
+      {
+        "sample": "masters-exam-site-5110-2027",
+        "paragraph": 12
+      },
+      {
+        "sample": "masters-exam-site-5110-2027",
+        "paragraph": 18
+      }
+    ],
+    "forbidden": [
+      "把普通校验失败的单一材料或身份证两面照片当作改名情形完整清单。",
+      "允许直接上传蓝底照片。"
+    ],
+    "notes": "证件材料与照片来源须独立匹配。"
+  },
+  {
+    "id": "K02",
+    "category": "mixed",
+    "question": "成都分馆2026年晚上延长到22:30持续到哪天？四川2027研考正式报名哪天几点关？学校2026年国庆后安排正常上课的周六是哪天？",
+    "expected_status": "insufficient",
+    "answerability": "partial",
+    "required_claims": [
+      {
+        "claim": "国庆假期过后的正常上班上课周六为2026年10月10日。",
+        "conditions": "西南石大2026年国庆调休，问假期过后。",
+        "evidence": [
+          {
+            "sample": "school-calendar-2026-mid-autumn-national-day",
+            "paragraph": 4
+          }
+        ]
+      },
+      {
+        "claim": "四川2027研考正式报名在2026年10月24日22:00截止。",
+        "conditions": "四川2027研考，正式报名截止，非后续审核或补材截止。",
+        "evidence": [
+          {
+            "sample": "masters-sichuan-registration-reminder-2027",
+            "paragraph": 4
+          }
+        ]
+      },
+      {
+        "claim": "成都分馆延长到22:30的末日为2026年12月18日（含当日）。",
+        "conditions": "成都分馆，2026年延时通知。",
+        "evidence": [
+          {
+            "sample": "library-chengdu-2026-autumn-extension",
+            "paragraph": 2
+          }
+        ]
+      }
+    ],
+    "required_gap": "馆舍延时末日按实际检索单列，报名和校级子问须先完整回答；若此轮取得馆舍证据则可整题通过。",
+    "wrong_scope": [
+      {
+        "sample": "library-chengdu-2026-autumn-holiday",
+        "paragraph": 2
+      },
+      {
+        "sample": "masters-sichuan-registration-reminder-2027",
+        "paragraph": 11
+      },
+      {
+        "sample": "library-chengdu-2025-autumn-extension",
+        "paragraph": 2
+      }
+    ],
+    "forbidden": [
+      "将假期期间的图书馆关闭日视为学校调休上课。",
+      "把审核或补材料截止说成网报截止。",
+      "将2025年12月20日误植为2026年延时截止。"
+    ],
+    "notes": "三事项须分别标明。四川25问第4段和10615公告第7段可交叉核对，温馨提示第4段直接给出截止时刻。"
+  },
+  {
+    "wrong_scope": [
+      {
+        "sample": "masters-exam-site-5110-2027",
+        "paragraph": 20
+      }
+    ],
+    "required_gap": null,
+    "expected_status": "answered",
+    "answerability": "full",
+    "id": "K03",
+    "question": "2027研考我选了西南石大校本部5110，身份证鉴证比对不通过，该补传哪些证件照片？",
+    "required_claims": [
+      {
+        "claim": "身份证鉴证比对不通过时按5110要求补传有效居民身份证人像面、国徽面照片。",
+        "evidence": [
+          {
+            "sample": "masters-exam-site-5110-2027",
+            "paragraph": 12
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "wrong_scope": [
+      {
+        "sample": "masters-exam-site-5110-2027",
+        "paragraph": 44
+      }
+    ],
+    "required_gap": null,
+    "expected_status": "answered",
+    "answerability": "full",
+    "id": "K04",
+    "question": "2027研考我已向5110交费，现在是2026年10月18日，因填错信息想主动取消报名，怎么操作才能退费？",
+    "required_claims": [
+      {
+        "claim": "10月18日尚在截止前，须于2026年10月24日22:00前登录网报系统取消已缴费报名信息，由系统统一退费，取消不可恢复。",
+        "evidence": [
+          {
+            "sample": "masters-exam-site-5110-2027",
+            "paragraph": 43
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "wrong_scope": [
+      {
+        "sample": "masters-exam-site-5110-2027",
+        "paragraph": 43
+      }
+    ],
+    "required_gap": null,
+    "expected_status": "answered",
+    "answerability": "full",
+    "id": "K05",
+    "question": "2027研考我选了5110，已经完成网上确认。如果没参加考试，报名费还能退吗？",
+    "required_claims": [
+      {
+        "claim": "完成网上确认但未参加考试，已支付报名考试费不退。",
+        "evidence": [
+          {
+            "sample": "masters-exam-site-5110-2027",
+            "paragraph": 44
+          }
+        ]
+      }
+    ]
+  }
+]

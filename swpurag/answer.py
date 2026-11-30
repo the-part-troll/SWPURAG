@@ -15,6 +15,7 @@ from .exam_scope import exam_candidates, exam_step_sentences
 from .library_scope import regular_hours_question, search_library, split_library_return_question
 from .retrieval import explicit_subquestions, search_admission_question
 from .review_scope import review_candidates, review_question, status_quote
+from .registration_answer import complete_registration_actions
 from .topics import interleave_hits, topic_questions
 
 
@@ -830,7 +831,20 @@ def answer_question(store, question, method="natural", limit=5):
         elif scope.get("law_qualification") and relevant:
             result = _answer_law_qualification(text, scope, relevant)
         else:
-            result = synthesize(text, relevant, subquestions=explicit_subquestions(text))
+            prompt = SYSTEM_PROMPT
+            if scope.get('registration_tasks'):
+                prompt += ('\n按每个报名事项分别回答，明确相应材料、提交方式、适用条件与后续动作。'
+                           '学历学籍校验和身份证鉴证是不同事项，不能互相替代。'
+                           '照片的采集方式和背景要求分别引用支持它们的原文。'
+                           '原文的选点限制之后若给出了应选择的报考点，也须明确写入答复正文，不能只留在摘录里。'
+                           '问取消退费时，结合题设办理日期核对截止，写清取消已缴费报名信息和系统统一退费。'
+                           '正式报名截止须写明公历日期与钟点，不以总天数或预报名时段代替。')
+            result = synthesize(text, relevant, prompt, subquestions=explicit_subquestions(text),
+                                query_scope=scope if scope.get('registration_tasks') else None)
+            if scope.get('registration_tasks'):
+                complete_registration_actions(text, result, relevant, scope['registration_tasks'])
+                if result['status'] != 'unavailable':
+                    result.update(validate_answer(result, relevant))
         parts[topic] = result
     if len(parts) == 1:
         topic, result = next(iter(parts.items()))

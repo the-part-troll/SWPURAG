@@ -1,0 +1,12 @@
+{
+  "records": 110,
+  "necessary_complete": 80,
+  "necessary_scored": 81,
+  "new_required_misses": [],
+  "wrong_scope_hits": 0,
+  "changed_evidence": [
+    "N01",
+    "N05"
+  ],
+  "previous_reference": "reports\\library-clarification-regression-110-scored.jsonl"
+}

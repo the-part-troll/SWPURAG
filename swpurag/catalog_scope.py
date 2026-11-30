@@ -2,7 +2,7 @@
 
 import re
 
-from .admission_paragraphs import admission_process_only, applicable_admission_paragraphs
+from .admission_paragraphs import REGISTRATION_PARAGRAPHS, admission_process_only, applicable_admission_paragraphs
 from .exam_scope import exam_candidates, exam_question
 from .law_scope import law_program_codes, law_qualification, law_qualification_rows
 from .retrieval import (
@@ -369,6 +369,10 @@ def _search_catalog(store, question, limit, admission_year, rows, *, ranker, tra
                                      ranker=ranker, trace=trace)
     scope = {"study_modes": list(modes), "colleges": colleges, "program_codes": codes,
              "compare_modes": compare_modes, "special_exam": special_exam}
+    tasks = [purpose for purpose, group in paragraph_groups.items()
+             if purpose in REGISTRATION_PARAGRAPHS and group]
+    if tasks:
+        scope['registration_tasks'] = tasks
     if clarify:
         scope["clarification"] = "请补充您的" + "、".join(clarify) + "，以便核对对应的目录记录。"
     return hits, scope

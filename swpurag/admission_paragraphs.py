@@ -45,6 +45,35 @@ _FAQ_PARAGRAPHS = {
 _FULL_SITE_RULE = re.compile(r"应届本科毕业生.*教学点所在地.*其他考生.*工作或户籍所在地.*招生单位有特殊要求")
 _JUNIOR_COLLEGE_RULE = re.compile(r"国家承认的高职\(专科\)毕业学历.*满2年.*毕业后到录取当年入学前.*同等学力身份报考")
 
+# 用正文用途定位条款，段落序号只用于验收，不作为生产规则。
+REGISTRATION_PARAGRAPHS = {
+    'credential_report': ('exam_site', re.compile(r'学历\(学籍\)网上校验未通过.*上传学信网学历')),
+    'credential_change': ('exam_site', re.compile(r'因姓名、身份证号变更导致学历学籍校验失败.*身份信息变更证明')),
+    'identity_check': ('exam_site', re.compile(r'身份证鉴证比对不通过.*人像面、国徽面照片')),
+    'photo_capture': ('provincial_general', re.compile(r'必须通过学信网APP在线拍摄上传', re.I)),
+    'photo_background': ('provincial_general', re.compile(r'背景统一为白色')),
+    'formal_deadline': ('provincial_general', re.compile(r'报名通道将于.*准时关闭.*无法补报')),
+    'site_restriction': ('exam_site', re.compile(r'我报考点不接收招生单位要求使用画板类.*选择所报招生单位的报考点')),
+    'cancel_refund': ('exam_site', re.compile(r'报名截止时间.*取消已缴费的报名信息.*统一进行退费处理')),
+}
+
+
+def registration_purposes(question, exam_site):
+    identity = bool(re.search(r'身份证.{0,8}(?:鉴证|比对|人像|国徽)|非居民身份证', question))
+    credential = bool(re.search(r'学历|学籍', question) and re.search(r'校验|验证', question))
+    photo = bool(re.search(r'蓝底|白底|报名照片|本人照片|学信网APP|拍摄|照相馆', question, re.I)
+                 or re.search(r'照片|证件照', question) and not identity)
+    return {
+        'credential_report': exam_site and credential,
+        'credential_change': exam_site and credential and bool(re.search(r'改.{0,3}名|姓名|名字|曾用名', question)),
+        'identity_check': exam_site and identity,
+        'photo_capture': photo,
+        'photo_background': photo,
+        'formal_deadline': bool('正式报名' in question and re.search(r'截止|关闭|几点关|哪天.{0,5}关|结束', question)),
+        'site_restriction': exam_site and bool(re.search(r'画板|非常规考试用纸|超过三小时', question)),
+        'cancel_refund': exam_site and bool(re.search(r'取消|撤单|撤销|放弃', question) and re.search(r'退费|退钱|退报名费|退吗', question)),
+    }
+
 
 def admission_process_purposes(question):
     """Identify the requested exam step without treating all exam mentions as dates."""
@@ -89,9 +118,20 @@ def applicable_admission_paragraphs(rows, question, *, own_unit, exam_site):
     candidates = []
     priority = {purpose: [] for purpose in process_purposes}
     priority.update({"site_branches": [], "fresh_site": [], "self_study_site": [], "junior_college": []})
+    registration = registration_purposes(question, exam_site)
+    priority.update({purpose: [] for purpose, requested in registration.items() if requested})
     for row in rows:
         role = row.get("role")
         body = re.sub(r"\s+", "", row["text"]).replace("（", "(").replace("）", ")")
+        purpose = next((name for name, (source_role, pattern) in REGISTRATION_PARAGRAPHS.items()
+                        if role == source_role and pattern.search(body)), None)
+        if purpose == 'identity_check' and not registration[purpose]:
+            continue
+        if registration['identity_check'] and not registration['credential_report'] and purpose in (
+                'credential_report', 'credential_change'):
+            continue
+        if purpose and registration[purpose]:
+            priority[purpose].append(row)
         processes = [purpose for purpose in process_purposes if role == "admission_unit"
                      and "招生章程" in row["title"] and _PROCESS_PARAGRAPHS[purpose].search(body)]
         if process_only and not processes:
