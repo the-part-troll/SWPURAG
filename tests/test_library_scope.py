@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from swpurag.answer import AnswerError, answer_question, validate_answer
+from swpurag.answer import AnswerError, answer_library, answer_question, validate_answer
 from swpurag.ingest import import_capture
 from swpurag.library_scope import search_library
 from swpurag.store import Store
@@ -77,6 +77,44 @@ class LibraryScopeTest(unittest.TestCase):
         self.assertEqual(set(scope['reader_groups']), {'undergraduate', 'graduate'})
         self.assertIsNone(scope['clarification'])
         self.assertNotIn('loan_dates', scope)
+
+    def test_hours_clarification_collects_missing_conditions_and_preserves_clock(self):
+        for question, location, day in (
+            ('我下班到学校图书馆大概要晚上十点二十，还能进去吗？我两个校区都有可能去，哪天去也还没定。', True, True),
+            ('成都总馆22:20还能进去吗？哪天还没定。', False, True),
+            ('2026年12月18日22:20去成都图书馆，还没决定去总馆还是分馆，能进去吗？', True, False),
+        ):
+            with self.subTest(question=question):
+                hits, scope = self.search(question)
+                self.assertFalse(hits)
+                self.assertIn('22:20', scope['clarification'])
+                self.assertEqual(any(word in scope['clarification'] for word in ('总馆', '校区')), location)
+                self.assertEqual('哪一天' in scope['clarification'], day)
+
+    def test_one_uncertain_reader_differs_from_rule_comparison(self):
+        hits, scope = self.search('成都图书馆普通图书已续过一次，我不确定我是本科生还是研究生，还能再续吗？')
+        self.assertFalse(hits)
+        self.assertTrue(scope['reader_identity_uncertain'])
+        self.assertIn('本人', scope['reader_clarification'])
+        hits, scope = self.search('比较成都图书馆本科生和研究生的续借规则，各可续几次、多久？')
+        self.assertEqual({row['locator']['paragraph'] for row in hits}, {2, 5})
+        self.assertNotIn('reader_identity_uncertain', scope)
+
+    def test_hours_gap_reader_question_and_known_loan_answer_are_all_preserved(self):
+        question = '2026年6月20日成都总馆几点开门？我和室友都续借过一次，我是本科生，我们还能再续吗？'
+        hits, scope = search_library(self.store, question, holiday_periods=[('2026-06-19', '2026-06-21')])
+        evidence = [dict(row, id=i) for i, row in enumerate(hits, 1)]
+        loan = next(row for row in evidence if row['locator']['paragraph'] == 2
+                    and row['locator'].get('library_scope', {}).get('loan_aspect') == 'renewal_rule')
+        response = dict(status='answered', claims=[dict(text='本科生已续过一次，不能再续。',
+                        citations=[dict(id=loan['id'], quote='可续借1次')])], follow_up='')
+        with patch('swpurag.answer.request_model', return_value=('mock', response)):
+            answer = answer_library(question, scope, evidence)
+        self.assertEqual(answer['status'], 'insufficient')
+        self.assertEqual(len(answer['claims']), 1)
+        self.assertIn('2026-06-20', answer['follow_up'])
+        self.assertIn('开放公告', answer['follow_up'])
+        self.assertIn('另一位', answer['follow_up'])
 
     def test_unknown_second_reader_keeps_the_known_readers_evidence(self):
         hits, scope = self.search('成都图书馆我是本科生，室友身份还没说，我们各续过一次还能再续吗？')

@@ -23,6 +23,10 @@ _HOURS = re.compile(r"开馆|关馆|闭馆|关门|开放|开门|开到|自习|�
                     r"读到\s*(?=\d|[一二三四五六七八九十两]+点|几点|多晚)")
 _CLOCK_QUESTION = re.compile(r"几点|多早|最晚|什么时间|何时|时间|时段|营业多久|(?:上午|下午|晚上)\s*\d")
 _CLOCK_VALUE = re.compile(r"(?<!\d)(?:[01]?\d|2[0-3]):[0-5]\d(?!\d)")
+_SPOKEN_CLOCK = re.compile(r'(上午|下午|晚上|晚间|夜里)?\s*([零一二三四五六七八九十两\d]{1,3})点(?:([零一二三四五六七八九十\d]{1,3})分?)?')
+_UNCERTAIN_READER = re.compile(r'(?:不确定|不知道|不清楚|分不清)[^。？！?]{0,6}(?:我|自己|本人)[^。？！?]{0,24}(?:还是|或)')
+_RULE_COMPARISON = re.compile(r'比较|对比|两类.{0,8}规则')
+_UNDECIDED_BUILDING = re.compile(r'(?:还?没(?:有)?(?:决定|选定)|不确定)[^。？！?]{0,12}(?:总馆|分馆|一期|二期)')
 _MACHINE = re.compile(r"(?:(?:自动|自助)(?:借还|还书|借书)(?:机|仪)?|(?:借还|还书|借书)(?:机|仪))"
                       r"\s*(?:借还|还书|借书|办理归还|归还)?")
 _MACHINE_PERIOD = re.compile(r"延时开放(?:的)?(?:时段|时间|期间|之后|后)|开馆期间|闭馆之前|闭馆前")
@@ -163,6 +167,32 @@ def _comparison_dates(question, today):
     except ValueError:
         return []
     return list(dict.fromkeys(dates)) if len(set(dates)) > 1 else []
+
+
+def _arrival_clock(question):
+    clocks = set(_CLOCK_VALUE.findall(question))
+    if len(clocks) == 1:
+        return clocks.pop()
+    matches = list(_SPOKEN_CLOCK.finditer(question))
+    if clocks or len(matches) != 1:
+        return None
+    match = matches[0]
+    digits = dict(zip('零一二三四五六七八九两', (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 2)))
+
+    def number(text):
+        if text.isdigit():
+            return int(text)
+        if '十' in text:
+            tens, units = text.split('十', 1)
+            return digits.get(tens, 1) * 10 + digits.get(units, 0)
+        return digits.get(text, -1)
+
+    hour, minute = number(match[2]), number(match[3] or '零')
+    if match[1] in ('下午', '晚上', '晚间', '夜里') and 1 <= hour < 12:
+        hour += 12
+    elif match[1] in ('晚上', '晚间', '夜里') and hour == 12:
+        hour = 0
+    return f'{hour:02}:{minute:02}' if 0 <= hour < 24 and 0 <= minute < 60 else None
 
 
 def regular_hours_question(question):
@@ -463,6 +493,10 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
     reader_text = _NETWORK_ONLY.sub("", question) if electronic_access and loan_question else question
     reader = [] if electronic_access and not loan_question else [
         name for name, pattern in _READER.items() if re.search(pattern, reader_text)]
+    uncertain_reader = (len(reader) > 1 and bool(_UNCERTAIN_READER.search(reader_text))
+                        and not _RULE_COMPARISON.search(reader_text))
+    if uncertain_reader:
+        reader = []
     scope = {
         "topic": "library", "campus": _CHENGDU if "成都" in question or buildings else None,
         "building": "、".join(buildings) or None, "date": day, "date_source": date_source,
@@ -471,6 +505,9 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
     }
     if len(reader) > 1:
         scope['reader_groups'] = reader
+    if uncertain_reader:
+        scope['reader_clarification'] = '请确认您本人适用的读者类别，是本科生还是研究生？'
+        scope['reader_identity_uncertain'] = True
     if (loan_question and len(reader) == 1 and re.search(r'我们|两人|俩|各', question)
             and re.search(r'室友|同学|朋友|另一个人|另一人', question)):
         # 已知读者的规则继续取证，另一位身份缺失只影响其个人结论。
@@ -495,24 +532,31 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
 
     rows = [(row, _scope(row)) for row in store.current_chunks(topic="library")]
     rows = [(row, sc) for row, sc in rows if sc["campus"] == _CHENGDU]
-    if (hours or collection) and not buildings:
-        if scope["campus"]:
-            scope["clarification"] = "请问要查询成都一期总馆，还是二期分馆？"
-        else:
-            scope["clarification"] = "请问要查询哪个校区、哪个馆舍？成都校区有一期总馆和二期分馆。"
-        return [], scope
+    location_missing = ((hours or collection) and
+                        (not buildings or bool(_UNDECIDED_BUILDING.search(question))))
     comparison = _comparison_dates(question, today) if date_error and services == ["hours"] else []
+    needs_date = hours and not (day or comparison) and date_source != 'regular' and any(
+        sc['service'] == 'hours' and sc['notice_kind'] == 'temporary'
+        and (not buildings or any(_covers(sc, name) for name in buildings)) for _, sc in rows)
+    questions = []
+    if location_missing:
+        if scope["campus"]:
+            questions.append("请问要查询成都一期总馆，还是二期分馆？")
+        else:
+            questions.append("请问要查询哪个校区、哪个馆舍？成都校区有一期总馆和二期分馆。")
+    if hours and date_error and not comparison:
+        questions.append(date_error)
+    elif needs_date:
+        questions.append("请问想查询哪一天，还是只想了解常规开放时间？")
+    if questions:
+        # 一次列出全部缺失条件，并回显用户给出的钟点，不要求重复提供。
+        clock = _arrival_clock(question)
+        if clock:
+            scope['arrival_time'] = clock
+        scope['clarification'] = (f'已记录到馆时间为{clock}。' if clock else '') + ' '.join(questions)
+        return [], scope
     if comparison:
         scope.update(dates=comparison, hours_by_date={})
-    elif date_error and hours:
-        scope["clarification"] = date_error
-        return [], scope
-    if hours and not (day or comparison) and date_source != "regular" and any(
-        sc["service"] == "hours" and sc["notice_kind"] == "temporary"
-        and any(_covers(sc, name) for name in buildings) for _, sc in rows
-    ):
-        scope["clarification"] = "请问想查询哪一天，还是只想了解常规开放时间？"
-        return [], scope
 
     groups = []
     if authentication_methods:
@@ -632,6 +676,8 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
                           and sc["service"] == "loans"
                           and (not buildings or any(_covers(sc, name) for name in buildings))]
             if aspect == "renewal_rule" and not reader:
+                if uncertain_reader:
+                    continue
                 scope["clarification"] = "请问读者属于哪一类，例如本科生、研究生或校外读者？"
                 continue
             if aspect == 'renewal_rule':

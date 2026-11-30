@@ -570,6 +570,10 @@ def answer_library(question, scope, evidence):
     if scope.get("date_notice_required"):
         prompt += "\n只把常规表的钟点作为参考，不引用通用节假日规则判断这个日期开馆或闭馆。"
     gaps = " ".join(scope.get("unsupported") or [])
+    if scope.get('reader_clarification') and not evidence:
+        return {'status': 'insufficient' if gaps else 'clarify', 'claims': [],
+                'follow_up': ' '.join(filter(None, (gaps, scope['reader_clarification']))),
+                'answer_origin': 'scope_check'}
     if gaps and not evidence:
         return {"status": "insufficient", "claims": [], "follow_up": gaps, "answer_origin": "scope_check"}
     all_fallback = fallback_buildings == set((scope.get("building") or "").split("、"))
@@ -591,7 +595,10 @@ def answer_library(question, scope, evidence):
                  or (date_gap and result["status"] != "unavailable")):
         result.update(status="insufficient", follow_up=gaps)
     if scope.get('reader_clarification') and result['status'] != 'unavailable':
-        result.update(status='clarify', follow_up=scope['reader_clarification'])
+        # 缺口和身份追问各保留自己的含义；已有原文结论不因另一事项待澄清而丢失。
+        follow_up = ' '.join(dict.fromkeys(filter(None, (result.get('follow_up'), gaps,
+                                                        scope['reader_clarification']))))
+        result.update(status='insufficient' if gaps else 'clarify', follow_up=follow_up)
     return result
 
 
