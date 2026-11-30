@@ -24,7 +24,7 @@ _CLOCK_VALUE = re.compile(r"(?<!\d)(?:[01]?\d|2[0-3]):[0-5]\d(?!\d)")
 _MACHINE = re.compile(r"(?:(?:自动|自助)(?:借还|还书|借书)(?:机|仪)?|(?:借还|还书|借书)(?:机|仪))"
                       r"\s*(?:借还|还书|借书|办理归还|归还)?")
 _MACHINE_PERIOD = re.compile(r"延时开放(?:的)?(?:时段|时间|期间|之后|后)|开馆期间|闭馆之前|闭馆前")
-_LOANS = re.compile(r"借阅|借书|借的书|还书|续借|续期|续(?:上)?一下|能续|可续|借期|归还|借还|借几本|借多少本|外借|超期")
+_LOANS = re.compile(r"借阅|借书|借的书|还书|续借|续期|续(?:上)?一下|续过|再续|各续|能续|可续|借期|归还|借还|借几本|借多少本|外借|超期")
 _ELECTRONIC_RESOURCE = re.compile(r"电子资源|数据库|知网|cnki|万方|web of science")
 _NETWORK_ACCESS = re.compile(r"校外|在家|家里|认证|vpn|carsi|登录|登陆|想登|账号|账户")
 _PERSONAL_RESOURCE = re.compile(r"账号|账户|知网|cnki|万方|web of science|(?:指定|具体|这个|该)数据库")
@@ -32,6 +32,9 @@ _LOGIN_QUESTION = re.compile(r"能否|是否|可不可以|可以.{0,12}吗|能.{
 _AUTH_METHODS = re.compile(r"(?:哪[些几种]|几种|怎么|如何|怎样|什么).{0,12}(?:认证|办法|方式|途径)|"
                            r"(?:认证|身份验证).{0,12}(?:怎么|几种|哪些)")
 _NETWORK_ONLY = re.compile(r"校外(?:访问|网络?|用|登录)|在校外")
+_DOCUMENT_DELIVERY = re.compile(r"文献传递|(?:找不到|找不着|拿不到|没有|缺少|缺)[^。？！?]{0,12}全文")
+_NOT_OVERDUE = re.compile(r"(?:还|尚)?(?:没(?:有)?|未)超期")
+_VISIT_RETURN = re.compile(r"(?:去|到)(?:成都)?(?:一期|二期|总馆|分馆|图书馆)+(?:图书馆)?还书")
 _COPY_CHECKOUT_AMBIGUOUS = re.compile(r"记不清|不确定|不知道|忘了|还是")
 _COLLECTION_OBJECT = re.compile(r"馆藏|索书号|书库|阅览[区室]|类.{0,6}书|(?<![a-z0-9])[a-z]{1,2}(?![a-z0-9])")
 _COLLECTION_LOCATION = re.compile(r"(?:哪(?:一|几)?|第?几)(?:层|楼)|楼层|哪(?:个|间)(?:阅览区|书库)|"
@@ -372,6 +375,7 @@ def _collection_groups(data_dir, rows, building, question, codes):
 
 
 def _loan_aspects(question):
+    question = _NOT_OVERDUE.sub('', question)
     aspects = []
     if _RETURN_CONTEXT.search(question) and _HOLIDAY_RETURN.search(question):
         aspects.append("holiday_return")
@@ -424,6 +428,10 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
     loan_text = _COLLECTION_LOCATION.sub("", _COLLECTION_ACCESS.sub("", question)) if collection else question
     # 自助借还设备的可用时间与读者借期、续借次数分别取证。
     loan_text = _MACHINE.sub("", loan_text)
+    if _HOURS.search(question):
+        # 到馆还书是目的时，只查询开放安排；独立的续借或延期问题仍留在句中。
+        loan_text = _VISIT_RETURN.sub('', loan_text)
+    loan_text = _NOT_OVERDUE.sub('', loan_text)
     holiday_return = bool(_RETURN_CONTEXT.search(loan_text) and _HOLIDAY_RETURN.search(loan_text))
     copy_checkout = "外借复印" in loan_text or "拿出去复印" in loan_text
     copy_ambiguous = copy_checkout and "普通借阅" in loan_text and _COPY_CHECKOUT_AMBIGUOUS.search(loan_text)
@@ -431,6 +439,7 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
     electronic_access = bool(_ELECTRONIC_RESOURCE.search(question) and _NETWORK_ACCESS.search(question))
     personal_access = electronic_access and _PERSONAL_RESOURCE.search(question) and _LOGIN_QUESTION.search(question)
     authentication_methods = electronic_access and (not personal_access or bool(_AUTH_METHODS.search(question)))
+    document_delivery = bool(_DOCUMENT_DELIVERY.search(question))
     realtime = bool(_REALTIME.search(question))
     # 还书问句中的「几点」本身不表示询问开放时间。
     hours_text = re.sub(r"阅览[区室]", "", question) if collection else question
@@ -444,6 +453,8 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
     services += (["collections"] if collection else []) + (["loans"] if loan_question else [])
     if electronic_access:
         services.append("electronic_access")
+    if document_delivery:
+        services.append('document_delivery')
     # 校外联网不说明持证身份。只有兼问普通借阅时才另查读者身份表述。
     reader_text = _NETWORK_ONLY.sub("", question) if electronic_access and loan_question else question
     reader = [] if electronic_access and not loan_question else [
@@ -454,6 +465,12 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
         "services": services, "reader_group": reader[0] if len(reader) == 1 else None,
         "notice_kind": None, "clarification": None, "unsupported": [],
     }
+    if len(reader) > 1:
+        scope['reader_groups'] = reader
+    if (loan_question and len(reader) == 1 and re.search(r'我们|两人|俩|各', question)
+            and re.search(r'室友|同学|朋友|另一个人|另一人', question)):
+        # 已知读者的规则继续取证，另一位身份缺失只影响其个人结论。
+        scope['reader_clarification'] = '请补充另一位读者的类别，例如本科生、研究生或校外读者。'
     gaps = scope["unsupported"]
     if re.search(r"南充|南校区", question):
         scope.update(campus="南充校区", building="南充分馆" if "馆" in question else None)
@@ -501,6 +518,14 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
                                           trace=trace, topic="library", stage="electronic_access", fallback=True))
         else:
             gaps.append("现有资料缺少成都校区图书馆校外访问电子资源的认证说明。")
+    if document_delivery:
+        applicable = [row for row, _ in rows if '图书馆利用指南' in row['page_type']
+                      and all(word in row['text'] for word in ('文献传递', '全文', '提交', '下载'))]
+        if applicable:
+            groups.append(rank_candidates(store, question, 1, rows=applicable, ranker=ranker,
+                                          trace=trace, topic='library', stage='document_delivery', fallback=True))
+        else:
+            gaps.append('现有资料缺少文献传递的公开办理流程。')
     hour_targets = [(target, building) for target in comparison or [day] for building in buildings] if hours else ()
     comparison_context = []
     notice_kinds = set()
@@ -602,8 +627,17 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
             applicable = [(row, sc) for row, sc in rows if sc.get("loan_aspect") == aspect
                           and sc["service"] == "loans"
                           and (not buildings or any(_covers(sc, name) for name in buildings))]
-            if aspect == "renewal_rule" and len(reader) != 1:
+            if aspect == "renewal_rule" and not reader:
                 scope["clarification"] = "请问读者属于哪一类，例如本科生、研究生或校外读者？"
+                continue
+            if aspect == 'renewal_rule':
+                # 两位读者各取自己的规则，避免一个身份的名额占满共享预算。
+                for group in reader:
+                    policy = [row for row, sc in applicable if sc['notice_kind'] == 'policy'
+                              and sc.get('reader_group') in (None, group)]
+                    groups.append(rank_candidates(store, question, 1, rows=policy, ranker=ranker,
+                                                  trace=trace, topic='library',
+                                                  stage='loan:renewal_rule:' + group, fallback=True))
                 continue
             service_day = day
             return_policies = {}

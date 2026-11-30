@@ -61,6 +61,7 @@ PDF 专业目录每条证据对应表格中的具体方向行。专业代码、�
 同一匹配行，或逐行列明差异并分别引用。核对目录标题和适用对象；一种学习方式或招生类别
 的目录不能证明另一类的考试安排或是否招生。以目录证明科目和方向，以章程证明报考条件，
 需要两类事实时分别引用。回答科目时从该行逐字摘录支持结论的考试科目代码和名称，不能只引用专业或方向名。
+回答加试时从对应行的备注单元格摘录加试科目原文，方向名称仅用于定位。
 区分拟招生人数和实际计划。正文的空字段不能用于推断缺失信息。"""
 
 LAW_QUALIFICATION_PROMPT = """
@@ -401,6 +402,8 @@ def synthesize(question, evidence, system_prompt=SYSTEM_PROMPT, subquestions=(),
         system_prompt += PDF_PROMPT
     try:
         model, candidate = request_model(question, context, system_prompt, subquestions, query_scope)
+        if contains_pdf:
+            _complete_catalog_quotes(candidate, evidence)
         if query_scope and "collections" in query_scope.get("services", ()):
             _complete_collection_quotes(candidate, evidence)
         answer = (validate_parts(candidate, evidence, subquestions) if subquestions
@@ -440,6 +443,34 @@ def _complete_collection_quotes(candidate, evidence):
                 short = normalize_quote(quote)
                 if 2 <= len(short) < 4 and short in normalize_quote(original):
                     citation["quote"] = original
+
+
+def _complete_catalog_quotes(candidate, evidence):
+    # 仅当结论含同一行第四门的完整代码与名称时，补上被方向摘录遗漏的科目原文。
+    # 未知引文编号、科目不符或其他摘录仍交给原有校验处理。
+    rows = {row['id']: row for row in evidence if row.get('locator', {}).get('kind') == 'pdf'}
+    claims = candidate.get('claims', []) if isinstance(candidate, dict) else []
+    if not isinstance(claims, list):
+        return
+    for claim in claims:
+        if not isinstance(claim, dict) or not re.search(r'第四门|第四科|第4门', str(claim.get('text', ''))):
+            continue
+        citations = claim.get('citations', [])
+        if not isinstance(citations, list):
+            continue
+        for citation in citations:
+            if not isinstance(citation, dict) or type(citation.get('id')) is not int:
+                continue
+            row = rows.get(citation.get('id'))
+            if row is None or not isinstance(citation.get('quote'), str):
+                continue
+            cells = row['locator'].get('cells', {})
+            direction = cells.get('direction', {}).get('text', '')
+            match = re.search(r'④([^①②③④]+)', cells.get('subjects', {}).get('text', ''))
+            quote = normalize_quote(citation['quote'])
+            if (match and quote and quote in normalize_quote('研究方向：' + direction)
+                    and normalize_quote(match[1]) in normalize_quote(claim['text'])):
+                citation['quote'] = match[0].strip()
 
 
 def library_return_policy(policy, evidence):
@@ -487,6 +518,13 @@ def answer_library(question, scope, evidence):
         prompt += ("\n按读者指南引用校外访问电子资源功能和原文列出的全部认证方式。"
                    "用校外网络属于网络条件。个人账号权限和指定数据库能否登录另行说明缺口，"
                    "不要要求先提供读者身份或馆舍，也不要保证可以登录。")
+    if 'document_delivery' in services:
+        prompt += ('\n另行回答文献传递事项，按指南原文说明入口、填写文献信息、提交请求和处理后下载。'
+                   '仅说明馆方公布的流程，不保证全文必能取得或何时提供。')
+    if scope.get('reader_groups') or scope.get('reader_clarification'):
+        prompt += ('\n分别回答每名已知身份读者的续借规则和题设已使用次数后的剩余次数。'
+                   '没有过期是书的状态，不能据此应用假期延期。未知身份的那位由系统另行追问，'
+                   '保留已知身份的有据回答，不把两人的权限混用。')
     if "devices" in services and scope.get("unsupported"):
         prompt += ("\n同时问能否在馆内阅读和能否使用设备时，逐项作答。"
                    "有延时证据时，请先给出适用于当日的馆舍截止时间和原文引文，"
@@ -552,6 +590,8 @@ def answer_library(question, scope, evidence):
                  or (result["status"] == "insufficient" and services & {"electronic_access", "devices"})
                  or (date_gap and result["status"] != "unavailable")):
         result.update(status="insufficient", follow_up=gaps)
+    if scope.get('reader_clarification') and result['status'] != 'unavailable':
+        result.update(status='clarify', follow_up=scope['reader_clarification'])
     return result
 
 

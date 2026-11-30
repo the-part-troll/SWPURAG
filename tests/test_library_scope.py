@@ -69,6 +69,32 @@ class LibraryScopeTest(unittest.TestCase):
         self.assertTrue(any("进行续借操作" in hit["text"] for hit in hits))
         self.assertFalse(any("可续借1次" in hit["text"] for hit in hits))
 
+    def test_two_readers_and_not_overdue_do_not_select_a_holiday_extension(self):
+        question = ('成都校区图书馆我是本科生，室友是研究生。我们各续过一次，'
+                    '还没超期，没有其他限制，还能各续一次吗？')
+        hits, scope = self.search(question)
+        self.assertEqual({hit['locator']['paragraph'] for hit in hits}, {2, 5})
+        self.assertEqual(set(scope['reader_groups']), {'undergraduate', 'graduate'})
+        self.assertIsNone(scope['clarification'])
+        self.assertNotIn('loan_dates', scope)
+
+    def test_unknown_second_reader_keeps_the_known_readers_evidence(self):
+        hits, scope = self.search('成都图书馆我是本科生，室友身份还没说，我们各续过一次还能再续吗？')
+        self.assertEqual([hit['locator']['paragraph'] for hit in hits], [2])
+        self.assertIn('另一位', scope['reader_clarification'])
+        self.assertIsNone(scope['clarification'])
+
+    def test_document_delivery_and_authentication_each_keep_a_slot(self):
+        hits, scope = self.search('成都图书馆数据库在校外如何认证？进去仍拿不到全文怎么办？')
+        self.assertEqual([hit['locator']['paragraph'] for hit in hits], [23, 28])
+        self.assertEqual(scope['services'], ['electronic_access', 'document_delivery'])
+
+    def test_return_visit_background_does_not_request_reader_permissions(self):
+        hits, scope = self.search('2026年4月5日下午去成都总馆还书，有针对清明的开放公告吗？')
+        self.assertEqual(scope['services'], ['hours'])
+        self.assertIsNone(scope['clarification'])
+        self.assertNotIn('loan_dates', scope)
+
     def test_off_campus_authentication_does_not_assume_a_reader_group_or_account_access(self):
         question = "成都校区图书馆的知网，我在校外用自己的账号能登录吗？有哪些认证方式？"
         hits, scope = self.search(question)

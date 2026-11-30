@@ -4,11 +4,24 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from swpurag.answer import AnswerError, answer_question, validate_answer, validate_parts
+from swpurag.answer import AnswerError, _complete_catalog_quotes, answer_question, validate_answer, validate_parts
 from swpurag.topics import topic_questions
 
 
 class AnswerTest(unittest.TestCase):
+    def test_directory_quote_completion_requires_the_same_rows_actual_subject(self):
+        evidence = [{'id': 1, 'locator': {'kind': 'pdf', 'cells': {
+            'direction': {'text': '03(非全日制)人工环境工程'},
+            'subjects': {'text': '①101政治\n②204英语\n③302数学\n④831工程力学'},
+        }}}]
+        for subject, expected in [('831工程力学', '④831工程力学'),
+                                  ('819环境综合', '研究方向：03(非全日制)人工环境工程')]:
+            quote = '研究方向：03(非全日制)人工环境工程'
+            answer = {'claims': [{'text': '初试第四门为' + subject,
+                                  'citations': [{'id': 1, 'quote': quote}]}]}
+            _complete_catalog_quotes(answer, evidence)
+            self.assertEqual(answer['claims'][0]['citations'][0]['quote'], expected)
+
     def test_ambiguous_return_policy_preserves_both_quotes_without_synthesis(self):
         quotes = ["范围含当日的部分可以延期。", "含当日之前已经到期的未归还图书继续计算。"]
         hit = {"chunk_id": 7, "id": 1, "evidence_topic": "library", "text": "".join(quotes)}
