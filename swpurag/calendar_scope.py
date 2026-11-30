@@ -58,6 +58,10 @@ def search_calendar(store, question, limit, *, ranker=None, trace=None, today=No
         return [], scope
     scope.update(year=next(iter(years)) if len(years) == 1 else None,
                  date=dates[0] if len(dates) == 1 else None, date_source=source)
+    if not dates and re.search(r'那天|当天|同一天|当日|同日', query):
+        # 上游只传递唯一日期。仍留有指代时，不从假期名称推断是哪一天。
+        scope['clarification'] = '请明确校级安排子问中的“那天”指哪一个公历日期。'
+        return [], scope
     if len(dates) > 1:
         scope["dates"] = dates
     if len(years) > 1:
@@ -86,7 +90,7 @@ def search_calendar(store, question, limit, *, ranker=None, trace=None, today=No
     for row in store.current_chunks(topic="school_calendar"):
         period = row["locator"]["calendar_scope"]
         name = period["holiday"]
-        if period["year"] not in years or holidays and name not in holidays:
+        if period["year"] not in years or not dates and holidays and name not in holidays:
             continue
         makeup = period["makeup_dates"]
         if dates:
@@ -96,7 +100,7 @@ def search_calendar(store, question, limit, *, ranker=None, trace=None, today=No
                 named_notice_context.append(row)
                 date_in_notice = date_in_notice or bool(days)
             # 问某日是不是指定假期时，也可以用已知起止判断该日是否在范围外。
-            if holidays and holiday_question and not makeup_only:
+            if len(dates) == 1 and holidays and name in holidays and holiday_question and not makeup_only:
                 days = dates
             if not days:
                 continue

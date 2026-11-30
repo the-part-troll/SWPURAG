@@ -129,6 +129,27 @@ def _pair_comparison(query, targets, colleges):
     return targets
 
 
+def _program_targets(query, identified, codes, colleges):
+    """Bind each program's nearby college and direction before combining evidence."""
+    matches = list(_CODE.finditer(query))
+    targets = []
+    for index, match in enumerate(matches):
+        code = match.group()
+        if code not in codes:
+            continue
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(query)
+        segment = query[match.end():end]
+        # 学院通常写在代码前。仅取本代码前最近出现的学院，不交叉应用整句的学院集合。
+        previous = [(query.rfind(alias, 0, match.start()), college) for college in colleges
+                    for alias in (college,) + _COLLEGE_ALIASES.get(college, ())]
+        position, college = max(previous, default=(-1, None))
+        group = [row for row in identified if row['locator'].get('program_code', '').lower() == code
+                 and (position < 0 or _college(row) == college)]
+        named = [row for row in group if len(_direction(row)) >= 2 and _direction(row) in segment]
+        targets.extend(named or group)
+    return list({row['chunk_id']: row for row in targets}.values())
+
+
 def _refund_rows(rows):
     groups = {scenario: [] for scenario in _REFUND_EVIDENCE}
     for row in rows:
@@ -244,7 +265,8 @@ def _search_catalog(store, question, limit, admission_year, rows, *, ranker, tra
                   (row["locator"].get("program_code", "").lower() in codes if codes
                    else len(_program(row)) >= 2 and _program(row) in query)]
     named = [row for row in identified if len(_direction(row)) >= 2 and _direction(row) in query]
-    targets = named or identified
+    targets = (_program_targets(query, identified, codes, colleges) if len(codes) > 1
+               else named or identified)
     targets = [row for row in targets if (not modes or _mode(row) in modes)
                and (not colleges or _college(row) in colleges)]
     if compare_modes:
@@ -306,7 +328,13 @@ def _search_catalog(store, question, limit, admission_year, rows, *, ranker, tra
                                             ranker=ranker, trace=trace, stage="refund:" + kind,
                                             fallback=True))
     if targets and catalog_lookup and not special_exam:
-        if compare_modes:
+        if len(codes) > 1:
+            # 每个专业独立预留一行，避免共享预算只被某一个专业占据。
+            for code in codes:
+                subset = [row for row in targets if row['locator'].get('program_code', '').lower() == code]
+                reserved.extend(rank_candidates(store, question, 1, admission_year, subset,
+                                                ranker=ranker, trace=trace, stage='reserved_program:' + code))
+        elif compare_modes:
             for mode in modes:
                 subset = [row for row in targets if _mode(row) == mode]
                 reserved.extend(rank_candidates(store, question, 1, admission_year, subset,

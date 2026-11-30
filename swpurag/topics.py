@@ -146,6 +146,17 @@ def _share_calendar_day(questions):
     return questions
 
 
+def _share_admission_calendar_day(questions):
+    school = questions.get('school_calendar', '')
+    admissions = questions.get('admissions', '')
+    if school and admissions and _SAME_DAY.search(school) and not _SHARED_DAY.search(school):
+        # 招生年度并非查询日期。仅继承明确且唯一的月日，多个日期留给用户澄清。
+        anchor = _single_shared_day(admissions)
+        if anchor and not _YEAR_REFERENCE.search(school):
+            questions['school_calendar'] = anchor + ' ' + school
+    return questions
+
+
 def topic_questions(question):
     """Separate explicit cross-topic clauses and retain nearby context."""
     if questions := _joint_visit_questions(question):
@@ -178,7 +189,7 @@ def topic_questions(question):
             last = topic
     if len(groups) > 1:
         questions = {topic: "".join(parts).strip("，,；;。 ") for topic, parts in groups.items()}
-        return _share_calendar_day(questions)
+        return _share_admission_calendar_day(_share_calendar_day(questions))
     topic = next(iter(groups), "admissions")
     # 保留单主题的整句。招生弱词和馆舍同时出现时沿用原有馆舍优先规则。
     if _LIBRARY.search(question):
