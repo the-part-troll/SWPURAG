@@ -601,6 +601,10 @@ def answer_calendar(question, scope, evidence):
         return {"status": "insufficient", "claims": [],
                 "follow_up": gaps or "本轮未找到适用的校级放假与调休通知。", "answer_origin": "scope_check"}
     prompt = SYSTEM_PROMPT.replace("2027 年普通硕士招生", "校级放假与调休", 1) + CALENDAR_PROMPT
+    if scope.get('audiences'):
+        prompt += ('\n按各类人员分别核对通知。兼问多个日期时，对每类人员和每个日期逐项说明是否在其放假或轮休区间内，'
+                   '范围外的日期也须明确答复，不能因该日不在区间内而漏掉；不要把学生与教职工日期互用。'
+                   '报到注册、正式行课和正式上班是不同事项，分别使用对应人员的原文。')
     if scope.get("dates"):
         prompt += ("\n逐一标明用户查询的每个日期在校级通知中的安排。"
                    "落在同一假期内的日期可以合并为一条并明确列出，不给出馆舍安排。")

@@ -1,0 +1,39 @@
+{
+  "after": {
+    "strict_pass": 14,
+    "total": 24,
+    "supported_claims": 23,
+    "total_claims": 36,
+    "formal_citations": 46,
+    "failures": [
+      "P01",
+      "P03",
+      "P04",
+      "P05",
+      "P07",
+      "P10",
+      "P11",
+      "P12",
+      "P21",
+      "P24"
+    ]
+  },
+  "after-final": {
+    "strict_pass": 15,
+    "total": 24,
+    "supported_claims": 23,
+    "total_claims": 36,
+    "formal_citations": 42,
+    "failures": [
+      "P01",
+      "P03",
+      "P05",
+      "P07",
+      "P10",
+      "P11",
+      "P12",
+      "P21",
+      "P24"
+    ]
+  }
+}

@@ -3,6 +3,8 @@
 from datetime import date, datetime, timedelta, timezone
 import re
 
+from .date_text import expand_day_lists
+
 from .capture import read_archive
 from .html import Element, TreeParser, decode_html, elements, plain_text
 from .retrieval import rank_candidates
@@ -104,6 +106,7 @@ _READER = {
 
 
 def _query_date(question, today):
+    question = expand_day_lists(question)
     full = list(_FULL_DATE.finditer(question))
     # 先移除完整日期，避免同一个日期又被识别为省略年份的月日。
     remaining = _FULL_DATE.sub(" ", question)
@@ -139,14 +142,15 @@ def _query_date(question, today):
 
 
 def _comparison_dates(question, today):
+    question = expand_day_lists(question)
     full = list(_FULL_DATE.finditer(question))
     remaining = _FULL_DATE.sub(lambda match: " " * len(match[0]), question)
     partial = list(_MONTH_DAY.finditer(remaining))
     ordered = sorted(full + partial, key=lambda match: match.start())
-    if len(ordered) != 2 or _RELATIVE_DATE.search(question):
+    if len(ordered) < 2 or _RELATIVE_DATE.search(question):
         return []
-    between = question[ordered[0].end():ordered[1].start()]
-    if re.fullmatch(r"\s*(?:至|到|[-–—~～])\s*", between):
+    if any(re.fullmatch(r"\s*(?:至|到|[-–—~～])\s*", question[a.end():b.start()])
+           for a, b in zip(ordered, ordered[1:])):
         return []  # 区间的端点不能代替区间内逐日查询。
     years = ({int(match[1]) for match in full} | {int(year) for year in _YEAR.findall(remaining)}
              | {today.year + _RELATIVE_YEAR[word] for word in _RELATIVE_YEAR_WORD.findall(remaining)})
@@ -158,7 +162,7 @@ def _comparison_dates(question, today):
                  else date(shared_year, *map(int, match.groups())).isoformat() for match in ordered]
     except ValueError:
         return []
-    return dates if dates[0] != dates[1] else []
+    return list(dict.fromkeys(dates)) if len(set(dates)) > 1 else []
 
 
 def regular_hours_question(question):

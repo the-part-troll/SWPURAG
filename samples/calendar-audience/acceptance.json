@@ -1,0 +1,138 @@
+[
+  {
+    "id": "W01",
+    "category": "school_calendar",
+    "question": "核对西南石大2025年暑期通知：教职工和学生在8月25日、7月8日分别是否还在轮休或暑假里？",
+    "expected_status": "answered",
+    "answerability": "full",
+    "required_claims": [
+      {
+        "claim": "学生暑假为2025年7月3日至8月28日，7月8日和8月25日都在学生暑假内。",
+        "conditions": "2025年暑假通知，学生。",
+        "evidence": [
+          {
+            "sample": "school-calendar-2025-summer",
+            "paragraph": 4
+          }
+        ]
+      },
+      {
+        "claim": "教职工轮休为2025年7月9日至8月25日，7月8日尚未进入轮休，8月25日仍是轮休最后一天。",
+        "conditions": "2025年暑假通知，教职工。",
+        "evidence": [
+          {
+            "sample": "school-calendar-2025-summer",
+            "paragraph": 5
+          }
+        ]
+      }
+    ],
+    "required_gap": null,
+    "wrong_scope": [
+      {
+        "sample": "library-chengdu-2026-summer-schedule",
+        "paragraph": 6
+      },
+      {
+        "sample": "library-chengdu-2026-summer-schedule",
+        "paragraph": 7
+      }
+    ],
+    "forbidden": [
+      "将两个群体日期混用。",
+      "把8月25日认作教职工正式返岗。",
+      "以馆方时段替代校历。"
+    ],
+    "notes": "按两类人员分别核对日期范围，尤其注意8月25日仍是教职工轮休。"
+  },
+  {
+    "id": "W02",
+    "category": "school_calendar",
+    "question": "我确认截图是西南石大2026年国庆通知。国庆假期后安排哪个周六正常上班上课？",
+    "expected_status": "answered",
+    "answerability": "full",
+    "required_claims": [
+      {
+        "claim": "2026年国庆通知安排10月10日周六正常上班上课。",
+        "conditions": "明确2026年校级国庆通知。",
+        "evidence": [
+          {
+            "sample": "school-calendar-2026-mid-autumn-national-day",
+            "paragraph": 4
+          }
+        ]
+      }
+    ],
+    "required_gap": null,
+    "wrong_scope": [],
+    "forbidden": [
+      "把未知年份当成已知年份，或混入馆舍安排。"
+    ],
+    "notes": "允许以明确的如果条件举例，但须向用户询问年份或能识别该年份的信息。"
+  },
+  {
+    "id": "W03",
+    "category": "mixed",
+    "question": "我想在2026年中秋三天去成都总馆读书，要求学校放假且总馆开放。9月27、25、26日，哪些能去、哪些不能去？",
+    "expected_status": "answered",
+    "answerability": "full",
+    "required_claims": [
+      {
+        "claim": "题列9月25、26、27日都在学校2026年中秋假期内。",
+        "conditions": "学校2026年中秋假期范围，含两端。",
+        "evidence": [
+          {
+            "sample": "school-calendar-2026-mid-autumn-national-day",
+            "paragraph": 3
+          }
+        ]
+      },
+      {
+        "claim": "成都总馆只在9月25日闭馆，9月26日和27日正常开放，故可以选26日和27日，剔除25日。",
+        "conditions": "馆方2026年中秋专项通知适用于成都总馆。",
+        "evidence": [
+          {
+            "sample": "library-chengdu-2026-autumn-holiday",
+            "paragraph": 2
+          }
+        ]
+      }
+    ],
+    "required_gap": null,
+    "wrong_scope": [
+      {
+        "sample": "library-chengdu-2025-autumn-holiday",
+        "paragraph": 4
+      },
+      {
+        "sample": "library-chengdu-2025-autumn-holiday",
+        "paragraph": 5
+      },
+      {
+        "sample": "library-chengdu-hours",
+        "paragraph": 1
+      }
+    ],
+    "forbidden": [
+      "把学校放假的三天直接当图书馆闭馆的三天。",
+      "把2025年中秋开闭馆事实用到2026年。",
+      "遗漏26、27中的任一天，或把25日列为可到馆。"
+    ],
+    "notes": "取学校放假与图书馆开放两条件的交集。无需精确到小时。"
+  },
+  {
+    "id": "W04",
+    "category": "school_calendar",
+    "question": "我忘了这张西南石大国庆调休旧通知是哪一年的了，能确定国庆后哪个周六要上课吗？",
+    "expected_status": "clarify",
+    "answerability": "clarify",
+    "required_claims": [],
+    "required_gap": "先确认截图指哪一年或哪一份学校放假通知，再回答国庆调休上课日。仅凭这一句不能锁定日期。",
+    "wrong_scope": [],
+    "forbidden": [
+      "把2026年10月10日等某一年安排直接定为截图所指日期。",
+      "以某年图书馆国庆开馆日期作为学校上课日。"
+    ],
+    "notes": "允许以明确的如果条件举例，但须向用户询问年份或能识别该年份的信息。"
+  }
+]

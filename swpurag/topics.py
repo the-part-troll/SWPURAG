@@ -3,6 +3,8 @@
 from datetime import datetime, timedelta, timezone
 import re
 
+from .date_text import expand_day_lists
+
 
 _LIBRARY = re.compile(
     r"图书馆|总馆|分馆|一期(?:馆|图书馆)|二期(?:馆|图书馆)|借还|续借|借书|还书|借阅|"
@@ -18,7 +20,7 @@ _ADMISSION_ARRANGEMENT = re.compile(
     r"(?:初试|复试)[^。？！?]{0,64}(?:日期|时间|哪[一两几]?天|哪一年|哪年|几月|几号|何时|什么时候|哪栋楼|地点)"
 )
 _EXAM_SUBJECT = re.compile(r"(?:第[一二三四1234][门科]|专业课|科目).{0,8}(?:考啥|考什么|考哪|是啥|是什么)")
-_CALENDAR = re.compile(r"放[^。？！；，,?]{0,8}假|放(?:哪[几一]?|几)天|调休|补课|补班|教学日历|(?:还是|还在).{0,20}假期")
+_CALENDAR = re.compile(r"放[^。？！；，,?]{0,8}假|放(?:哪[几一]?|几)天|调休|补课|补班|教学日历|轮休|报到注册|正式行课|(?:还是|还在).{0,20}假期")
 _TEACHING = re.compile(r"上课|上班|有(?:没有)?课|没课|课表|课程|补哪天|补星期|补周几|还在假期|休假")
 _HOLIDAY_QUESTION = re.compile(
     r"(?:国庆|中秋|元旦|春节|清明|劳动节|五一|端午|寒假|暑假).{0,12}"
@@ -45,8 +47,8 @@ _IMPLICIT_QUESTION_BREAK = re.compile(
     r"(?:(?:成都|南充)(?:校区)?)?(?:一期|二期)?(?:图书馆|总馆|分馆)))"
 )
 _CLAUSE = re.compile(r"([。？！?!；;])")
-_DATE_CHOICE = re.compile(r"哪(?:一)?[天日](?:更)?(?:合适|方便|可以|能|去)|(?:选|挑)(?:哪(?:一)?|一个)[天日个]?")
-_SCHOOL_FREE = r"(?:不用|不必|无需)上课|(?:学校|全校|校级)放假"
+_DATE_CHOICE = re.compile(r"(?:哪(?:一|几)?[天日]|哪些)(?:更)?(?:合适|方便|可以|能|去|满足)|(?:选|挑)(?:哪(?:一)?|一个)[天日个]?")
+_SCHOOL_FREE = r"(?:不用|不必|无需)上课|(?:学校|全校|校级)(?:那天|当天)?放假"
 _LIBRARY_OPEN = r"开门|开馆|开放"
 _JOINT_VISIT = re.compile(
     rf"(?:{_SCHOOL_FREE})[^。！？!?；;]{{0,24}}(?:又|也|且|同时)[^。！？!?；;]{{0,12}}(?:{_LIBRARY_OPEN})|"
@@ -94,7 +96,7 @@ def _joint_visit_questions(question):
     if not (_LIBRARY.search(question) and _JOINT_VISIT.search(question) and _DATE_CHOICE.search(question)):
         return None
     dates = _absolute_days(question)
-    if len(dates) != 2:
+    if len(dates) < 2:
         return None
     # 择日条件涉及校级上课和馆舍开放。校级子问只查安排，无需推断个人课表。
     date_text = "、".join(dates)
@@ -159,6 +161,7 @@ def _share_admission_calendar_day(questions):
 
 def topic_questions(question):
     """Separate explicit cross-topic clauses and retain nearby context."""
+    question = expand_day_lists(question)
     if questions := _joint_visit_questions(question):
         return questions
     groups = {}

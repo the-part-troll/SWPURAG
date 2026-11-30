@@ -3,13 +3,15 @@
 from datetime import date, datetime, timedelta, timezone
 import re
 
+from .date_text import expand_day_lists
+
 from .retrieval import rank_candidates
 from .store import _search_text
 
 
 _HOLIDAYS = {
     "中秋": "中秋节", "国庆": "国庆节", "元旦": "元旦", "春节": "春节", "清明": "清明节",
-    "五一": "劳动节", "劳动节": "劳动节", "端午": "端午节", "寒假": "寒假", "暑假": "暑假",
+    "五一": "劳动节", "劳动节": "劳动节", "端午": "端午节", "寒假": "寒假", "暑假": "暑假", "暑期": "暑假",
 }
 _HOLIDAY = re.compile("|".join(_HOLIDAYS))
 _YEAR = re.compile(r"(?<!\d)((?:19|20)\d{2})\s*年")
@@ -18,7 +20,9 @@ _FULL_DATE = re.compile(r"(?<!\d)((?:19|20)\d{2})(?:\s*年\s*|[-/.])(\d{1,2})(?:
 _MONTH_DAY = re.compile(r"(?<!\d)(\d{1,2})\s*月\s*(\d{1,2})\s*[日号]?(?!\d)")
 _RELATIVE = {"前天": -2, "昨天": -1, "今天": 0, "今日": 0, "明天": 1, "后天": 2}
 _CLASS = re.compile(r"调休|上课|上班|有(?:没有)?课|没课|补课|补班|课表|课程")
-_HOLIDAY_DATES = re.compile(r"放.{0,8}假|怎么放|放(?:哪[几一]?|几)天|假期|休假|休几天|休哪几天|哪天开始休|休到几号|从哪天放到哪天")
+_HOLIDAY_DATES = re.compile(r"放.{0,8}假|怎么放|放(?:哪[几一]?|几)天|假期|暑假|暑期|轮休|休假|休几天|休哪几天|哪天开始休|休到几号|从哪天放到哪天")
+_UNKNOWN_YEAR = re.compile(r'(?:忘记|忘了|不记得|不清楚|不知道|不确定)[^。？！?]{0,24}(?:哪一年|哪年|哪个学年|年份)')
+_TERM_START = re.compile(r'报到|注册|行课|开学')
 _MAKEUP_DATES = re.compile(r"补课|补班|调休.{0,12}(?:哪些|哪天|几号|哪几天|哪两个|周末|上课|上班)")
 _SCHEDULE = re.compile(r"课表|课程|补.{0,8}(?:的课|星期几|周几)|(?:具体|哪[一门些])[^？?。]{0,8}上什么课")
 _NOTICE = re.compile(r"通知|公告|通告")
@@ -30,6 +34,7 @@ _COLLEGE = re.compile(r"学院|院系|专业|班级|年级|校区")
 
 
 def _query_dates(text, today):
+    text = expand_day_lists(text)
     full = [date(*map(int, match.groups())) for match in _FULL_DATE.finditer(text)]
     years = {day.year for day in full} | {int(year) for year in _YEAR.findall(text)}
     # 多个年份共用一个“年”时，每个年份都属于询问范围。
@@ -48,6 +53,13 @@ def search_calendar(store, question, limit, *, ranker=None, trace=None, today=No
     today = today or datetime.now(timezone(timedelta(hours=8))).date()
     holidays = list(dict.fromkeys(_HOLIDAYS[name] for name in _HOLIDAY.findall(query)))
     scope = {"topic": "school_calendar", "holidays": holidays, "unsupported": []}
+    if _UNKNOWN_YEAR.search(query) and not _YEAR.search(query):
+        scope['clarification'] = '请提供截图或通知对应的年份，或能识别该通知的标题、链接等信息。'
+        return [], scope
+    audiences = [name for name, pattern in (('学生', r'学生|本科生|研究生'), ('教职工', r'教职工|轮休'))
+                 if re.search(pattern, query)]
+    if audiences:
+        scope['audiences'] = audiences
     try:
         dates, years, source = _query_dates(query, today)
     except ValueError:
@@ -90,6 +102,8 @@ def search_calendar(store, question, limit, *, ranker=None, trace=None, today=No
     for row in store.current_chunks(topic="school_calendar"):
         period = row["locator"]["calendar_scope"]
         name = period["holiday"]
+        if audiences and period.get('audience') and period['audience'] not in audiences:
+            continue
         if period["year"] not in years or not dates and holidays and name not in holidays:
             continue
         makeup = period["makeup_dates"]
@@ -105,7 +119,7 @@ def search_calendar(store, question, limit, *, ranker=None, trace=None, today=No
             if not days:
                 continue
             covered_days.update(days)
-        elif ((makeup_only or class_question and not holiday_question) and not makeup
+        elif ((makeup_only or class_question and not holiday_question) and not makeup and not _TERM_START.search(query)
               or not holidays and not _MAKEUP_DATES.search(query)):
             continue
         covered_holidays.add((period["year"], name))

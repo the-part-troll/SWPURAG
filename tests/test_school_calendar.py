@@ -17,6 +17,41 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class SchoolCalendarTest(unittest.TestCase):
+    def test_summer_audiences_and_student_registration_keep_distinct_paragraphs(self):
+        folder = ROOT / 'samples/calendar-column'
+        sample = next(row for row in read_json(folder / 'pages.json') if row['id'] == 'school-calendar-2025-summer')
+        receipt = next(row for row in read_json(folder / 'captures.json') if row['url'] == sample['url'])
+        self.assertEqual(import_capture(self.store, sample, receipt, ROOT / 'data')['status'], 'new')
+        question = '核对学校2025年暑期通知，学生和教职工7月8日、8月25日都在暑假或轮休内吗？'
+        evidence, questions, scopes = prepare_retrieval(self.store, question)
+        self.assertEqual(list(questions), ['school_calendar'])
+        self.assertEqual({r['locator']['paragraph'] for r in evidence}, {4, 5})
+        self.assertEqual(set(scopes['school_calendar']['audiences']), {'学生', '教职工'})
+        evidence, _, scope = prepare_retrieval(self.store, '学校2025年暑假后学生哪天报到注册，哪天正式行课？')
+        self.assertEqual([r['locator']['paragraph'] for r in evidence], [4])
+        self.assertFalse(scope['school_calendar']['unsupported'])
+
+    def test_forgotten_screenshot_year_clarifies_but_explicit_year_retrieves(self):
+        evidence, _, scope = prepare_retrieval(self.store, '国庆后周六回校上课的截图，我忘记是哪个学年的了。')
+        self.assertFalse(evidence)
+        self.assertIn('年份', scope['school_calendar']['clarification'])
+        evidence, _, scope = prepare_retrieval(self.store, '2026年国庆后哪个周六正常上班上课？')
+        self.assertEqual([r['locator']['paragraph'] for r in evidence], [4])
+        self.assertNotIn('clarification', scope['school_calendar'])
+
+    def test_shared_month_lists_and_reversed_order_keep_all_three_days(self):
+        for days in ('9月25、26、27日', '9月27、25、26日'):
+            with self.subTest(days=days):
+                question = f'2026年{days}哪些能去成都总馆，要求学校放假且总馆开放？'
+                evidence, questions, scopes = prepare_retrieval(self.store, question)
+                self.assertEqual(set(questions), {'school_calendar', 'library'})
+                self.assertEqual(len(evidence), 2)
+                schedules = scopes['library']['hours_by_date']
+                self.assertEqual(set(schedules), {'2026-09-25', '2026-09-26', '2026-09-27'})
+                self.assertEqual(schedules['2026-09-25']['成都总馆']['aspect'], 'closed')
+                self.assertEqual(schedules['2026-09-26']['成都总馆']['aspect'], 'regular_resume')
+                self.assertEqual(schedules['2026-09-27']['成都总馆']['aspect'], 'regular_resume')
+
     def setUp(self):
         self.store = Store(":memory:")
         self.addCleanup(self.store.db.close)
