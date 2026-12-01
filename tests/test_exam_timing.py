@@ -1,6 +1,7 @@
 """Protect charter-year provenance and independently scoped library dates."""
 
 from pathlib import Path
+from datetime import datetime, timezone, timedelta
 import unittest
 from unittest.mock import patch
 
@@ -65,3 +66,24 @@ class ExamTimingTest(unittest.TestCase):
         self.assertEqual(list(topics), ['library'])
         self.assertEqual(scopes['library']['date'], '2026-12-18')
         self.assertTrue(all(r['evidence_topic'] == 'library' for r in evidence))
+
+    def test_undergraduate_course_exam_cannot_use_a_masters_timetable(self):
+        with patch('swpurag.answer.request_model') as model:
+            result = answer_question(self.store, '本科期末考试的外国语哪天几点开考？', 'scoped')
+        model.assert_not_called()
+        self.assertEqual(result['status'], 'insufficient')
+        self.assertFalse(result['evidence'])
+        self.assertIn('期末考试', result['follow_up'])
+
+    def test_tonight_correction_overrides_the_inferred_previous_evening(self):
+        query = ('2027研考管理类综合能力哪天几点开考？本来想考前一晚去成都总馆学到22:25，'
+                 '改成今晚去，能待到这个点吗？')
+        fixed = datetime(2026, 11, 16, 12, tzinfo=timezone(timedelta(hours=8)))
+        with patch('swpurag.library_scope.datetime') as clock:
+            clock.now.return_value = fixed
+            hits, _, scopes = prepare_retrieval(self.store, query)
+        self.assertEqual(scopes['library']['date'], '2026-11-16')
+        self.assertIsNone(scopes['library']['clarification'])
+        self.assertNotIn('exam_previous_day', scopes['library'])
+        self.assertEqual({r['locator']['paragraph'] for r in hits if r['evidence_topic'] == 'admissions'}, {76, 77})
+        self.assertEqual(len(hits), 3)

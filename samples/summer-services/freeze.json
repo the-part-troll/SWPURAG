@@ -1,0 +1,8 @@
+{
+  "baseline_commit": "c0372eee2dbc789d5d3c3708a57f0b662c9ee719",
+  "corpus_sha256": "574a66bd74f29a3466604f010015370a39a016a545449382beb9768d27dccf19",
+  "acceptance_sha256_lf": "98134f3b00846bba123ab95926d99d2af65dc5e0e6b98b329fde6718415000af",
+  "frozen_at": "2026-12-01",
+  "offline_basis_date": "2026-11-16",
+  "notes": "SS06实际CLI以执行日的今晚取证；固定日期离线核验另存。SS04只引用常规参考，不宣称已有当日公告。"
+}

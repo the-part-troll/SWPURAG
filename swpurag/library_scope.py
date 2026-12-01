@@ -21,6 +21,7 @@ _BUILDINGS = {
     _BRANCH: r"分馆|二期(?:图书馆|馆)?|明辨楼\s*f\s*区",
 }
 _HOURS = re.compile(r"开馆|关馆|闭馆|关门|开放|开门|开到|自习|能进|进得去|入馆|营业|阅览|开不开|还开吗|恢复了(?:吗|没)|"
+                    r"等候|等人|接人|在[^。？！?]{0,16}等(?=[，,。？！?]|$)|"
                     r"(?:读|学|留|待)到\s*(?=\d|[一二三四五六七八九十两]+点|几点|多晚|这个点)")
 _CLOCK_QUESTION = re.compile(r"几点|多早|最晚|什么时间|何时|时间|时段|营业多久|(?:上午|下午|晚上)\s*\d")
 _CLOCK_VALUE = re.compile(r"(?<!\d)(?:[01]?\d|2[0-3]):[0-5]\d(?!\d)")
@@ -40,6 +41,7 @@ _AUTH_METHODS = re.compile(r"(?:哪[些几种]|几种|怎么|如何|怎样|什�
                            r"(?:认证|身份验证).{0,12}(?:怎么|几种|哪些)")
 _NETWORK_ONLY = re.compile(r"校外(?:访问|网络?|用|登录)|在校外")
 _DOCUMENT_DELIVERY = re.compile(r"文献传递|(?:找不到|找不着|拿不到|没有|缺少|缺)[^。？！?]{0,12}全文")
+_RESEARCH_APPOINTMENT = re.compile(r"查收查引|信息检索.{0,8}(?:预约|电话)")
 _NOT_OVERDUE = re.compile(r"(?:还|尚)?(?:没(?:有)?|未)超期")
 _VISIT_RETURN = re.compile(r"(?:去|到)(?:成都)?(?:一期|二期|总馆|分馆|图书馆)+(?:图书馆)?还书")
 _COPY_CHECKOUT_AMBIGUOUS = re.compile(r"记不清|不确定|不知道|忘了|还是")
@@ -344,6 +346,17 @@ def _hours_rows(rows, building, day):
         aspects = {aspect for _, aspect in active}
         return [row for row, _ in active], regular, "temporary", next(iter(aspects)) if len(aspects) == 1 else None
 
+    # 完整开放表列出了该日期、但开放地点未列所问馆舍时，以该行作否定依据。
+    # 必须同时核对同版本表头、文档覆盖馆舍及行日期，不能把“没检索到”当作闭馆。
+    table_versions = {row['version_id'] for row, _ in rows
+                      if row['text'].splitlines() == ['日期', '开放地点', '开放时间']}
+    omitted = [row for row, sc in rows if row['version_id'] in table_versions
+               and sc['service'] == 'hours' and sc['notice_kind'] == 'temporary'
+               and _active(sc, day) and _covers(row, building) and not _covers(sc, building)
+               and '> tr' in row['locator'].get('selector', '')]
+    if omitted:
+        return omitted, [], 'temporary', 'not_scheduled'
+
     # 总体公告覆盖某馆、当日表格却未列该馆时，保留缺口，避免套用常规时间。
     schedule_documents = {row["document_id"] for row, sc in rows
                           if sc["service"] == "hours" and sc["notice_kind"] == "temporary"}
@@ -526,6 +539,7 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
     personal_access = electronic_access and _PERSONAL_RESOURCE.search(question) and _LOGIN_QUESTION.search(question)
     authentication_methods = electronic_access and (not personal_access or bool(_AUTH_METHODS.search(question)))
     document_delivery = bool(_DOCUMENT_DELIVERY.search(question))
+    research_appointment = bool(_RESEARCH_APPOINTMENT.search(question))
     realtime = bool(_REALTIME.search(question))
     # 还书问句中的「几点」本身不表示询问开放时间。
     hours_text = re.sub(r"阅览[区室]", "", question) if collection else question
@@ -543,6 +557,8 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
         services.append("electronic_access")
     if document_delivery:
         services.append('document_delivery')
+    if research_appointment:
+        services.append('research_appointment')
     # 校外联网不说明持证身份。只有兼问普通借阅时才另查读者身份表述。
     reader_text = _NETWORK_ONLY.sub("", question) if electronic_access and loan_question else question
     reader = [] if electronic_access and not loan_question else [
@@ -588,7 +604,8 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
     rows = [(row, sc) for row, sc in rows if sc["campus"] == _CHENGDU]
     location_missing = ((hours or collection) and
                         (not buildings or bool(_UNDECIDED_BUILDING.search(question))))
-    comparison = _comparison_dates(question, today) if date_error and services == ["hours"] else []
+    comparison = (_comparison_dates(question, today) if date_error and hours
+                  and set(services) <= {'hours', 'research_appointment'} else [])
     needs_date = hours and not period_query and not (day or comparison) and date_source != 'regular' and any(
         sc['service'] == 'hours' and sc['notice_kind'] == 'temporary'
         and (not buildings or any(_covers(sc, name) for name in buildings)) for _, sc in rows)
@@ -613,6 +630,17 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
         scope.update(dates=comparison, hours_by_date={})
 
     groups = []
+    if research_appointment:
+        years = set(re.findall(r'(?<!\d)((?:19|20)\d{2})(?:年|(?=暑假|暑期|寒假))', question))
+        year = next(iter(years), str(today.year)) if len(years) <= 1 else None
+        appointments = [row for row, sc in rows if year and (sc.get('effective_from') or '').startswith(year)
+                        and (not day or _active(sc, day))
+                        and all(term in row['text'] for term in ('查收查引', '电话', '预约'))]
+        if appointments:
+            groups.append(rank_candidates(store, question, 1, rows=appointments, ranker=ranker,
+                                          trace=trace, topic='library', stage='research_appointment', fallback=True))
+        else:
+            gaps.append('现有归档缺少所问年份、时段适用的查收查引预约方式与电话。')
     if paper_standards:
         # 一般收藏地点无需先选馆舍；具体版次和在架状态另查OPAC，不能由分布概述保证。
         overview = [row for row, _ in rows if '图书馆利用指南' in row['page_type']
@@ -685,7 +713,7 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
             scope["hours_by_date"].setdefault(target, {})[building] = entry
         else:
             scope["notice_kind"] = kind
-            if aspect in ("closed", "regular_resume"):
+            if aspect in ("closed", "regular_resume", "not_scheduled"):
                 scope.setdefault("hours_schedule", {})[building] = aspect
         if kind == "regular" and target and primary:
             if not comparison:

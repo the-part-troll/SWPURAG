@@ -13,7 +13,7 @@ from .calendar_scope import search_calendar
 from .capture import NoRedirect
 from .catalog_scope import search_scoped
 from .exam_scope import exam_candidates, exam_step_sentences
-from .library_scope import _arrival_clock, regular_hours_question, search_library, split_library_return_question
+from .library_scope import _arrival_clock, _RELATIVE_DATE, regular_hours_question, search_library, split_library_return_question
 from .exam_timing import schedule_facts
 from .retrieval import explicit_subquestions, search_admission_question
 from .review_scope import review_candidates, review_question, status_quote
@@ -286,7 +286,9 @@ def topic_evidence(store, question, method, limit, *, ranker=None, trace=None):
         periods = [hit["locator"]["calendar_scope"] for hit in calendar[0]]
         holiday_periods = tuple((period["effective_from"], period["effective_to"]) for period in periods)
     library_text = questions.get('library', '')
-    own_day = re.search(r'\d{1,2}\s*月\s*\d{1,2}|\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|今天|明天|昨天|后天', library_text)
+    # 明确的相对日期（包括“今晚”）也优先于考试前一日的推算。
+    own_day = (re.search(r'\d{1,2}\s*月\s*\d{1,2}|\d{4}[-/.]\d{1,2}[-/.]\d{1,2}', library_text)
+               or _RELATIVE_DATE.search(library_text))
     if (method == 'scoped' and 'admissions' in questions and not own_day
             and re.search(r'前一晚|考前一天|前一天', library_text)):
         admissions = search_scoped(store, questions['admissions'], limit, ADMISSION_YEAR, ranker=ranker, trace=trace)
@@ -578,6 +580,12 @@ def answer_library(question, scope, evidence):
                    '指定版次是否入藏和当天是否在架分别属于缺口；概述不能确认个别记录。'
                    '有OPAC证据时引用其馆藏书目查询、搜索条件及在馆情况的原文指引，'
                    '通用借阅流程不能证明纸本标准规范可外借。只问一般收藏地点时直接回答，不追问身份或馆舍。')
+    if 'research_appointment' in services:
+        prompt += ('\n查收查引预约是独立服务，须引用其预约方式与电话号码。'
+                   '开放时段不能代替预约规则，借还书处电话也不能代替查收查引电话。')
+    if 'hours' in services and _arrival_clock(question):
+        prompt += ('\n逐个查询日期将用户给出的等候或停留钟点与当日适用开放时段比较，'
+                   '明确能否在该时刻等候，不只列时刻表。常规参考不能保证当天实际开放。')
     if "electronic_access" in services:
         prompt += ("\n按读者指南引用校外访问电子资源功能和原文列出的全部认证方式。"
                    "用校外网络属于网络条件。个人账号权限和指定数据库能否登录另行说明缺口，"
@@ -613,6 +621,9 @@ def answer_library(question, scope, evidence):
                    "逐日说明，不得把一日的结论套给另一日。同一公告覆盖多日时各日可共用编号，"
                    "closed 用该日对应的闭馆原句，regular_resume 用恢复正常开放的原句，"
                    "published_notice 可按该馆当日适用的公告原文说明开放时段。"
+                   "not_scheduled 表示该日期的完整开放表未列所问馆舍，用该日期整行作证说明未安排开放。"
+                   "这是公告时刻表的确定安排，明确答该馆未安排开放、不能在所问时刻等候，不只说无法确认。"
+                   "此结论仅限该行覆盖日期，不能推及表格结束后的日期。"
                    "具体钟点另用当日有效公告或恢复条款所关联的同馆常规表作证。"
                    "regular_fallback 和 unconfirmed 无法证明当日是否开放或开闭馆钟点，"
                    "前者的常规表只能标明是参考，后者没有可用的当日依据。"
@@ -624,6 +635,7 @@ def answer_library(question, scope, evidence):
                    "closed 表示当天闭馆，用含查询日的闭馆原句逐字引用，直接说明无法入馆；"
                    "不要引用同段列出的其他节日或‘其余日期’作为当天安排。"
                    "regular_resume 表示当天按公告正常开放，用公告的恢复条款作证；"
+                   "not_scheduled 表示该日期开放表只列其他馆舍，引用整行说明所问馆舍未安排开放，不能外推日期；"
                    "若用户同时问具体时间，另引用同馆的常规开放原文给出钟点。"
                    "每条结论使用 evidence 给出的整数 id，quote 逐字从对应证据的 text 中复制。")
     fallback_buildings = {building for building, aspect in schedules.items() if aspect == "regular_fallback"}
@@ -946,6 +958,9 @@ def answer_question(store, question, method="natural", limit=5):
         elif scope.get("clarification"):
             result = {"status": "clarify", "claims": [], "follow_up": scope["clarification"],
                       "answer_origin": "scope_check"}
+        elif scope.get('unsupported_exam'):
+            result = dict(status='insufficient', claims=[], follow_up=scope['unsupported_exam'],
+                          answer_origin='scope_check')
         elif topic == "library":
             if return_policy.get("kind") == "carryover" and len(relevant) == 1 and not scope.get("unsupported"):
                 result = library_return_policy(return_policy, relevant)

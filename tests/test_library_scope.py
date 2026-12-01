@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from swpurag.answer import AnswerError, answer_library, answer_question, validate_answer
+from swpurag.answer import AnswerError, answer_library, answer_question, prepare_retrieval, validate_answer
 from swpurag.ingest import import_capture
 from swpurag.library_scope import search_library
 from swpurag.store import Store
@@ -90,11 +90,11 @@ class LibraryScopeTest(unittest.TestCase):
         self.assertIn('不包含题设2026-09-01', answer['claims'][0]['text'])
         self.assertIn('2026-10-19', answer['claims'][0]['text'])
 
-    def test_summer_row_does_not_establish_branch_hours(self):
-        # 暑假此段仅列总馆，分别验证查分馆、未指定馆舍和查总馆的结果。
+    def test_summer_row_lists_only_main_and_cannot_supply_branch_opening_hours(self):
+        # 完整表格只列总馆的日期，分馆未安排开放，不能把总馆的钟点套给分馆。
         hits, scope = self.search("2026年8月1日成都分馆几点关门？")
-        self.assertFalse(hits)
-        self.assertTrue(scope["unsupported"])
+        self.assertEqual([row['locator']['paragraph'] for row in hits], [6])
+        self.assertEqual(scope['hours_schedule']['成都分馆'], 'not_scheduled')
         hits, scope = self.search("2026年8月1日成都校区图书馆几点关门？")
         self.assertFalse(hits)
         self.assertTrue(scope["clarification"])
@@ -259,6 +259,29 @@ class LibraryScopeTest(unittest.TestCase):
         hits, scope = self.search("成都二期图书馆的 TZ 类图书在哪一层？能外借吗？")
         self.assertFalse(hits)
         self.assertTrue(scope["unsupported"])
+
+    def test_summer_table_omission_is_date_bounded_and_appointment_is_independent(self):
+        for days in ('8月26日和27日', '8月27日和26日'):
+            with self.subTest(days=days):
+                hits, scope = self.search(f'2026暑假成都分馆20:30接人，{days}哪天能等？查收查引怎么预约？')
+                self.assertEqual({r['locator']['paragraph'] for r in hits}, {6, 7, 10})
+                self.assertEqual(scope['hours_by_date']['2026-08-26']['成都分馆']['aspect'], 'not_scheduled')
+                self.assertEqual(scope['hours_by_date']['2026-08-27']['成都分馆']['aspect'], 'published_notice')
+                self.assertIsNone(scope['clarification'])
+        hits, scope = self.search('2026年8月26日20:30成都总馆开放吗？')
+        self.assertEqual([r['locator']['paragraph'] for r in hits], [6])
+        self.assertNotIn('not_scheduled', str(scope))
+        hits, scope = self.search('2026年8月31日20:30成都分馆开放吗？')
+        self.assertEqual(scope['hours_schedule']['成都分馆'], 'regular_fallback')
+        self.assertEqual([r['locator']['paragraph'] for r in hits], [23])
+
+    def test_research_appointment_does_not_require_a_visit_date_or_building(self):
+        evidence, routes, scopes = prepare_retrieval(
+            self.store, '2026年暑假通知里查收查引怎么预约，电话多少？')
+        self.assertEqual(list(routes), ['library'])
+        self.assertEqual([r['locator']['paragraph'] for r in evidence], [10])
+        self.assertIn('83032466', evidence[0]['text'])
+        self.assertIsNone(scopes['library']['clarification'])
 
     def test_collection_uses_archived_column_boundaries_for_exact_categories(self):
         for term, quote in (("建筑科学", "TU 建筑科学"), ("TU", "TU 建筑科学"),

@@ -16,7 +16,15 @@ _TIME_REQUEST = re.compile(r'哪.{0,3}天|几点|何时|开考|日期|时间|什
 YEAR_PARAGRAPH = re.compile(r'初试时间[:：]\s*((?:19|20)\d{2})年')
 
 
+def non_admission_exam(question):
+    """An explicit course examination cannot inherit a masters entrance timetable."""
+    return bool(re.search(r'本科.{0,8}(?:期末|期中)|(?:课程|期末|期中)考试', question)
+                and not re.search(r'研考|考研|硕士(?:招生|初试|考试)|研究生(?:招生|初试|考试)', question))
+
+
 def requested_subjects(question):
+    if non_admission_exam(question):
+        return []
     clauses = re.split(r'[，,。？！?；;]', question)
     # 钟点问法和科目必须属于同一事项，馆舍“几点关门”不激活前句的备考背景。
     return [name for name, pattern in SUBJECTS.items()
