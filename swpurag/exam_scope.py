@@ -5,6 +5,7 @@ import re
 from .admission_paragraphs import _PROCESS_PARAGRAPHS, admission_process_purposes
 from .retrieval import mentions_exam_site
 from .store import _search_text
+from .exam_timing import SUBJECTS, requested_subjects
 
 
 _SENTENCE = re.compile(r"[。；;？！?!]")
@@ -29,7 +30,8 @@ _SCORE_QUERY = re.compile(
 _SCORE_TIMING = re.compile(r"何时|什么时候|什么时间|哪(?:一)?天|几(?:月|号|点)|日期|时刻|开放时间|出分时间")
 _PERSONAL_SEATING = re.compile(
     r"(?:个人|本人|我的|我).{0,48}(?:分(?:配)?到|分在).{0,12}(?:考场|考室)|"
-    r"(?:哪(?:一|个|间|号)?|哪个|哪间)(?:考场|考室)|(?:座号|座位号)|坐(?:在)?第?几(?:号|座|排)"
+    r"(?:哪(?:一|个|间|号)?|哪个|哪间)(?:考场|考室)|(?:座号|座位号)|坐(?:在)?第?几(?:号|座|排)|"
+    r"(?:我|本人).{0,24}(?:分(?:配)?到|分在).{0,12}(?:楼|教室)"
 )
 _EXAM_CONTEXT = re.compile(r"初试|报考点|准考证|硕士|考研|研考|(?<![0-9])5110(?![0-9])")
 _OTHER_SCORE_TASK = re.compile(r"分数线|复查|复核")
@@ -58,10 +60,11 @@ def exam_question(question):
     score_parts = [part for part in sections if _SCORE_QUERY.search(part) and not _OTHER_SCORE_TASK.search(part)
                    and ("初试成绩" in part or not _OTHER_SCORE_STAGE.search(part))]
     personal_seating = bool(_EXAM_CONTEXT.search(query) and _PERSONAL_SEATING.search(query))
-    if not (ticket_parts or score_parts or personal_seating or printed_entry):
+    subjects = requested_subjects(query)
+    if not (ticket_parts or score_parts or personal_seating or printed_entry or subjects):
         return None
 
-    purposes = []
+    purposes = ['first_exam_date', 'subject_schedule'] if subjects else []
     if ticket_parts:
         purposes.append("ticket_download")
     if score_parts:
@@ -81,11 +84,11 @@ def exam_question(question):
     precise_download = bool(download_time or any(_EXACT_OPENING.search(part) for part in ticket_parts))
     score_timing = any(_SCORE_TIMING.search(part) or _OPENING_TIME.search(part) for part in score_parts)
     seat_source = "exam_site" if mentions_exam_site(query) else "admission_unit" if _CHARTER_CONTEXT.search(query) else ""
-    return {"purposes": tuple(purposes), "precise_download": precise_download, "download_time": download_time,
-            "score_timing": score_timing, "seat_source": seat_source}
+    return {"purposes": tuple(dict.fromkeys(purposes)), "precise_download": precise_download, "download_time": download_time,
+            "score_timing": score_timing, "seat_source": seat_source, 'schedule_subjects': subjects}
 
 
-def exam_candidates(rows, purposes, *, seat_source=None, ticket_source=None):
+def exam_candidates(rows, purposes, *, seat_source=None, ticket_source=None, schedule_subjects=()):
     """Match each requested step to its applicable charter or test-center guide."""
     relevant = [(row, re.sub(r"\s+", "", _search_text(row["text"]))) for row in rows
                 if (row.get("role") == "admission_unit" and "招生章程" in row["title"])
@@ -94,6 +97,10 @@ def exam_candidates(rows, purposes, *, seat_source=None, ticket_source=None):
         matches = []
         for row, text in relevant:
             role = row["role"]
+            if purpose == 'subject_schedule':
+                if role == 'admission_unit' and any(SUBJECTS[name].search(text) for name in schedule_subjects):
+                    matches.append(row)
+                continue
             if purpose == "personal_seating" and seat_source is not None and role != seat_source:
                 continue
             if purpose == "ticket_download" and ticket_source is not None and role != ticket_source:

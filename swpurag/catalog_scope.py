@@ -164,8 +164,9 @@ def _refund_rows(rows):
 def _exam_hits(store, question, limit, year, rows, intent, ranker, trace):
     hits = {}
     for purpose, group in exam_candidates(rows, intent["purposes"], seat_source=intent["seat_source"],
-                                          ticket_source=intent["ticket_source"]):
-        for row in rank_candidates(store, question, 1, year, group, ranker=ranker,
+                                          ticket_source=intent["ticket_source"], schedule_subjects=intent.get('schedule_subjects', ())):
+        count = len(intent['schedule_subjects']) if purpose == 'subject_schedule' else 1
+        for row in rank_candidates(store, question, count, year, group, ranker=ranker,
                                    trace=trace, stage="exam:" + purpose, fallback=True):
             hits.setdefault(row["chunk_id"], row)
     return list(hits.values())[:limit]

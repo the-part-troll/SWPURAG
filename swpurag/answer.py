@@ -3,6 +3,7 @@
 import json
 import os
 import re
+from datetime import date, timedelta
 from http.client import HTTPException
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
@@ -12,7 +13,8 @@ from .calendar_scope import search_calendar
 from .capture import NoRedirect
 from .catalog_scope import search_scoped
 from .exam_scope import exam_candidates, exam_step_sentences
-from .library_scope import regular_hours_question, search_library, split_library_return_question
+from .library_scope import _arrival_clock, regular_hours_question, search_library, split_library_return_question
+from .exam_timing import schedule_facts
 from .retrieval import explicit_subquestions, search_admission_question
 from .review_scope import review_candidates, review_question, status_quote
 from .registration_answer import complete_registration_actions
@@ -83,7 +85,7 @@ EXAM_CLAIM_MARKERS = {
 
 EXAM_GAPS = {
     "initial_scores": "现有归档没有初试查分的具体日期和开放时刻，请关注研究生院网站后续通知。",
-    "personal_seating": "公开归档无法确认您的具体考场和座号。请核对研招网本人准考证或所选报考点的考试通知。",
+    "personal_seating": "公开归档无法确认您的具体考场和座号，包括所在楼栋、教室。请核对研招网本人准考证或所选报考点的考试通知。",
     "retest_arrangements": "现有归档无法确认具体的复试时间或地点。",
 }
 
@@ -272,20 +274,47 @@ def topic_evidence(store, question, method, limit, *, ranker=None, trace=None):
     groups = []
     calendar = None
     holiday_periods = ()
+    admissions = None
+    previous_day = None
+    library_date_clarification = None
     if "school_calendar" in questions and "library" in questions:
         # 校历可说明查询日落在假期内，馆舍是否开放仍须用馆舍原文判断。
         calendar = search_calendar(store, questions["school_calendar"], limit, ranker=ranker, trace=trace)
         periods = [hit["locator"]["calendar_scope"] for hit in calendar[0]]
         holiday_periods = tuple((period["effective_from"], period["effective_to"]) for period in periods)
+    library_text = questions.get('library', '')
+    own_day = re.search(r'\d{1,2}\s*月\s*\d{1,2}|\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|今天|明天|昨天|后天', library_text)
+    if (method == 'scoped' and 'admissions' in questions and not own_day
+            and re.search(r'前一晚|考前一天|前一天', library_text)):
+        admissions = search_scoped(store, questions['admissions'], limit, ADMISSION_YEAR, ranker=ranker, trace=trace)
+        facts = schedule_facts(questions['admissions'], admissions[0])
+        days = {f['date'] for f in facts}
+        if len(days) == 1:
+            exam_day = next(iter(days))
+            eve = (date.fromisoformat(exam_day) - timedelta(days=1)).isoformat()
+            questions['library'] = eve + ' ' + library_text
+            previous_day = dict(exam_date=exam_day, library_date=eve,
+                                evidence_chunk_ids=sorted({r['chunk_id'] for f in facts
+                                                           for r in (f['year_row'], f['subject_row'])}))
+        else:
+            clock = _arrival_clock(library_text)
+            library_date_clarification = ('请明确以哪一科、哪一天的考试推算前一晚，或直接提供到馆日期。'
+                                          + (f'已记录您想留到{clock}。' if clock else ''))
     for topic, text in questions.items():
         if topic == "library":
-            hits, scope = search_library(store, text, limit, ranker=ranker, trace=trace,
-                                         holiday_periods=holiday_periods,
-                                         reference_year=calendar[1].get('year') if calendar else None)
+            if library_date_clarification:
+                hits, scope = [], dict(topic='library', services=['hours'], clarification=library_date_clarification)
+            else:
+                hits, scope = search_library(store, text, limit, ranker=ranker, trace=trace,
+                                             holiday_periods=holiday_periods,
+                                             reference_year=calendar[1].get('year') if calendar else None)
+                if previous_day:
+                    scope['exam_previous_day'] = previous_day
         elif topic == "school_calendar":
             hits, scope = calendar or search_calendar(store, text, limit, ranker=ranker, trace=trace)
         elif method == "scoped":
-            hits, scope = search_scoped(store, text, limit, ADMISSION_YEAR, ranker=ranker, trace=trace)
+            hits, scope = admissions if admissions is not None else search_scoped(
+                store, text, limit, ADMISSION_YEAR, ranker=ranker, trace=trace)
         else:
             hits, scope = _retrieve_admissions(store, text, method, limit), {}
         scopes[topic] = scope
@@ -516,6 +545,12 @@ def answer_library(question, scope, evidence):
     prompt = SYSTEM_PROMPT.replace("2027 年普通硕士招生", "成都校区图书馆服务", 1) + LIBRARY_PROMPT
     services = set(scope.get("services", ()))
     model_scope = scope
+    if re.search(r'留到|学到|待到', question):
+        prompt += ('\n用户问能否停留或自习到明确钟点时，将该钟点与当日证据中的开放截止比较，'
+                   '直接说明是否在公布开放时段内。不要只说截止是另一钟点，而漏掉用户的可否问题。')
+    if scope.get('exam_previous_day'):
+        prompt += ('\nquery_scope.exam_previous_day 是从本轮章程考试日期推算的前一日。'
+                   '该日期用于馆舍安排核对，按用户明确钟点与公告截止比较，是否开放仍只引馆舍原文。')
     period = scope.get('extension_period', {})
     if period.get('context_only'):
         claims = []
@@ -723,8 +758,21 @@ def _answer_personal_review(intent, evidence):
 
 def _answer_exam_steps(intent, evidence):
     claims, gaps = [], []
+    subjects = intent.get('schedule_subjects', ())
+    if subjects:
+        query = '、'.join(subjects) + '哪天几点开考？'
+        facts = schedule_facts(query, evidence)
+        for fact in facts:
+            day = date.fromisoformat(fact['date'])
+            claims.append(dict(text=f"{fact['subject']}于{day.year}年{day.month}月{day.day}日{fact['clock']}开考。",
+                               citations=[dict(id=row['id'], quote=row['text'])
+                                          for row in (fact['year_row'], fact['subject_row'])]))
+        if len({f['subject'] for f in facts}) < len(subjects):
+            gaps.append('本轮证据不足以同时确认所问科目的公历年份、日期和开考时刻。')
     for step, rows in exam_candidates(evidence, intent["purposes"], seat_source=intent["seat_source"],
-                                      ticket_source=intent.get("ticket_source")):
+                                      ticket_source=intent.get("ticket_source"), schedule_subjects=subjects):
+        if step == 'subject_schedule' or step == 'first_exam_date' and subjects:
+            continue
         cited = False
         if rows:
             row = rows[0]

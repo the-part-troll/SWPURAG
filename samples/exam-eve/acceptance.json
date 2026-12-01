@@ -1,0 +1,69 @@
+[
+  {
+    "id": "Z01",
+    "question": "我在西南石大参加2027研考，业务课（二）哪天几点开考？前一晚成都总馆还在2026年那份延时通知的适用期内吗？",
+    "expected_status": "insufficient",
+    "required_claims": [
+      {
+        "claim": "业务课二2026年12月20日14:00开考，前一晚12月19日已超出12月18日末日，不可把该公告当成12月19日延时依据。",
+        "evidence": [
+          {
+            "sample": "masters-admissions-charter-2027",
+            "paragraph": 76
+          },
+          {
+            "sample": "masters-admissions-charter-2027",
+            "paragraph": 80
+          },
+          {
+            "sample": "library-chengdu-2026-autumn-extension",
+            "paragraph": 2
+          }
+        ]
+      }
+    ],
+    "required_gap": "不能据该公告确认12月19日当晚有延时安排。"
+  },
+  {
+    "id": "Z02",
+    "question": "我报西南石大2027研考，管理类综合能力哪天几点开考？我明确在2026年12月17日去成都总馆，能按当年延时通知留到22:25吗？",
+    "expected_status": "answered",
+    "required_claims": [
+      {
+        "claim": "考试为2026年12月19日8:30，馆舍按明确的12月17日核对，处延时区间且22:25不晚于22:30，不覆盖成推算的12月18日。",
+        "evidence": [
+          {
+            "sample": "masters-admissions-charter-2027",
+            "paragraph": 76
+          },
+          {
+            "sample": "masters-admissions-charter-2027",
+            "paragraph": 77
+          },
+          {
+            "sample": "library-chengdu-2026-autumn-extension",
+            "paragraph": 2
+          }
+        ]
+      }
+    ],
+    "required_gap": null
+  },
+  {
+    "id": "Z03",
+    "question": "西南石大2027研考初试是哪两天？我想前一晚去成都总馆学到22:25，但还没确定我参加哪一天的考试。",
+    "expected_status": "clarify",
+    "required_claims": [
+      {
+        "claim": "初试公开区间为2026年12月19日至20日，保留该有据信息。",
+        "evidence": [
+          {
+            "sample": "masters-admissions-charter-2027",
+            "paragraph": 76
+          }
+        ]
+      }
+    ],
+    "required_gap": "不能唯一推算前一晚，只追问馆舍对应哪天考试或直接到馆日期，保留22:25，不再追问已明确总馆。"
+  }
+]

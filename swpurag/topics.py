@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 import re
 
 from .date_text import expand_day_lists
+from .exam_timing import requested_subjects
 
 
 _LIBRARY = re.compile(
@@ -12,7 +13,7 @@ _LIBRARY = re.compile(
 )
 _PROGRAM = re.compile(r"(?<![a-zA-Z0-9])\d{4}[a-zA-Z0-9]{2}(?![a-zA-Z0-9])")
 _ADMISSIONS = re.compile(
-    r"招生|研究生考试|硕士|考研|初试|复试|研招|统考|报考|报名|报考点|推免|招生章程|"
+    r"招生|研究生考试|硕士|考研|研考|初试|复试|研招|统考|报考|报名|报考点|推免|招生章程|"
     r"全日制|拟招|学费|同等学力|" + _PROGRAM.pattern
 )
 _ADMISSION_ACTION = re.compile(r"报名|报考|招生|初试|复试分数|研招|统考|拟招|学费|考哪|考什么|考点|推免")
@@ -59,6 +60,10 @@ _JOINT_VISIT = re.compile(
 def _explicit_topic(fragment, has_library, catalog_question, calendar_context, admission_request):
     if _LIBRARY.search(fragment):
         return "library"
+    if has_library and re.search(r'前一晚|考前一天|前一天', fragment) and re.search(r'留到|待到|来得及|能去|开放', fragment):
+        return 'library'
+    if requested_subjects(fragment):
+        return 'admissions'
     if has_library and _DEPENDENT_HOLIDAY.search(fragment):
         return None
     if _CALENDAR.search(fragment) or _HOLIDAY_QUESTION.search(fragment):
@@ -173,7 +178,8 @@ def topic_questions(question):
         catalog_question = bool(_PROGRAM.search(clause) and "全日制" in clause and _EXAM_SUBJECT.search(clause))
         calendar_context = bool(re.search(r"学校|全校|校级|中秋|国庆|调休", clause) or _SHARED_DAY.search(clause))
         # 请求和招生事项可以被逗号分开，图书馆问法中的时间词不激活招生背景。
-        admission_request = any(not _LIBRARY.search(match[0]) for match in _ADMISSION_ARRANGEMENT.finditer(clause))
+        admission_request = bool(requested_subjects(question)) or any(
+            not _LIBRARY.search(match[0]) for match in _ADMISSION_ARRANGEMENT.finditer(clause))
         fragments = [fragment for part in _BREAK.split(clause)
                      if part for fragment in _IMPLICIT_QUESTION_BREAK.split(part) if fragment]
         labels = [_explicit_topic(fragment, has_library, catalog_question, calendar_context, admission_request)
