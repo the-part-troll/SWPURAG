@@ -1,0 +1,25 @@
+{
+  "minimum_body_chars": 100,
+  "body_selectors": ["#vsb_content", ".v_news_content"],
+  "columns": [
+    {
+      "url": "https://www.swpu.edu.cn/xgb/xszzgl_L/zzzn.htm",
+      "article_pattern": "/xgb/info/1038/[0-9]+\\.htm",
+      "path_prefix": "/xgb/info/1038/",
+      "source_key": "student-aid-guides",
+      "topic": "student_aid",
+      "unit": "西南石油大学学生资助管理中心",
+      "include": "资助政策|奖助学金|社会保障卡|助学贷款|办理流程|申请流程|认定工作流程|实施细则",
+      "exclude": "2025版|2022版"
+    },
+    {
+      "url": "https://www.swpu.edu.cn/xgb/xszzgl_L/tzgg.htm",
+      "article_pattern": "/xgb/info/1035/[0-9]+\\.htm",
+      "path_prefix": "/xgb/info/1035/",
+      "source_key": "student-aid-notices",
+      "topic": "student_aid",
+      "unit": "西南石油大学学生资助管理中心",
+      "include": "困难专项资助|困难研究生认定|困难学生|开学季学生资助|圆梦基金|年度研究生各项奖助学金评定"
+    }
+  ]
+}

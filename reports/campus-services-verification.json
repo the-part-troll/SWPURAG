@@ -1,0 +1,24 @@
+{
+  "stats": {
+    "sources": 13,
+    "documents": 49,
+    "versions": 49,
+    "chunks": 1820,
+    "attempts": 66,
+    "failed_attempts": 0
+  },
+  "regression_records": 134,
+  "all_134_ranks_unchanged": true,
+  "unit_tests": 123,
+  "citations_verified": 44,
+  "known_remaining_case": "SA07",
+  "remaining_image_documents": 8,
+  "default_sha256": "e2b395bf4381a5982facee613981204afa4f7d485cdac2fff84c453c90a38788",
+  "source_sha256": {
+    "swpurag\\collect.py": "9d64bec351f4f0b10abbddb370a9eaf58743c54938ba9c8b3f2de848d41bcb21",
+    "swpurag\\public_services.py": "15f22aa771b4c40abfecc2d534ff09b9c66eb29c1fd4a09fb75d3e1009e8f0f8",
+    "swpurag\\service_domains.json": "47ec787baafa343d1254143b60a401bb1b01cf8ac678e1306d198c38008b1a2c",
+    "swpurag\\answer.py": "8d68e124ff63cf9b05b8d0b01b889096f90fe760bf4bea2f9eaa86f85862ab81",
+    "swpurag\\topics.py": "ec91ff64c132799889ce30d064819bd78fbbbcadaa53465f6fa0bb6665bd1f4a"
+  }
+}

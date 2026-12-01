@@ -1,0 +1,34 @@
+{
+  "minimum_body_chars": 100,
+  "body_selectors": ["#vsb_content", ".v_news_content", ".list-right-text"],
+  "columns": [
+    {
+      "url": "https://www.swpu.edu.cn/dean/glwj/xjwj.htm",
+      "article_pattern": "/dean/info/3180/[0-9]+\\.htm",
+      "path_prefix": "/dean/info/3180/",
+      "source_key": "academic-policies",
+      "topic": "academic",
+      "unit": "西南石油大学教务处",
+      "include": "学士学位|选课|课程考核|考场规则|第二课堂|毕业设计|成绩管理|辅修|微专业",
+      "exclude": "推免|免试"
+    },
+    {
+      "url": "https://www.swpu.edu.cn/dean/",
+      "article_pattern": "/dean/xsfw/[^/]+\\.htm",
+      "path_prefix": "/dean/xsfw/",
+      "source_key": "academic-student-services",
+      "topic": "academic",
+      "unit": "西南石油大学教务处",
+      "include": "选课|成绩|证明|四六级|毕业"
+    },
+    {
+      "url": "https://www.swpu.edu.cn/dean/",
+      "article_pattern": "/dean/xyfw/[^/]+\\.htm",
+      "path_prefix": "/dean/xyfw/",
+      "source_key": "academic-alumni-services",
+      "topic": "academic",
+      "unit": "西南石油大学教务处",
+      "include": "成绩|证书|学历|学位|学信网"
+    }
+  ]
+}

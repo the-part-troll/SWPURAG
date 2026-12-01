@@ -21,6 +21,8 @@ CURRENT_MANIFESTS = (
     Path("samples/school-calendar/pages.json"),
     Path("samples/library-update/pages.json"),
     Path("samples/calendar-column/pages.json"),
+    Path("samples/campus-services/academic/pages.json"),
+    Path("samples/campus-services/aid/pages.json"),
 )
 SEPARATED_DATE = r"([0-9]+)\s*[/.]\s*([0-9]+)\s*[/.]\s*([0-9]+)"
 

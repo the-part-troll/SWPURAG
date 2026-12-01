@@ -1,6 +1,6 @@
 # 西南石油大学官网 RAG
 
-2026-11-12 建立。同一问答入口支持西南石油大学 **2027 年普通硕士招生**、**成都校区图书馆服务**与**校级放假与调休**。默认库有 **21 篇文档、833 个正文块**，包括 2025 年暑假、2026 年春秋两季的校级节假日安排，以及 2025 和 2026 年成都两馆的国庆、中秋开放安排。校情、公告和教师简介可用通用检索查询。
+2026-11-12 建立。同一问答入口支持**本科教务与证书办理、学生资助、2027 年普通硕士招生、成都校区图书馆服务、校级放假与调休**。默认库现有 **49 篇文档、1,820 个正文块、66 条导入记录**。新增教务和资助各 14 篇，含成绩核查、选课、缓考、辅修、毕业论文、证书补办、奖助与贷款等公开资料。校情、公告和教师简介可用通用检索查询。[本轮覆盖、验收与缺口](reports/campus-services.md)
 
 ## 环境配置
 
@@ -31,7 +31,7 @@ python -B -m swpurag ask "2026年12月18日成都二期图书馆晚上几点关�
 python -B -m swpurag ask "计算机与软件学院全日制085404初试第四门是什么？另外，成都总馆平时几点关门？"
 ```
 
-`ask` 先识别主题。招生默认按招生年度、学习方式、学院和专业范围检索，图书馆按校区、馆舍、服务和日期过滤。复合问题分别检索和引证，共用 Top 5。有会改变答案的缺失条件时先追问。`--retriever natural` 可复现原招生自然检索。
+`ask` 先识别主题。教务和资助共用按主题限定的通用词法检索，并保留条目标题与正文的关联。招生默认按招生年度、学习方式、学院和专业范围检索，图书馆按校区、馆舍、服务和日期过滤。复合问题分别检索和引证，共用 Top 5。有会改变答案的缺失条件时先追问。`--retriever natural` 可复现原招生自然检索。
 
 [图书馆与跨主题评测](reports/library-evaluation.md) · [图书馆来源清单](reports/library-sources.md) · [双目录范围对照](reports/admissions-catalog-scope.md) · [招生来源清单](reports/admissions-sources.md)
 
@@ -61,7 +61,7 @@ python -B -m swpurag serve --port 8765
 
 15 篇独立验证库的分段适用范围、个人审核答复和前后对照见 [扩库验收报告](reports/expansion-acceptance.md)。
 
-当前 21 篇默认库的验收、实测及回滚见 [校历资料验收与切换](reports/calendar-column-promotion.md)。此前的扩库记录见 [19 篇图书馆资料更新](reports/library-update-promotion.md)、[18 篇默认库切换](reports/school-calendar-promotion.md)、[图书馆假期日期修订](reports/library-holiday-promotion.md) 与 [15 篇默认库更新](reports/default-corpus-promotion.md)。
+21 篇历史基线的验收、实测及回滚见 [校历资料验收与切换](reports/calendar-column-promotion.md)。此前的扩库记录见 [19 篇图书馆资料更新](reports/library-update-promotion.md)、[18 篇默认库切换](reports/school-calendar-promotion.md)、[图书馆假期日期修订](reports/library-holiday-promotion.md) 与 [15 篇默认库更新](reports/default-corpus-promotion.md)。
 
 学工部「推荐阅读」归档可用 `python -B -m swpurag.discover plan --column school-calendar` 生成计划。[离线对照、复跑命令与 U03/U04 浏览器补验](reports/calendar-column-discovery.md)
 
@@ -112,7 +112,7 @@ python -B -m swpurag serve --port 8765
 
 ## 运行方式
 
-在已激活 `SWPU_RAG` 的终端进入项目目录。从空库依次离线回放六份清单，可重建 **21 篇、833 个正文块**并生成 **22 条**本次导入记录。第五份清单回放 2026 年延时公告的复核收据和 2025 年图书馆假期公告，第六份清单回放 2025 年暑假和 2026 年春季法定节假日两份校级通知。当前默认库保留切换前的 34 条记录，共有 38 条。[2025 年图书馆假期日期标注依据](samples/library-update/holiday-calendar-provenance.json)
+在已激活 `SWPU_RAG` 的终端进入项目目录。从空库依次离线回放下列八份清单，可重建 **49 篇、1,820 个正文块**并生成 **50 条**本次导入记录。第五份清单回放 2026 年延时公告的复核收据和 2025 年图书馆假期公告，第六份清单回放 2025 年暑假和 2026 年春季法定节假日两份校级通知。当前默认库保留扩栏前的 38 条记录，共有 66 条。[2025 年图书馆假期日期标注依据](samples/library-update/holiday-calendar-provenance.json)
 
 ```powershell
 Set-Location 'P:\SWPURAG'
@@ -123,6 +123,8 @@ python -B -m swpurag import --manifest samples/library-discovery/pages.json --ca
 python -B -m swpurag import --manifest samples/school-calendar/pages.json --captures samples/school-calendar/captures.json
 python -B -m swpurag import --manifest samples/library-update/pages.json --captures samples/library-update/captures.json
 python -B -m swpurag import --manifest samples/calendar-column/pages.json --captures samples/calendar-column/captures.json
+python -B -m swpurag import --manifest samples/campus-services/academic/pages.json --captures samples/campus-services/academic/captures.json
+python -B -m swpurag import --manifest samples/campus-services/aid/pages.json --captures samples/campus-services/aid/captures.json
 ```
 
 回滚到 **19 篇、828 块、34 条导入记录**时，先关闭本地演示和导入窗口，再从 `data/local/calendar-column-promotion/before.sqlite3` 恢复。[回滚命令](reports/calendar-column-promotion.md#回滚)

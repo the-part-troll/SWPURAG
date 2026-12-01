@@ -5,6 +5,7 @@ import re
 
 from .date_text import expand_day_lists
 from .exam_timing import requested_subjects
+from .public_services import service_topic
 
 
 _LIBRARY = re.compile(
@@ -60,6 +61,9 @@ _JOINT_VISIT = re.compile(
 def _explicit_topic(fragment, has_library, catalog_question, calendar_context, admission_request):
     if _LIBRARY.search(fragment):
         return "library"
+    service = service_topic(fragment)
+    if service:
+        return service
     if has_library and re.search(r'前一晚|考前一天|前一天', fragment) and re.search(r'留到|待到|来得及|能去|开放', fragment):
         return 'library'
     if requested_subjects(fragment):

@@ -1,0 +1,224 @@
+[
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12791.htm",
+    "fetched_at": "2026-12-01T21:45:27+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/info/3180/12791.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "c43c3017d086aafaa43830bf6c5f965089ae8e0f323fd7acf46b92cb89e283e7",
+    "raw_path": "raw/c43c3017d086aafaa43830bf6c5f965089ae8e0f323fd7acf46b92cb89e283e7.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12801.htm",
+    "fetched_at": "2026-12-01T21:45:29+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/info/3180/12801.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "6891b7e79e9747f579942ac9129ebb5c92ef4b3aad639045f47117e85a401864",
+    "raw_path": "raw/6891b7e79e9747f579942ac9129ebb5c92ef4b3aad639045f47117e85a401864.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12751.htm",
+    "fetched_at": "2026-12-01T21:45:30+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/info/3180/12751.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "a9ee3ee8a1436b2c4ed278f73e567faa034c4e8ad192014f3f946538ca9ac24b",
+    "raw_path": "raw/a9ee3ee8a1436b2c4ed278f73e567faa034c4e8ad192014f3f946538ca9ac24b.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12741.htm",
+    "fetched_at": "2026-12-01T21:45:32+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/info/3180/12741.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "5ed32822908b7ca3bbfc3b5d123ea47f8794bb20a7ea3ea145cef2ceb76a14e7",
+    "raw_path": "raw/5ed32822908b7ca3bbfc3b5d123ea47f8794bb20a7ea3ea145cef2ceb76a14e7.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12721.htm",
+    "fetched_at": "2026-12-01T21:45:33+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/info/3180/12721.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "e2cdd1fde50e9ed5924d01bc6267f4208cfcc22788c1897b231aa3fab7fa35a5",
+    "raw_path": "raw/e2cdd1fde50e9ed5924d01bc6267f4208cfcc22788c1897b231aa3fab7fa35a5.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12711.htm",
+    "fetched_at": "2026-12-01T21:45:35+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/info/3180/12711.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "44d57cb1b65a3669a4af4e91b73f2f6c55993b6392e86420ce5df5c37a639d6f",
+    "raw_path": "raw/44d57cb1b65a3669a4af4e91b73f2f6c55993b6392e86420ce5df5c37a639d6f.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12701.htm",
+    "fetched_at": "2026-12-01T21:45:37+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/info/3180/12701.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "3f06860ee6a08aa90fa2ccfea27daac7d9499a5265826badd3a38dba7ea6e5ab",
+    "raw_path": "raw/3f06860ee6a08aa90fa2ccfea27daac7d9499a5265826badd3a38dba7ea6e5ab.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12691.htm",
+    "fetched_at": "2026-12-01T20:49:50+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/info/3180/12691.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "d54d4485f3667ed2bc6903de44ff5c29b6ac2b8e36b149dc4eaa26897a34ee62",
+    "raw_path": "raw/d54d4485f3667ed2bc6903de44ff5c29b6ac2b8e36b149dc4eaa26897a34ee62.html",
+    "seed_id": "academic-grades-policy"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12681.htm",
+    "fetched_at": "2026-12-01T21:45:38+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/info/3180/12681.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "4f32637637e87eb85472d21c36d4d52b7007b04dee3cf128b4179d9b2d6a0e43",
+    "raw_path": "raw/4f32637637e87eb85472d21c36d4d52b7007b04dee3cf128b4179d9b2d6a0e43.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12671.htm",
+    "fetched_at": "2026-12-01T21:45:40+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/info/3180/12671.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "137b710bca1b8d4f975f55e4258fd53de99f927a23fc3c1c9354a2aa29ba56cf",
+    "raw_path": "raw/137b710bca1b8d4f975f55e4258fd53de99f927a23fc3c1c9354a2aa29ba56cf.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12821.htm",
+    "fetched_at": "2026-12-01T21:45:41+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/info/3180/12821.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "b9bd80f8036dd4f2d697f9e0565313896cc6d4076ac9ba1d88674dee7a0f0ed7",
+    "raw_path": "raw/b9bd80f8036dd4f2d697f9e0565313896cc6d4076ac9ba1d88674dee7a0f0ed7.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xsfw/bksxk.htm",
+    "fetched_at": "2026-12-01T21:45:43+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/xsfw/bksxk.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "eed4cbbab079fdcabf1458e6aa2ac0f20ab7a7ea209aa478ea249af0f7a03ad3",
+    "raw_path": "raw/eed4cbbab079fdcabf1458e6aa2ac0f20ab7a7ea209aa478ea249af0f7a03ad3.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xsfw/syxkxt.htm",
+    "fetched_at": "2026-12-01T21:45:44+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/xsfw/syxkxt.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "5195e57038f38d6c87bb7bac3d4d1e663a35f6dcd59faab0049689265bde1ad7",
+    "raw_path": "raw/5195e57038f38d6c87bb7bac3d4d1e663a35f6dcd59faab0049689265bde1ad7.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xsfw/bkszdzm.htm",
+    "fetched_at": "2026-12-01T21:45:46+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/xsfw/bkszdzm.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "d2e2aa9ed2b4a61e9834cf36f3f84cf1dab25b27d52bec28a6c5e9642779d7eb",
+    "raw_path": "raw/d2e2aa9ed2b4a61e9834cf36f3f84cf1dab25b27d52bec28a6c5e9642779d7eb.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xsfw/sljks.htm",
+    "fetched_at": "2026-12-01T21:45:47+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/xsfw/sljks.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "7225d5eba06d17956e2de2a74a4565cf86bf9c1cd64f061c70cf19d2b4fd35a6",
+    "raw_path": "raw/7225d5eba06d17956e2de2a74a4565cf86bf9c1cd64f061c70cf19d2b4fd35a6.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xsfw/bysj_lw_.htm",
+    "fetched_at": "2026-12-01T21:45:49+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/xsfw/bysj_lw_.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "b277714b0a3a771bd71636c72121352c955e7ea1a2ec8156ee32b1a8f621c1d4",
+    "raw_path": "raw/b277714b0a3a771bd71636c72121352c955e7ea1a2ec8156ee32b1a8f621c1d4.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xsfw/kscjhc.htm",
+    "fetched_at": "2026-12-01T20:49:49+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/xsfw/kscjhc.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "e6f1fadc34b92d70edd4a9d766d2357acb250c106068626a8184c0306a0316c2",
+    "raw_path": "raw/e6f1fadc34b92d70edd4a9d766d2357acb250c106068626a8184c0306a0316c2.html",
+    "seed_id": "academic-grade-review"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xsfw/cjzms.htm",
+    "fetched_at": "2026-12-01T21:45:50+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/xsfw/cjzms.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "b883e02a80517bfaddb178712c0755a784a69d39567ded1b713a361fd34a68b1",
+    "raw_path": "raw/b883e02a80517bfaddb178712c0755a784a69d39567ded1b713a361fd34a68b1.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xyfw/cjzmdy.htm",
+    "fetched_at": "2026-12-01T21:45:52+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/xyfw/cjzmdy.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "59a23d965ce3bfdb24358e52334e4f3de3f37e9301445e7525789a3b8df243b3",
+    "raw_path": "raw/59a23d965ce3bfdb24358e52334e4f3de3f37e9301445e7525789a3b8df243b3.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xyfw/zsbb.htm",
+    "fetched_at": "2026-12-01T21:45:53+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/xyfw/zsbb.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "dcaf5e65458374638140e7572bc9c2f4599c53749c60eaeeae525ca323a6f9cc",
+    "raw_path": "raw/dcaf5e65458374638140e7572bc9c2f4599c53749c60eaeeae525ca323a6f9cc.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xyfw/xlxwzm.htm",
+    "fetched_at": "2026-12-01T21:45:55+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/xyfw/xlxwzm.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "b0d188198bd831b07a49e9d58a8db6a2286cf968e8fcf94a37d34645f82af146",
+    "raw_path": "raw/b0d188198bd831b07a49e9d58a8db6a2286cf968e8fcf94a37d34645f82af146.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xyfw/xxwxgwt.htm",
+    "fetched_at": "2026-12-01T21:45:56+08:00",
+    "final_url": "https://www.swpu.edu.cn/dean/xyfw/xxwxgwt.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "409841ac64eb46ef2d7bb3ea2be3da91e1aa19a15a01e530e2144e25c63ce9b7",
+    "raw_path": "raw/409841ac64eb46ef2d7bb3ea2be3da91e1aa19a15a01e530e2144e25c63ce9b7.html"
+  }
+]

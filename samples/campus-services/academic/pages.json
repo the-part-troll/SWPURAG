@@ -1,0 +1,254 @@
+[
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12791.htm",
+    "topic": "academic",
+    "unit": "西南石油大学教务处",
+    "path_prefix": "/dean/info/3180/",
+    "source_key": "academic-policies",
+    "id": "academic-dean-info-3180-12791-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": ".v_news_content",
+    "verified_title": "西南石油大学学士学位授予办法",
+    "extracted_blocks": 52,
+    "discovered_from": "https://www.swpu.edu.cn/dean/glwj/xjwj.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12801.htm",
+    "topic": "academic",
+    "unit": "西南石油大学教务处",
+    "path_prefix": "/dean/info/3180/",
+    "source_key": "academic-policies",
+    "id": "academic-dean-info-3180-12801-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": ".v_news_content",
+    "verified_title": "西南石油大学本科学生选课管理办法",
+    "extracted_blocks": 17,
+    "discovered_from": "https://www.swpu.edu.cn/dean/glwj/xjwj.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12751.htm",
+    "topic": "academic",
+    "unit": "西南石油大学教务处",
+    "path_prefix": "/dean/info/3180/",
+    "source_key": "academic-policies",
+    "id": "academic-dean-info-3180-12751-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": ".v_news_content",
+    "verified_title": "西南石油大学本科学生课程考核管理办法",
+    "extracted_blocks": 91,
+    "discovered_from": "https://www.swpu.edu.cn/dean/glwj/xjwj.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12741.htm",
+    "topic": "academic",
+    "unit": "西南石油大学教务处",
+    "path_prefix": "/dean/info/3180/",
+    "source_key": "academic-policies",
+    "id": "academic-dean-info-3180-12741-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": ".v_news_content",
+    "verified_title": "西南石油大学考场规则",
+    "extracted_blocks": 12,
+    "discovered_from": "https://www.swpu.edu.cn/dean/glwj/xjwj.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12721.htm",
+    "topic": "academic",
+    "unit": "西南石油大学教务处",
+    "path_prefix": "/dean/info/3180/",
+    "source_key": "academic-policies",
+    "id": "academic-dean-info-3180-12721-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": ".v_news_content",
+    "verified_title": "西南石油大学本科生第二课堂管理及实施办法",
+    "extracted_blocks": 88,
+    "discovered_from": "https://www.swpu.edu.cn/dean/glwj/xjwj.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12711.htm",
+    "topic": "academic",
+    "unit": "西南石油大学教务处",
+    "path_prefix": "/dean/info/3180/",
+    "source_key": "academic-policies",
+    "id": "academic-dean-info-3180-12711-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": ".v_news_content",
+    "verified_title": "西南石油大学本科生毕业设计（论文）工作管理办法",
+    "extracted_blocks": 167,
+    "discovered_from": "https://www.swpu.edu.cn/dean/glwj/xjwj.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12701.htm",
+    "topic": "academic",
+    "unit": "西南石油大学教务处",
+    "path_prefix": "/dean/info/3180/",
+    "source_key": "academic-policies",
+    "id": "academic-dean-info-3180-12701-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": ".v_news_content",
+    "verified_title": "西南石油大学本科生毕业设计（论文）抄袭检测实施办法",
+    "extracted_blocks": 28,
+    "discovered_from": "https://www.swpu.edu.cn/dean/glwj/xjwj.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12691.htm",
+    "topic": "academic",
+    "unit": "西南石油大学教务处",
+    "path_prefix": "/dean/info/3180/",
+    "source_key": "academic-policies",
+    "id": "academic-dean-info-3180-12691-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": ".v_news_content",
+    "verified_title": "西南石油大学本科学生成绩管理办法",
+    "extracted_blocks": 52,
+    "discovered_from": "https://www.swpu.edu.cn/dean/glwj/xjwj.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12681.htm",
+    "topic": "academic",
+    "unit": "西南石油大学教务处",
+    "path_prefix": "/dean/info/3180/",
+    "source_key": "academic-policies",
+    "id": "academic-dean-info-3180-12681-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": ".v_news_content",
+    "verified_title": "西南石油大学本科学生辅修专业修读及辅修学士学位授予管理办法",
+    "extracted_blocks": 36,
+    "discovered_from": "https://www.swpu.edu.cn/dean/glwj/xjwj.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12671.htm",
+    "topic": "academic",
+    "unit": "西南石油大学教务处",
+    "path_prefix": "/dean/info/3180/",
+    "source_key": "academic-policies",
+    "id": "academic-dean-info-3180-12671-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": ".v_news_content",
+    "verified_title": "西南石油大学本科微专业建设与管理办法",
+    "extracted_blocks": 35,
+    "discovered_from": "https://www.swpu.edu.cn/dean/glwj/xjwj.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/info/3180/12821.htm",
+    "topic": "academic",
+    "unit": "西南石油大学教务处",
+    "path_prefix": "/dean/info/3180/",
+    "source_key": "academic-policies",
+    "id": "academic-dean-info-3180-12821-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": ".v_news_content",
+    "verified_title": "关于进一步强化本科课程考核评价的规定",
+    "extracted_blocks": 29,
+    "discovered_from": "https://www.swpu.edu.cn/dean/glwj/xjwj.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xsfw/syxkxt.htm",
+    "topic": "academic",
+    "unit": "西南石油大学教务处",
+    "path_prefix": "/dean/xsfw/",
+    "source_key": "academic-student-services",
+    "id": "academic-dean-xsfw-syxkxt-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": "#vsb_content",
+    "verified_title": "实验选课系统",
+    "extracted_blocks": 1,
+    "discovered_from": "https://www.swpu.edu.cn/dean/"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xsfw/kscjhc.htm",
+    "topic": "academic",
+    "unit": "西南石油大学教务处",
+    "path_prefix": "/dean/xsfw/",
+    "source_key": "academic-student-services",
+    "id": "academic-dean-xsfw-kscjhc-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": "#vsb_content",
+    "verified_title": "考试成绩核查",
+    "extracted_blocks": 1,
+    "discovered_from": "https://www.swpu.edu.cn/dean/"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xyfw/zsbb.htm",
+    "topic": "academic",
+    "unit": "西南石油大学教务处",
+    "path_prefix": "/dean/xyfw/",
+    "source_key": "academic-alumni-services",
+    "id": "academic-dean-xyfw-zsbb-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": "#vsb_content",
+    "verified_title": "证书补办",
+    "extracted_blocks": 7,
+    "discovered_from": "https://www.swpu.edu.cn/dean/"
+  }
+]

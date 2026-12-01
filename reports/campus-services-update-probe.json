@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "update": {
+    "status": "updated",
+    "url": "https://www.swpu.edu.cn/dean/xsfw/kscjhc.htm",
+    "document_id": 34,
+    "version_id": 50,
+    "current_version_id": 50,
+    "is_current": true,
+    "latest_success_fetched_at": "2026-12-01T20:49:50+08:00",
+    "attempt_id": 67,
+    "chunk_count": 1
+  },
+  "failure": {
+    "status": "failed",
+    "url": "https://www.swpu.edu.cn/dean/xsfw/kscjhc.htm",
+    "attempt_id": 68,
+    "error": "synthetic network failure"
+  },
+  "prior_version_retained": true,
+  "latest_valid_version_retained": true
+}

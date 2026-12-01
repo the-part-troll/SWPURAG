@@ -1,0 +1,90 @@
+[
+  {
+    "url": "https://www.swpu.edu.cn/dean/xsfw/bksxk.htm",
+    "title": "本科生选课",
+    "reason": "No unique configured body region",
+    "images": [
+      "https://www.swpu.edu.cn/dean/img/logo.png",
+      "https://www.swpu.edu.cn/dean/img/e8b.jpg",
+      "https://www.swpu.edu.cn/dean/img/qrcode.jpg",
+      "https://www.swpu.edu.cn/dean/img/qrcode.jpg"
+    ]
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xsfw/bkszdzm.htm",
+    "title": "本科生在读证明",
+    "reason": "Body region has no text",
+    "images": [
+      "https://www.swpu.edu.cn/dean/img/logo.png",
+      "https://www.swpu.edu.cn/dean/img/e8b.jpg",
+      "https://www.swpu.edu.cn/dean/img/qrcode.jpg",
+      "https://www.swpu.edu.cn/dean/img/qrcode.jpg"
+    ]
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xsfw/sljks.htm",
+    "title": "四六级考试",
+    "reason": "No unique configured body region",
+    "images": [
+      "https://www.swpu.edu.cn/dean/img/logo.png",
+      "https://www.swpu.edu.cn/dean/img/e8b.jpg",
+      "https://www.swpu.edu.cn/dean/img/qrcode.jpg",
+      "https://www.swpu.edu.cn/dean/img/qrcode.jpg"
+    ]
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xsfw/bysj_lw_.htm",
+    "title": "毕业设计（论文）",
+    "reason": "Body region is shorter than the configured minimum",
+    "images": [
+      "https://www.swpu.edu.cn/dean/img/logo.png",
+      "https://www.swpu.edu.cn/dean/img/e8b.jpg",
+      "https://www.swpu.edu.cn/dean/img/qrcode.jpg",
+      "https://www.swpu.edu.cn/dean/img/qrcode.jpg"
+    ]
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xsfw/cjzms.htm",
+    "title": "成绩证明书",
+    "reason": "Body region has no text",
+    "images": [
+      "https://www.swpu.edu.cn/dean/img/logo.png",
+      "https://www.swpu.edu.cn/dean/img/e8b.jpg",
+      "https://www.swpu.edu.cn/dean/img/qrcode.jpg",
+      "https://www.swpu.edu.cn/dean/img/qrcode.jpg"
+    ]
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xyfw/cjzmdy.htm",
+    "title": "成绩证明打印",
+    "reason": "Body region has no text",
+    "images": [
+      "https://www.swpu.edu.cn/dean/img/logo.png",
+      "https://www.swpu.edu.cn/dean/img/e8b.jpg",
+      "https://www.swpu.edu.cn/dean/img/qrcode.jpg",
+      "https://www.swpu.edu.cn/dean/img/qrcode.jpg"
+    ]
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xyfw/xlxwzm.htm",
+    "title": "学历学位证明",
+    "reason": "Body region has no text",
+    "images": [
+      "https://www.swpu.edu.cn/dean/img/logo.png",
+      "https://www.swpu.edu.cn/dean/img/e8b.jpg",
+      "https://www.swpu.edu.cn/dean/img/qrcode.jpg",
+      "https://www.swpu.edu.cn/dean/img/qrcode.jpg"
+    ]
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dean/xyfw/xxwxgwt.htm",
+    "title": "学信网相关问题",
+    "reason": "No unique configured body region",
+    "images": [
+      "https://www.swpu.edu.cn/dean/img/logo.png",
+      "https://www.swpu.edu.cn/dean/img/e8b.jpg",
+      "https://www.swpu.edu.cn/dean/img/qrcode.jpg",
+      "https://www.swpu.edu.cn/dean/img/qrcode.jpg"
+    ]
+  }
+]

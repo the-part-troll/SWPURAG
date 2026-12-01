@@ -1,0 +1,440 @@
+﻿<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="Cache-Control" content="no-siteapp" />
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>政策指南-学工部、资助中心、心理中心</title><meta name="pageType" content="2">
+<meta name="pageTitle" content="政策指南">
+<META Name="keywords" Content="学工部、资助中心、心理中心" />
+
+    
+    <link rel="stylesheet" href="../2024newmb/css/common.css">
+    <link rel="stylesheet" href="../2024newmb/css/xgb.css">
+<!--Announced by Visual SiteBuilder 9-->
+<script language="javascript" src="../_sitegray/_sitegray.js"></script>
+<!-- CustomerNO:77656262657232307476475750555742000500014456 -->
+<link rel="stylesheet" type="text/css" href="../2024newmb/secondary-list-page.vsb.css" />
+<script type="text/javascript" src="/system/resource/js/vsbscreen.min.js" id="_vsbscreen" devices="pc|pad"></script>
+<script type="text/javascript" src="/system/resource/js/counter.js"></script>
+<script type="text/javascript">_jsq_(1038,'/2024newmb/secondary-list-page.jsp',-1,1439847585)</script>
+</head>
+<body>
+<!-- logo+搜索 -- -->
+    <header>
+        <div class="zq-head">
+            <!-- 校徽 校名 院名展示-->
+            <div class="logo-show">
+<!-- 网站logo图片地址请在本组件"内容配置-网站logo"处填写 -->
+<a href="../index.htm" title="201801112-党委学生工作部" class="logoStyle"><img src="../2024newmb/images/xglogo.png" width="1000" height="69" border="0" alt="201801112-党委学生工作部" title="201801112-党委学生工作部"></a></div>
+            <div class="search"><!-- 3.1.3版本 -->
+
+
+
+<script language="javascript" src="/system/resource/js/base64.js"></script><script language="javascript" src="/system/resource/js/jquery/jquery-latest.min.js"></script><script language="javascript" src="/system/resource/vue/vue.js"></script><script language="javascript" src="/system/resource/vue/bluebird.min.js"></script><script language="javascript" src="/system/resource/vue/axios.js"></script><script language="javascript" src="/system/resource/vue/polyfill.js"></script><script language="javascript" src="/system/resource/vue/token.js"></script><LINK href="/system/resource/vue/static/element/index.css" type="text/css" rel="stylesheet"><script language="javascript" src="/system/resource/vue/static/element/index.js"></script><script language="javascript" src="/system/resource/vue/static/public.js"></script><script language="javascript" src="/system/resource/openapp/search/js/containsHtmlTags.js"></script><script language="javascript" src="/system/resource/openapp/search/layui/layui.js"></script><style>
+    #appu1 .qwss{
+        height: 31px;
+        font-size: 12px;
+        min-width: 190px;
+        max-width: 600px;
+        width: 60%;
+        margin-top: -15px;
+        outline: none;
+        padding-left: 10px;
+        border-radius: 2px;
+        border: 1px solid #e4e7ed;}
+    #appu1 .tj{
+        padding-left: 6px;
+        letter-spacing: 5px;
+        color: white;
+        min-width: 53px;
+        max-width: 150px;
+        height: 32px;
+        border: 0;
+        border-radius: 2px;
+        background-color: #1890FF;
+        position: relative;
+        top: 1px;
+        width: 20%;
+        margin-top: -15px;}
+</style>
+<div id="divu1"></div>
+<script type="text/html" id="htmlu1">
+    <div id="appu1">
+        <div v-if="!isError">
+            
+             <div style="display: flex;">
+ <input class="search-input"  autocomplete=off v-model=query.keyWord @keyup.enter="onSubmit">
+ <img class="search-icon" src="../2024newmb/images/search.png" alt="搜索按钮" value="" v-on:click="onSubmit()"/>
+ </div>
+        </div>
+        <div v-if="isError" style="color: #b30216; font-size:18px;text-align: center;padding:20px;">
+            应用维护中！
+        </div>
+    </div>
+</script>
+<script>
+    $("#divu1").html($("#htmlu1").text());
+</script>
+<script>
+    var appOwner = "1439847585";
+    var token = gettoken(10);
+    var urlPrefix = "/aop_component/";
+
+    jQuery.support.cors = true;
+    $.ajaxSetup({
+        beforeSend: function (request, settings) {
+            request.setRequestHeader("Authorization", token);
+            request.setRequestHeader("owner", appOwner);
+        }
+    });
+
+    new Vue({
+        el: "#appu1",
+        data: function () {
+            return {
+                query: {
+                    keyWord: "",//搜索关键词
+                    owner: appOwner,
+                    token: token,
+                    urlPrefix: urlPrefix,
+                    lang:"i18n_zh_CN"
+                },
+                isError: false
+            }
+        },
+        mounted: function () {
+            var _this = this;
+            // _this.init();
+        },
+        methods: {
+            init: function(){
+                $.ajax({
+                    url: "/aop_component//webber/search/test",
+                    type: "get",
+                    success: function (response) {
+                        if (response.code == "0000") {
+                        } else if (response.code == "220") {
+                            _this.isError = true;
+                            console.log(response);
+                        } else if (!response.code) {
+                            _this.isError = true;
+                            console.log(response);
+                        }
+                    },
+                    error: function (response) {
+                        _this.isError = true;
+                    }
+                });
+            },
+            onSubmit: function (e) {
+                var url = "/aop_views/search/modules/resultpc/soso.html";
+                if ("10" == "1" || "10" == "2") {
+                    url = "" + url;
+                }
+                var _this = this;
+                var query = _this.query;
+                if (url.indexOf("?") > -1) {
+                    url = url.split("?")[0];
+                }
+                if (query.keyWord) {
+                    var query = new Base64().encode(JSON.stringify(query));
+                    window.open(url + "?query=" + query);
+                } else {
+                    alert("请填写搜索内容")
+                }
+            },
+        }
+    })
+</script>
+
+<script>
+   var appElementu1 = document.querySelector("#appu1");
+   if (appElementu1 && appElementu1.__vue__) {
+
+   } else {
+      $("#divu1").html($("#htmlu1").text());
+      var appOwner = "1439847585";   
+      var urlPrefix = "/aop_component/";
+      var ifLogin="";
+      var token = ifLogin=='true'?gettoken(10, true).trim():'tourist';
+      if (containsHtmlTags(token) || !token) { 
+         token = 'tourist';
+      }
+      jQuery.support.cors = true;
+      $.ajaxSetup({
+        beforeSend: function (request, settings) {
+            request.setRequestHeader("Authorization", token);
+            request.setRequestHeader("owner", appOwner);
+        }
+      });
+      var queryInfou1 = {
+        query: {
+            keyWord: "",//搜索关键词
+            owner: appOwner,
+            token: token,
+            urlPrefix: urlPrefix,
+            lang:"i18n_zh_CN"
+        },
+        isError: false
+      };
+      function keyUpFunu1(e){
+        var theEvent = e || window.event;
+        var keyCode = theEvent.keyCode || theEvent.which || theEvent.charCode;
+        if(keyCode == 13){
+          onSubmitu1();
+        }
+      };
+
+      function onSubmitu1(e) {
+        queryInfou1.query.keyWord= $("#appu1  .qwss").val();
+        
+        var url = "/aop_views/search/modules/resultpc/soso.html";      
+        if ("10" == "1" || "10" == "2") {
+           url = "" + url;
+        }
+        var query = queryInfou1.query;
+        if (url.indexOf("?") > -1) {
+            url = url.split("?")[0];
+        }
+        if (query.keyWord) {
+            var query = new Base64().encode(JSON.stringify(query));
+            window.open(url + "?query=" + query);
+        } else {
+            alert("请填写搜索内容")
+        }
+      };
+   }
+</script></div>
+        </div>
+    <!-- 导航栏 -->
+     <div class="nav">
+       <div class="container">
+           <ul class="navbar_nav">
+<li class="dropdown shouye">
+      <a href="../bmgk.htm" class="top-title">
+           部门概况
+       </a>
+       <div class="dropdown_menu">
+         <a href="../bmgk/bmjj.htm">部门简介</a>
+         <a href="../bmgk/jg.htm">机构设置</a>
+         <a href="../bmgk/zb.htm">支部党建</a>
+       </div>
+  </li>
+<li class="dropdown shouye">
+      <a href="../flyfz_L/tzgg.htm" class="top-title">
+           辅导员发展
+       </a>
+       <div class="dropdown_menu">
+         <a href="../flyfz_L/tzgg.htm">通知公告</a>
+         <a href="../flyfz_L/dwkx.htm">队伍快讯</a>
+         <a href="../flyfz_L/gzzd.htm">规章制度</a>
+         <a href="../flyfz_L/fczs.htm">风采展示</a>
+         <a href="../flyfz_L/xxck.htm">学习参考</a>
+       </div>
+  </li>
+<li class="dropdown shouye">
+      <a href="../xsjygl_L/tzgg.htm" class="top-title">
+           学生教育管理
+       </a>
+       <div class="dropdown_menu">
+         <a href="../xsjygl_L/tzgg.htm">通知公告</a>
+         <a href="../xsjygl_L/gzdt.htm">工作动态</a>
+         <a href="../xsjygl_L/glzd.htm">管理制度</a>
+         <a href="../xsjygl_L/dacx.htm">档案查询</a>
+         <a href="../xsjygl_L/zlxz.htm">资料下载</a>
+       </div>
+  </li>
+<li class="dropdown shouye">
+      <a href="../wlwhjs_L/tzgg.htm" class="top-title">
+           网络文化建设
+       </a>
+       <div class="dropdown_menu">
+         <a href="../wlwhjs_L/tzgg.htm">通知公告</a>
+         <a href="../wlwhjs_L/tjdt.htm">网建动态</a>
+         <a href="https://www.yiban.cn/school/index/id/22017">石大易班</a>
+       </div>
+  </li>
+<li class="dropdown shouye">
+      <a href="../xsfzzd_L/tzggtb.htm" class="top-title">
+           学生发展指导
+       </a>
+       <div class="dropdown_menu">
+         <a href="../xsfzzd_L/tzggtb.htm">通知公告通报</a>
+         <a href="../xsfzzd_L/bfdt.htm">班风学风动态</a>
+         <a href="../xsfzzd_L/ldjykx.htm">劳动教育快讯</a>
+         <a href="../xsfzzd_L/jx.htm">素质教育简讯</a>
+         <a href="../xsfzzd_L/xsbyll.htm">学生榜样力量</a>
+         <a href="../xsfzzd_L/fzzlxz.htm">发展资料下载</a>
+       </div>
+  </li>
+<li class="dropdown shouye">
+      <a href="tzgg.htm" class="top-title active">
+           学生资助管理
+       </a>
+       <div class="dropdown_menu">
+         <a href="tzgg.htm">通知公告</a>
+         <a href="zzgs.htm">奖助公示</a>
+         <a href="zzzx.htm">资助资讯</a>
+         <a href="zzzn.htm">政策指南</a>
+         <a href="zlxz.htm">资料下载</a>
+         <a href="czgs.htm">成长故事</a>
+         <a href="lxwm.htm">联系我们</a>
+       </div>
+  </li>
+<li class="dropdown shouye">
+      <a href="../xlfz.htm" class="top-title">
+           心理发展服务
+       </a>
+       <div class="dropdown_menu">
+         <a href="../xlfz/zxgk_L/zxjj.htm">中心概况</a>
+         <a href="../xlfz/xwdt.htm">心闻动态</a>
+         <a href="../xlfz/xlzx_L/zxyyzn.htm">心理咨询</a>
+         <a href="https://xlzx.swpu.edu.cn/school/index.asp?school=44">心理测评</a>
+         <a href="../info/1548/58396.htm">心理数据云平台</a>
+         <a href="../xlfz/xlhd_L/hdfc.htm">心育活动</a>
+         <a href="../xlfz/jyjx.htm">教育教学</a>
+         <a href="../xlfz/xlbk.htm">心理百科</a>
+       </div>
+  </li>
+<li class="dropdown shouye">
+      <a href="../xssq.htm" class="top-title">
+           学生社区建设
+       </a>
+       <div class="dropdown_menu">
+         <a href="../xssq/sqgk.htm">社区概况</a>
+         <a href="../xssq/tzgg.htm">通知公告</a>
+         <a href="../xssq/sqdt.htm">社区动态</a>
+         <a href="../xssq/sqxt.htm">社区学堂</a>
+         <a href="../xssq/bsfw.htm">办事服务</a>
+         <a href="../xssq/sqxf.htm">社区先锋</a>
+         <a href="../xssq/mzgl.htm">民主管理</a>
+       </div>
+  </li>
+</ul>           
+       </div>
+     </div>
+    </header>
+  <!-- 图片展示 -->
+    <div class="sy-banner">    <script language="javascript" src="/system/resource/js/dynclicks.js"></script>
+<img src="../2024newmb/images/sybanner.jpg">
+
+</div>
+    <!-- 中间内容  -->
+    <div class="ejym-list-backgroud">
+        <div class="ejym-list">
+                <div class="left fl">
+                    <div class="colum"><h3>
+学生资助管理</h3></div>
+                    <div class="left-nav left-nav-bjtp">    <ul>
+                <li><a href="tzgg.htm">通知公告</a></li>
+        <li><a href="zzgs.htm">奖助公示</a></li>
+        <li><a href="zzzx.htm">资助资讯</a></li>
+        <li class="active"><a href="zzzn.htm">政策指南</a></li>
+        <li><a href="zlxz.htm">资料下载</a></li>
+        <li><a href="czgs.htm">成长故事</a></li>
+        <li><a href="lxwm.htm">联系我们</a></li>
+   </ul></div>
+                </div>
+                <div class="right">
+                    <div class="local fl">  
+<table class="winstyle1071399" cellspacing="0" cellpadding="0"><tr><td nowrap>当前位置：   
+<a href="../index.htm"><span class="fontstyle1071399">首页</span></a><span class="splitflagstyle1071399">>></span><a href="tzgg.htm"><span class="fontstyle1071399">学生资助管理</span></a><span class="splitflagstyle1071399">>></span><a href="zzzn.htm"><span class="fontstyle1071399">政策指南</span></a></td></tr></table></div>
+                    <div class="news-text">
+
+
+<script language="javascript" src="/system/resource/js/centerCutImg.js"></script><script language="javascript" src="/system/resource/js/ajax.js"></script><div>
+    <ul class="list-ul">
+            <li>
+            <a href="../info/1038/20415.htm" target="_blank" title="西南石油大学本科生资助政策简介（2026版）">西南石油大学本科生资助政策简介（2026版）</a>
+          <span class="fr"> 2026年08月31日</span>
+        </li> 
+        <li>
+            <a href="../info/1038/6354.htm" target="_blank" title="西南石油大学本科生奖助学金一览表（2026年版）">西南石油大学本科生奖助学金一览表（2026年版）</a>
+          <span class="fr"> 2025年06月24日</span>
+        </li> 
+        <li>
+            <a href="../info/1038/54976.htm" target="_blank" title="成都校区2026年成都市社会保障卡办理服务指南（学生版）">成都校区2026年成都市社会保障卡办理服务指南（学生版）</a>
+          <span class="fr"> 2026年10月26日</span>
+        </li> 
+        <li>
+            <a href="../info/1038/64426.htm" target="_blank" title="西南石油大学研究生资助政策简介（2026版）">西南石油大学研究生资助政策简介（2026版）</a>
+          <span class="fr"> 2026年09月01日</span>
+        </li> 
+        <li>
+            <a href="../2024newmb/content2024.jsp?urltype=news.NewsContentUrl&wbtreeid=1038&wbnewsid=23446" target="_blank" title="研究生无固定工资收入认定申请表及其证明（承诺）模板">研究生无固定工资收入认定申请表及其证明（承诺）模板</a>
+          <span class="fr"> 2025年06月24日</span>
+        </li> 
+        <li>
+            <a href="../info/1038/23436.htm" target="_blank" title="西南石油大学研究生奖助体系实施办法（2022版）">西南石油大学研究生奖助体系实施办法（2022版）</a>
+          <span class="fr"> 2025年06月24日</span>
+        </li> 
+        <li>
+            <a href="../info/1038/15245.htm" target="_blank" title="财政部 教育部 中国人民银行 金融监管总局关于调整完善国家助学贷款有关政策的通知">财政部 教育部 中国人民银行 金融监管总局关于调整完善国家助学贷款有关政策的通知</a>
+          <span class="fr"> 2024年11月01日</span>
+        </li> 
+        <li>
+            <a href="../info/1038/20435.htm" target="_blank" title="艰苦边远地区基层单位就业学费奖补办理流程">艰苦边远地区基层单位就业学费奖补办理流程</a>
+          <span class="fr"> 2024年09月24日</span>
+        </li> 
+        <li>
+            <a href="../info/1038/20434.htm" target="_blank" title="研究生“三助”申请流程">研究生“三助”申请流程</a>
+          <span class="fr"> 2024年09月24日</span>
+        </li> 
+        <li>
+            <a href="../info/1038/20433.htm" target="_blank" title="本科生勤工助学申请流程">本科生勤工助学申请流程</a>
+          <span class="fr"> 2024年09月24日</span>
+        </li> 
+        <li>
+            <a href="../info/1038/20432.htm" target="_blank" title="服兵役高等学校学生国家教育资助办理流程">服兵役高等学校学生国家教育资助办理流程</a>
+          <span class="fr"> 2024年09月24日</span>
+        </li> 
+        <li>
+            <a href="../info/1038/20430.htm" target="_blank" title="国家助学贷款办理流程">国家助学贷款办理流程</a>
+          <span class="fr"> 2024年09月24日</span>
+        </li> 
+        <li>
+            <a href="../info/1038/20429.htm" target="_blank" title="家庭经济困难学生认定工作流程">家庭经济困难学生认定工作流程</a>
+          <span class="fr"> 2024年09月24日</span>
+        </li> 
+        <li>
+            <a href="../info/1038/20414.htm" target="_blank" title="西南石油大学研究生资助政策简介（2025版）">西南石油大学研究生资助政策简介（2025版）</a>
+          <span class="fr"> 2024年09月19日</span>
+        </li> 
+        <li>
+            <a href="../info/1038/4585.htm" target="_blank" title="西南石油大学服兵役学生国家教育资助实施细则">西南石油大学服兵役学生国家教育资助实施细则</a>
+          <span class="fr"> 2024年09月19日</span>
+        </li> 
+    </ul>
+    <link rel="stylesheet" Content-type="text/css" href="/system/resource/css/pagedown/sys.css"><div class="pb_sys_common pb_sys_normal pb_sys_style1" style="margin-top:10px;padding-bottom:10px;text-align:center;"><span class="p_pages"><span class="p_first_d p_fun_d">首页</span><span class="p_prev_d p_fun_d">上页</span><span class="p_no_d">1</span><span class="p_no"><a href="zzzn/1.htm">2</a></span><span class="p_next p_fun"><a href="zzzn/1.htm">下页</a></span><span class="p_last p_fun"><a href="zzzn/1.htm">尾页</a></span></span> <span class="p_t">到第</span><span class="p_goto"><script language="javascript" src="/system/resource/js/gotopage.js"></script><input type="text" class="p_goto_input" maxlength="10" id="u7_goto" onkeydown="if(event.keyCode==13){_simple_list_gotopage_fun(2,&quot;u7_goto&quot;,2)}" spellcheck="false"></span><span class="p_t">页</span> <span class="p_goto"><a href="javascript:;" onclick="_simple_list_gotopage_fun(2,&quot;u7_goto&quot;,2)">跳转</a></span></div>
+</div><script>_showDynClickBatch(['dynclicks_u7_20415','dynclicks_u7_6354','dynclicks_u7_54976','dynclicks_u7_64426','dynclicks_u7_23446','dynclicks_u7_23436','dynclicks_u7_15245','dynclicks_u7_20435','dynclicks_u7_20434','dynclicks_u7_20433','dynclicks_u7_20432','dynclicks_u7_20430','dynclicks_u7_20429','dynclicks_u7_20414','dynclicks_u7_4585'],[20415,6354,54976,64426,23446,23436,15245,20435,20434,20433,20432,20430,20429,20414,4585],"wbnews", 1439847585)</script></div>
+                </div>
+        </div>
+    </div>
+     <!-- 版权 -->   
+    <div class="banquan">
+        <p><p style="text-align:center;">版权所有©西南石油大学党委学生工作部（处）、学生资助管理中心、心理发展与服务中心</p></p>
+    </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

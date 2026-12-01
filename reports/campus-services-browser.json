@@ -1,0 +1,20 @@
+{
+  "questions": [
+    {
+      "question": "本科课程成绩有疑问，成绩公布后几天内申请核查，申请交给谁？",
+      "observed": "本科教务与证书办理，三个工作日，交所在学院教学办公室",
+      "archive_url": "/archive/e6f1fadc34b92d70edd4a9d766d2357acb250c106068626a8184c0306a0316c2.html#L364",
+      "archive_clicked": true,
+      "line_text_verified": true
+    },
+    {
+      "question": "2026版本科生国家奖学金每人每年多少，哪些年级能申请？",
+      "observed": "学生资助，10000元，二年级及以上及其适用条件",
+      "archive_url": "/archive/9e3f98f1e4e6337adb109e36e24a90987d5f2265863ab4433f8977671285fec8.html#L340",
+      "archive_clicked": true,
+      "line_text_verified": true
+    }
+  ],
+  "server": "默认 data/corpus.sqlite3，127.0.0.1:8765",
+  "server_closed": true
+}

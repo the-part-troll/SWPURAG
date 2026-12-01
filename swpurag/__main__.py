@@ -14,9 +14,11 @@ from .capture import capture, validate_url
 from .ingest import import_capture
 from .retrieval import search_natural
 from .store import Store
+from .public_services import DOMAINS
 
 
 TOPIC_LABELS = {"admissions": "硕士招生", "library": "图书馆服务", "school_calendar": "校级放假与调休"}
+TOPIC_LABELS.update({topic: spec['label'] for topic, spec in DOMAINS.items()})
 
 
 def read_json(path):

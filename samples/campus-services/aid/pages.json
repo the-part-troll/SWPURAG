@@ -1,0 +1,268 @@
+[
+  {
+    "url": "https://www.swpu.edu.cn/xgb/info/1038/20415.htm",
+    "topic": "student_aid",
+    "unit": "西南石油大学学生资助管理中心",
+    "path_prefix": "/xgb/info/1038/",
+    "source_key": "student-aid-guides",
+    "id": "student_aid-xgb-info-1038-20415-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": "#vsb_content",
+    "published_at": "2026-08-31",
+    "verified_title": "西南石油大学本科生资助政策简介（2026版）",
+    "extracted_blocks": 122,
+    "discovered_from": "https://www.swpu.edu.cn/xgb/xszzgl_L/zzzn.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/xgb/info/1038/54976.htm",
+    "topic": "student_aid",
+    "unit": "西南石油大学学生资助管理中心",
+    "path_prefix": "/xgb/info/1038/",
+    "source_key": "student-aid-guides",
+    "id": "student_aid-xgb-info-1038-54976-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": "#vsb_content",
+    "published_at": "2026-10-26",
+    "verified_title": "成都校区2026年成都市社会保障卡办理服务指南（学生版）",
+    "extracted_blocks": 46,
+    "discovered_from": "https://www.swpu.edu.cn/xgb/xszzgl_L/zzzn.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/xgb/info/1038/64426.htm",
+    "topic": "student_aid",
+    "unit": "西南石油大学学生资助管理中心",
+    "path_prefix": "/xgb/info/1038/",
+    "source_key": "student-aid-guides",
+    "id": "student_aid-xgb-info-1038-64426-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": "#vsb_content",
+    "published_at": "2026-09-01",
+    "verified_title": "西南石油大学研究生资助政策简介（2026版）",
+    "extracted_blocks": 47,
+    "discovered_from": "https://www.swpu.edu.cn/xgb/xszzgl_L/zzzn.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/xgb/info/1038/15245.htm",
+    "topic": "student_aid",
+    "unit": "西南石油大学学生资助管理中心",
+    "path_prefix": "/xgb/info/1038/",
+    "source_key": "student-aid-guides",
+    "id": "student_aid-xgb-info-1038-15245-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": "#vsb_content",
+    "published_at": "2024-11-01",
+    "verified_title": "财政部 教育部 中国人民银行 金融监管总局关于调整完善国家助学贷款有关政策的通知",
+    "extracted_blocks": 10,
+    "discovered_from": "https://www.swpu.edu.cn/xgb/xszzgl_L/zzzn.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/xgb/info/1038/20435.htm",
+    "topic": "student_aid",
+    "unit": "西南石油大学学生资助管理中心",
+    "path_prefix": "/xgb/info/1038/",
+    "source_key": "student-aid-guides",
+    "id": "student_aid-xgb-info-1038-20435-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": ".v_news_content",
+    "published_at": "2024-09-24",
+    "verified_title": "艰苦边远地区基层单位就业学费奖补办理流程",
+    "extracted_blocks": 6,
+    "discovered_from": "https://www.swpu.edu.cn/xgb/xszzgl_L/zzzn.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/xgb/info/1038/20434.htm",
+    "topic": "student_aid",
+    "unit": "西南石油大学学生资助管理中心",
+    "path_prefix": "/xgb/info/1038/",
+    "source_key": "student-aid-guides",
+    "id": "student_aid-xgb-info-1038-20434-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": ".v_news_content",
+    "published_at": "2024-09-24",
+    "verified_title": "研究生“三助”申请流程",
+    "extracted_blocks": 5,
+    "discovered_from": "https://www.swpu.edu.cn/xgb/xszzgl_L/zzzn.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/xgb/info/1038/20433.htm",
+    "topic": "student_aid",
+    "unit": "西南石油大学学生资助管理中心",
+    "path_prefix": "/xgb/info/1038/",
+    "source_key": "student-aid-guides",
+    "id": "student_aid-xgb-info-1038-20433-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": ".v_news_content",
+    "published_at": "2024-09-24",
+    "verified_title": "本科生勤工助学申请流程",
+    "extracted_blocks": 4,
+    "discovered_from": "https://www.swpu.edu.cn/xgb/xszzgl_L/zzzn.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/xgb/info/1038/20432.htm",
+    "topic": "student_aid",
+    "unit": "西南石油大学学生资助管理中心",
+    "path_prefix": "/xgb/info/1038/",
+    "source_key": "student-aid-guides",
+    "id": "student_aid-xgb-info-1038-20432-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": ".v_news_content",
+    "published_at": "2024-09-24",
+    "verified_title": "服兵役高等学校学生国家教育资助办理流程",
+    "extracted_blocks": 5,
+    "discovered_from": "https://www.swpu.edu.cn/xgb/xszzgl_L/zzzn.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/xgb/info/1038/20430.htm",
+    "topic": "student_aid",
+    "unit": "西南石油大学学生资助管理中心",
+    "path_prefix": "/xgb/info/1038/",
+    "source_key": "student-aid-guides",
+    "id": "student_aid-xgb-info-1038-20430-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": ".v_news_content",
+    "published_at": "2024-09-24",
+    "verified_title": "国家助学贷款办理流程",
+    "extracted_blocks": 5,
+    "discovered_from": "https://www.swpu.edu.cn/xgb/xszzgl_L/zzzn.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/xgb/info/1038/4585.htm",
+    "topic": "student_aid",
+    "unit": "西南石油大学学生资助管理中心",
+    "path_prefix": "/xgb/info/1038/",
+    "source_key": "student-aid-guides",
+    "id": "student_aid-xgb-info-1038-4585-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": ".v_news_content",
+    "published_at": "2024-09-19",
+    "verified_title": "西南石油大学服兵役学生国家教育资助实施细则",
+    "extracted_blocks": 31,
+    "discovered_from": "https://www.swpu.edu.cn/xgb/xszzgl_L/zzzn.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/xgb/info/1035/66836.htm",
+    "topic": "student_aid",
+    "unit": "西南石油大学学生资助管理中心",
+    "path_prefix": "/xgb/info/1035/",
+    "source_key": "student-aid-notices",
+    "id": "student_aid-xgb-info-1035-66836-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": "#vsb_content",
+    "published_at": "2026-11-23",
+    "verified_title": "关于开展近期青海海西州德令哈市地震灾害致困学生临时困难专项资助的通知",
+    "extracted_blocks": 16,
+    "discovered_from": "https://www.swpu.edu.cn/xgb/xszzgl_L/tzgg.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/xgb/info/1035/65876.htm",
+    "topic": "student_aid",
+    "unit": "西南石油大学学生资助管理中心",
+    "path_prefix": "/xgb/info/1035/",
+    "source_key": "student-aid-notices",
+    "id": "student_aid-xgb-info-1035-65876-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": "#vsb_content",
+    "published_at": "2026-10-23",
+    "verified_title": "关于开展近期西藏那曲市巴青县地震灾害致困学生临时困难专项资助的通知",
+    "extracted_blocks": 16,
+    "discovered_from": "https://www.swpu.edu.cn/xgb/xszzgl_L/tzgg.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/xgb/info/1035/65096.htm",
+    "topic": "student_aid",
+    "unit": "西南石油大学学生资助管理中心",
+    "path_prefix": "/xgb/info/1035/",
+    "source_key": "student-aid-notices",
+    "id": "student_aid-xgb-info-1035-65096-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": "#vsb_content",
+    "published_at": "2026-09-22",
+    "verified_title": "关于开展2026年度研究生各项奖助学金评定工作的通知",
+    "extracted_blocks": 39,
+    "discovered_from": "https://www.swpu.edu.cn/xgb/xszzgl_L/tzgg.htm"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/xgb/info/1035/65006.htm",
+    "topic": "student_aid",
+    "unit": "西南石油大学学生资助管理中心",
+    "path_prefix": "/xgb/info/1035/",
+    "source_key": "student-aid-notices",
+    "id": "student_aid-xgb-info-1035-65006-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "公开办事指南与管理文件",
+    "minimum_body_chars": 100,
+    "date_labels": {
+      "published_at": "发布日期"
+    },
+    "body_selector": "#vsb_content",
+    "published_at": "2026-09-21",
+    "verified_title": "关于做好2026年“圆梦基金”评审推荐的工作通知",
+    "extracted_blocks": 19,
+    "discovered_from": "https://www.swpu.edu.cn/xgb/xszzgl_L/tzgg.htm"
+  }
+]

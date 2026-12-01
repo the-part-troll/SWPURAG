@@ -23,7 +23,7 @@
   <main class="workspace">
     <section class="question-panel" aria-labelledby="page-title">
       <h1 class="page-title" id="page-title">查询官网资料</h1>
-      <p class="intro">支持 2027 年普通硕士招生、成都校区图书馆服务和校级放假与调休。回答会标明依据及原文位置。</p>
+      <p class="intro">查询本科教务、学生资助、硕士招生、成都校区图书馆服务和校级放假安排。回答会标明依据及原文位置。</p>
       <form id="ask-form" class="ask-form">
         <label for="question" class="input-label">你的问题</label>
         <textarea id="question" name="question" rows="5" maxlength="1000" placeholder="例如，成都总馆平时几点关门？" aria-describedby="question-hint" required></textarea>
@@ -34,6 +34,12 @@
       </form>
       <section class="examples" aria-labelledby="examples-title">
         <h2 id="examples-title">试试这些问题</h2>
+        <button type="button" class="example-button" data-question="本科课程成绩有疑问，成绩公布后几天内申请核查，申请交给谁？">
+          <span class="example-topic">教务</span><span>课程成绩如何申请核查？</span><span class="example-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button type="button" class="example-button" data-question="2026版本科生国家奖学金每人每年多少，哪些年级能申请？">
+          <span class="example-topic">资助</span><span>国家奖学金的金额与申请年级</span><span class="example-arrow" aria-hidden="true">↗</span>
+        </button>
         <button type="button" class="example-button" data-question="计算机与软件学院全日制085404初试第四门是什么？">
           <span class="example-topic">招生</span><span>全日制计算机技术初试考什么？</span><span class="example-arrow" aria-hidden="true">↗</span>
         </button>

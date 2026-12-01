@@ -20,6 +20,7 @@ from .review_scope import review_candidates, review_question, status_quote
 from .registration_answer import complete_registration_actions
 from .preregistration import checked_preregistration
 from .topics import interleave_hits, topic_questions
+from .public_services import DOMAINS, PUBLIC_PROMPT, search_services
 
 
 ADMISSION_YEAR = 2027
@@ -309,7 +310,9 @@ def topic_evidence(store, question, method, limit, *, ranker=None, trace=None):
             library_date_clarification = ('请明确以哪一科、哪一天的考试推算前一晚，或直接提供到馆日期。'
                                           + (f'已记录您想留到{clock}。' if clock else ''))
     for topic, text in questions.items():
-        if topic == "library":
+        if topic in DOMAINS:
+            hits, scope = search_services(store, text, topic, limit, ranker=ranker, trace=trace)
+        elif topic == "library":
             if library_date_clarification:
                 hits, scope = [], dict(topic='library', services=['hours'], clarification=library_date_clarification)
             else:
@@ -998,7 +1001,10 @@ def answer_question(store, question, method="natural", limit=5):
         # 能确定范围歧义或证据缺口时，直接给出追问或说明。
         return_policy = scope.get("return_policy", {})
         review = review_question(text) if topic == "admissions" else None
-        if topic == "library" and return_policy.get("kind") == "overlap":
+        if topic in DOMAINS:
+            result = synthesize(text, relevant, PUBLIC_PROMPT + '\n本次领域为' + DOMAINS[topic]['label'],
+                                query_scope=scope)
+        elif topic == "library" and return_policy.get("kind") == "overlap":
             result = _library_overlap_answer(text, scope, relevant)
         elif scope.get("admission_parts"):
             result = _answer_admission_parts(scope["admission_parts"], relevant)
