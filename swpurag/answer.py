@@ -98,7 +98,10 @@ LIBRARY_PROMPT = """
 library_scope 元数据中，发布日期不等于适用日期。临时开放只用于所标馆舍和含首尾的日期，
 晚间延长只说明晚间截止时间，不能据此推断借还窗口同步延长。问及截止钟点能否入馆时，
 给出截止钟点并说明公告未明确最后入馆时间。常规开放须说明假日或临时调整
-以通知为准。公告只列某馆时不能推断其他馆开馆或闭馆。借期和续借次数必须匹配读者类别。
+以通知为准。公告仅提及某馆时，不能凭此推断其他馆开闭；经核对完整时刻表且本次证据有适用日期整行的
+not_scheduled 是例外：按通知说明所问馆舍未安排开放，因而没有公布该日开馆时间，不虚构钟点。
+只有 regular_resume 明确恢复正常开放时，才为该公告补同馆常规开馆钟点；不能为未安排开放的馆舍补钟点。
+借期和续借次数必须匹配读者类别。
 同时问次数和操作时，各自引用读者规则和操作指南。有 loan_dates 时，以原到期日核对延期的
 适用区间，以计划归还日核对公告中的截止日期。写明所问日期是否落在免超期时段，引用公告，
 不要从超出公告时段推断罚金或其他未给出的处理规则。
@@ -548,9 +551,50 @@ def _clarify_copy_checkout(evidence):
                 answer_origin="scope_check")
 
 
+def _omitted_schedule_rows(evidence, day, building):
+    """Require a selected, complete table row before interpreting an omitted building."""
+    valid = []
+    for row in evidence:
+        locator = row.get('locator', {})
+        period = locator.get('library_scope', {})
+        lines = [line.strip() for line in row['text'].splitlines() if line.strip()]
+        start, end = period.get('effective_from'), period.get('effective_to')
+        listed = period.get('building', '')
+        covered = re.split(r'[、，,]', row.get('building') or '')
+        if (not day or not start or not end or not start <= day <= end
+                or building not in covered or building in re.split(r'[、，,]', listed)
+                or row.get('notice_kind') != 'temporary' or period.get('service') != 'hours'
+                or locator.get('kind') != 'html' or '> tr' not in locator.get('selector', '')
+                or len(lines) != 3):
+            continue
+        # 日期、地点和时间三列均须仍在实际证据正文中，不能只凭范围标记或缺失结果作结论。
+        dates = re.fullmatch(r'(\d{1,2})月(\d{1,2})日\s*[-–—至~～]\s*(\d{1,2})月(\d{1,2})日', lines[0])
+        try:
+            dates_match = dates and (tuple(map(int, dates.groups()[:2])) == (int(start[5:7]), int(start[8:10]))
+                                    and tuple(map(int, dates.groups()[2:])) == (int(end[5:7]), int(end[8:10])))
+        except (ValueError, IndexError):
+            dates_match = False
+        places = re.split(r'[、，,]', lines[1])
+        if (dates_match and listed and set(places) == {name.removeprefix('成都') for name in re.split(r'[、，,]', listed)}
+                and re.fullmatch(r'\d{1,2}:\d{2}\s*[-–—至~～]+\s*\d{1,2}:\d{2}', lines[2])):
+            valid.append(row)
+    return valid
+
+
 def answer_library(question, scope, evidence):
+    # 共享预算可能挤掉某日表格行。只对实际仍入选、且完整覆盖该日的行保留否定判断。
+    scope = dict(scope, unsupported=list(scope.get('unsupported') or []))
+    schedules = dict(scope.get('hours_schedule') or {})
+    for building, aspect in schedules.items():
+        if aspect == 'not_scheduled' and not _omitted_schedule_rows(evidence, scope.get('date'), building):
+            schedules[building] = 'unconfirmed'
+            scope['unsupported'].append(f'本次证据没有{building}在{scope.get("date")}适用的完整开放表格行，不能确定是否安排开放。')
+    if schedules:
+        scope['hours_schedule'] = schedules
     prompt = SYSTEM_PROMPT.replace("2027 年普通硕士招生", "成都校区图书馆服务", 1) + LIBRARY_PROMPT
     services = set(scope.get("services", ()))
+    if services == {'hours'} and schedules and set(schedules.values()) == {'unconfirmed'}:
+        return dict(status='insufficient', claims=[], follow_up=' '.join(scope['unsupported']), answer_origin='scope_check')
     model_scope = scope
     if re.search(r'留到|学到|待到', question):
         prompt += ('\n用户问能否停留或自习到明确钟点时，将该钟点与当日证据中的开放截止比较，'
@@ -613,6 +657,11 @@ def answer_library(question, scope, evidence):
             model_dates[day] = {}
             for building, schedule in buildings.items():
                 primary = [available_ids[key] for key in schedule["primary_chunk_ids"] if key in available_ids]
+                if schedule['aspect'] == 'not_scheduled':
+                    valid_ids = {row['id'] for row in _omitted_schedule_rows(evidence, day, building)}
+                    primary = [key for key in primary if key in valid_ids]
+                    if not primary:
+                        scope['unsupported'].append(f'本次证据没有{building}在{day}适用的完整开放表格行，不能确定是否安排开放。')
                 context = [available_ids[key] for key in schedule["context_chunk_ids"] if key in available_ids]
                 model_dates[day][building] = {"aspect": schedule["aspect"] if primary else "unconfirmed",
                                               "primary_evidence_ids": primary, "context_evidence_ids": context}
@@ -635,8 +684,10 @@ def answer_library(question, scope, evidence):
                    "closed 表示当天闭馆，用含查询日的闭馆原句逐字引用，直接说明无法入馆；"
                    "不要引用同段列出的其他节日或‘其余日期’作为当天安排。"
                    "regular_resume 表示当天按公告正常开放，用公告的恢复条款作证；"
+                   "只有这一恢复情形兼问钟点时，才补引用同馆常规表。"
                    "not_scheduled 表示该日期开放表只列其他馆舍，引用整行说明所问馆舍未安排开放，不能外推日期；"
-                   "若用户同时问具体时间，另引用同馆的常规开放原文给出钟点。"
+                   "明确回答按该通知未安排开放、因此没有公布当天该馆开馆时间，而不是说无法从其他馆推断。"
+                   "这一情形不得补常规钟点，也不得把其他馆的开馆时间当作所问馆舍的时间。"
                    "每条结论使用 evidence 给出的整数 id，quote 逐字从对应证据的 text 中复制。")
     fallback_buildings = {building for building, aspect in schedules.items() if aspect == "regular_fallback"}
     if fallback_buildings:
@@ -665,6 +716,8 @@ def answer_library(question, scope, evidence):
     if fallback_buildings:
         names = "、".join(sorted(fallback_buildings))
         result["scope_note"] = f"现有归档未找到{names}在{scope['date']}适用的临时开放安排。仅有常规时段可供参考。"
+        if re.search(r'暑假|暑期', question):
+            result['scope_note'] += '所问日期未被现有归档的暑期开放表覆盖，不能据常规表确认当天实际开放。'
     date_gap = by_date or scope.get("date_notice_required")
     if gaps and (result["status"] == "answered"
                  or (result["status"] == "insufficient" and services & {"electronic_access", "devices"})

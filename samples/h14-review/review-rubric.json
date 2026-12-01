@@ -1,0 +1,19 @@
+{
+  "id": "H14",
+  "question": "2026年8月25日，暑假通知里成都二期图书馆具体几点开？",
+  "legacy_expected_status": "insufficient",
+  "legacy_retrieval_status": "insufficient",
+  "approved_retrieval_status": "evidence_available",
+  "approved_answer_status": "answered",
+  "date": "2026-08-25",
+  "campus": "成都校区",
+  "building": "成都分馆",
+  "aspect": "not_scheduled",
+  "source_url": "https://lib.swpu.edu.cn/1849.8080/noticex/20260710.html",
+  "paragraph": 6,
+  "line": 133,
+  "raw_sha256": "957ed8c9ebb19c5fc19f0a07f19970e669ca79dffd49de5f45551b48b2231d01",
+  "table_row": "7月20日-8月26日\n总馆\n9:00-21:00",
+  "required_answer": "按该通知，8月25日成都二期未安排开放，因此没有公布当天的分馆开馆时间。",
+  "conditions": "只核准这一题的检索状态变化；其余109题沿用原比较标准；原冻结预期不改。"
+}

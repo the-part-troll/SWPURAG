@@ -102,6 +102,59 @@ class LibraryScopeTest(unittest.TestCase):
         self.assertEqual(scope["building"], "成都总馆")
         self.assertIn("9:00-21:00", hits[0]["text"])
 
+    def test_single_day_omission_answer_requires_a_selected_complete_applicable_row(self):
+        query = '2026年8月25日，暑假通知里成都二期图书馆具体几点开？'
+        hits, scope = self.search(query)
+        row = dict(hits[0], id=1)
+        response = dict(status='answered', claims=[dict(
+            text='按该通知，8月25日成都二期未安排开放，因此没有公布当天的分馆开馆时间。',
+            citations=[dict(id=1, quote=row['text'])])], follow_up='')
+        with patch('swpurag.answer.request_model', return_value=('mock', response)) as model:
+            result = answer_library(query, scope, [row])
+        self.assertEqual(result['status'], 'answered')
+        self.assertIn('只有这一恢复情形', model.call_args.args[2])
+        self.assertIn('没有公布当天该馆开馆时间', model.call_args.args[2])
+        self.assertEqual(result['claims'][0]['citations'][0]['quote'], row['text'])
+
+        # 范围标记、残缺正文及日期不匹配都不能替代实际入选整行。
+        variants = [([], scope), ([dict(row, text='总馆\n9:00-21:00')], scope),
+                    ([row], dict(scope, date='2026-08-31')),
+                    ([dict(row, text=row['text'].replace('\n总馆\n', '\n总馆、分馆\n'))], scope),
+                    ([row], dict(scope, building='成都总馆', hours_schedule={'成都总馆': 'not_scheduled'}))]
+        for selected, selected_scope in variants:
+            with self.subTest(selected=selected), patch('swpurag.answer.request_model') as model:
+                result = answer_library(query, selected_scope, selected)
+            model.assert_not_called()
+            self.assertEqual(result['status'], 'insufficient')
+            self.assertFalse(result['claims'])
+        self.assertFalse(scope['unsupported'])
+        query = '2026年8月31日，暑假通知里成都二期图书馆具体几点开？'
+        hits, regular_scope = self.search(query)
+        regular = dict(hits[0], id=1)
+        response = dict(status='answered', claims=[dict(text='分馆常规8:00至22:00开放。',
+                        citations=[dict(id=1, quote='8:00--22:00')])], follow_up='')
+        with patch('swpurag.answer.request_model', return_value=('mock', response)):
+            result = answer_library(query, regular_scope, [regular])
+        self.assertIn('未被现有归档的暑期开放表覆盖', result['scope_note'])
+        self.assertNotIn('未安排开放', str(result['claims']))
+
+    def test_dropped_omission_row_keeps_other_dates_and_service_answers(self):
+        query = '2026暑假成都分馆20:30接人，8月26日和27日哪天能等？查收查引怎么预约？'
+        hits, scope = self.search(query)
+        selected = [dict(row, id=i) for i, row in enumerate(hits, 1) if row['locator']['paragraph'] != 6]
+
+        def request(question, evidence, prompt, subquestions=(), query_scope=None):
+            self.assertEqual(query_scope['hours_by_date']['2026-08-26']['成都分馆']['aspect'], 'unconfirmed')
+            opened = next(row for row in evidence if '8月27日' in row['text'])
+            return 'mock', dict(status='answered', claims=[dict(text='8月27日分馆8:00–22:00开放。',
+                citations=[dict(id=opened['id'], quote=opened['text'])])], follow_up='')
+
+        with patch('swpurag.answer.request_model', side_effect=request):
+            result = answer_library(query, scope, selected)
+        self.assertEqual(result['status'], 'insufficient')
+        self.assertTrue(result['claims'])
+        self.assertIn('2026-08-26', result['follow_up'])
+
     def test_loan_policy_and_method_use_two_distinct_evidence_rows(self):
         hits, scope = self.search("我是研究生，在成都图书馆借的书能续几次、每次多久，在哪里操作？")
         self.assertEqual(scope["reader_group"], "graduate")
