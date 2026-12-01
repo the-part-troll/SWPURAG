@@ -9,6 +9,7 @@ from .capture import read_archive
 from .html import Element, TreeParser, decode_html, elements, plain_text
 from .retrieval import rank_candidates
 from .store import _search_text
+from .topics import interleave_hits
 
 
 _SHANGHAI = timezone(timedelta(hours=8))
@@ -446,11 +447,40 @@ def split_library_return_question(question):
     return question, ""
 
 
+def _hours_subquestions(question):
+    clauses = [c.strip() for c in re.split(r'[。？！?；;]', question) if c.strip()]
+    periods = [c for c in clauses if _EXTENDED_HOURS.search(c) and _PERIOD_END.search(c)]
+    dated = [c for c in clauses if c not in periods and (_FULL_DATE.search(c) or _MONTH_DAY.search(c))
+             and _HOURS.search(c)]
+    if not periods or not dated or len(periods) + len(dated) != len(clauses):
+        return None
+    years = set(_YEAR.findall(question))
+    shared_year = next(iter(years)) if len(years) == 1 else None
+    buildings = [name for name, pattern in _BUILDINGS.items() if re.search(pattern, question)]
+    result = []
+    for clause in clauses:
+        if shared_year and not _YEAR.search(clause):
+            clause = shared_year + '年 ' + clause
+        if len(buildings) == 1 and not any(re.search(pattern, clause) for pattern in _BUILDINGS.values()):
+            clause = buildings[0] + ' ' + clause
+        result.append(clause)
+    return result
+
+
 def search_library(store, question, limit=5, today=None, *, ranker=None, trace=None, holiday_periods=(), reference_year=None):
     """Return evidence and the resolved campus, building, date, and services."""
     if limit < 1:
         raise ValueError("Search limit must be positive")
     question = _search_text(question).strip()
+    subquestions = _hours_subquestions(question)
+    if subquestions:
+        groups, plan = [], []
+        for text in subquestions:
+            selected, scope = search_library(store, text, limit, today, ranker=ranker, trace=trace,
+                                             holiday_periods=holiday_periods, reference_year=reference_year)
+            groups.append(selected)
+            plan.append(dict(question=text, scope=scope, chunk_ids=[r['chunk_id'] for r in selected]))
+        return interleave_hits(groups, limit), {'topic': 'library', 'library_parts': plan}
     today = today or datetime.now(_SHANGHAI).date()
     if isinstance(today, str):
         today = date.fromisoformat(today)
@@ -569,11 +599,22 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
         year = int(next(iter(years))) if years else reference_year or today.year
         scope['extension_period'] = {'year': year, 'year_source': 'explicit' if years else
                                      'school_calendar' if reference_year else 'assumed_year'}
+        if day:
+            scope['extension_period']['anchor_date'] = day
         scope['notice_kind'] = 'temporary'
         for building in buildings:
-            applicable = [row for row, sc in rows if sc['service'] == 'hours'
+            annual = [(row, sc) for row, sc in rows if sc['service'] == 'hours'
                           and sc['notice_kind'] == 'temporary' and sc.get('hours_aspect') == 'evening_only'
                           and _covers(sc, building) and (sc.get('effective_from') or '').startswith(str(year))]
+            applicable = [row for row, sc in annual if not day or _active(sc, day)]
+            if day and not applicable and annual:
+                # 原公告仅作为“不覆盖该次”的区间依据，不能回答该次的末日。
+                applicable = [row for row, _ in annual]
+                scope['extension_period']['context_only'] = True
+                scope['extension_period']['context_periods'] = [
+                    dict(chunk_id=row['chunk_id'], start=sc['effective_from'], end=sc['effective_to'])
+                    for row, sc in annual]
+                gaps.append(f'现有原件无法确认{building}在{day}那次延时安排；所引公告的适用区间不包含该日期。')
             if applicable:
                 groups.append(rank_candidates(store, question, 1, rows=applicable, ranker=ranker,
                                               trace=trace, topic='library', stage='extension_period', fallback=True))

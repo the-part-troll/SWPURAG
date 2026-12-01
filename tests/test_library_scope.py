@@ -66,6 +66,30 @@ class LibraryScopeTest(unittest.TestCase):
             self.assertEqual([r['effective_to'] for r in hits], ['2025-12-20'])
             self.assertTrue(all(r['url'].endswith('20251020.html') for r in hits))
 
+    def test_period_and_a_separate_visit_date_use_distinct_announcements(self):
+        folder = ROOT / 'samples/library-discovery'
+        sample = next(r for r in json.loads((folder / 'pages.json').read_text(encoding='utf-8'))
+                      if r['id'] == 'library-chengdu-2026-autumn-holiday')
+        receipt = next(r for r in json.loads((folder / 'captures.json').read_text(encoding='utf-8'))
+                       if r['url'] == sample['url'])
+        with Store(':memory:', data_dir=ROOT / 'data') as trial:
+            self.store.db.backup(trial.db)
+            self.assertEqual(import_capture(trial, sample, receipt, ROOT / 'data')['status'], 'new')
+            hits, scope = search_library(trial, '2026年成都总馆秋季延时到哪天？10月2日总馆开放吗？')
+            self.assertEqual(len(scope['library_parts']), 2)
+            self.assertEqual({r['url'].rsplit('/', 1)[-1] for r in hits}, {'20261019.html', '20260915.html'})
+            self.assertEqual(scope['library_parts'][1]['scope']['date'], '2026-10-02')
+            self.assertEqual(scope['library_parts'][1]['scope']['hours_schedule']['成都总馆'], 'closed')
+
+    def test_earlier_anchor_cannot_use_a_later_extension_as_its_answer(self):
+        with patch('swpurag.answer.request_model') as request:
+            answer = answer_question(self.store, '2026年9月1日那次成都总馆延时到哪天？', 'scoped')
+        request.assert_not_called()
+        self.assertEqual(answer['status'], 'insufficient')
+        self.assertIn('2026-09-01', answer['follow_up'])
+        self.assertIn('不包含题设2026-09-01', answer['claims'][0]['text'])
+        self.assertIn('2026-10-19', answer['claims'][0]['text'])
+
     def test_summer_row_does_not_establish_branch_hours(self):
         # 暑假此段仅列总馆，分别验证查分馆、未指定馆舍和查总馆的结果。
         hits, scope = self.search("2026年8月1日成都分馆几点关门？")

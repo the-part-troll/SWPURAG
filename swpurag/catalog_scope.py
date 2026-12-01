@@ -10,7 +10,7 @@ from .retrieval import (
     search_admission_question,
 )
 from .review_scope import review_candidates, review_question
-from .preregistration import admission_role_unclear
+from .preregistration import admission_role_unclear, split_preregistration
 from .store import _search_text
 from .topics import interleave_hits
 
@@ -220,6 +220,16 @@ def search_scoped(store, question, limit, admission_year, *, ranker=None, trace=
     if external_site:
         # 此处的招生单位公告、章程和目录均面向报考西南石油大学的考生。
         rows = [row for row in rows if row.get("role") not in {"admission_unit", "admission_directory"}]
+    registration_parts = split_preregistration(question, admission_year)
+    if registration_parts:
+        groups, plan = [], []
+        for kind, text in registration_parts:
+            selected, scope = _search_catalog(store, text, limit, admission_year, rows,
+                                              ranker=ranker, trace=trace)
+            groups.append(selected)
+            plan.append(dict(kind=kind, question=text, scope=scope,
+                             chunk_ids=[r['chunk_id'] for r in selected]))
+        return interleave_hits(groups, limit), {'admission_parts': plan}
     exam = exam_question(question)
     if exam:
         exam["ticket_source"] = "exam_site" if external_site else "admission_unit"

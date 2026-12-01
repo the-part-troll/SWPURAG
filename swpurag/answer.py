@@ -87,7 +87,8 @@ EXAM_GAPS = {
     "retest_arrangements": "现有归档无法确认具体的复试时间或地点。",
 }
 
-ADMISSION_PART_LABELS = {"exam": "考试流程", "refund": "报考点退费", "law": "法律硕士报考资格", "directory": "目录考试科目"}
+ADMISSION_PART_LABELS = {"exam": "考试流程", "refund": "报考点退费", "law": "法律硕士报考资格", "directory": "目录考试科目",
+                         "preregistration": "预报名适用时段", "registration_deadline": "正式报名截止"}
 SUBJECT_ORDINAL = re.compile(r"第([一二三四1234])(?:门|科)")
 
 LIBRARY_PROMPT = """
@@ -515,6 +516,18 @@ def answer_library(question, scope, evidence):
     prompt = SYSTEM_PROMPT.replace("2027 年普通硕士招生", "成都校区图书馆服务", 1) + LIBRARY_PROMPT
     services = set(scope.get("services", ()))
     model_scope = scope
+    period = scope.get('extension_period', {})
+    if period.get('context_only'):
+        claims = []
+        for bound in period['context_periods']:
+            row = next((r for r in evidence if r['chunk_id'] == bound['chunk_id']), None)
+            if row:
+                claims.append(dict(text=f"这份归档延时公告适用期为{bound['start']}至{bound['end']}，"
+                                   f"不包含题设{period['anchor_date']}，不能用于确认该次延时的结束日期。",
+                                   citations=[dict(id=row['id'], quote=row['text'])]))
+        return dict(validate_answer(dict(status='insufficient', claims=claims,
+                                         follow_up=' '.join(scope['unsupported'])), evidence),
+                    answer_origin='period_scope_check')
     if scope.get('extension_period'):
         prompt += ('\n用户在查询所标年份延时公告的适用期，不是在询问某次到馆。'
                    '直接引用该年份公告，说明晚间截止钟点和适用期末日（含当日），不要求先提供到馆日期。')
@@ -765,6 +778,53 @@ def _answer_catalog_subject(question, evidence):
     return dict(answer, answer_origin="scope_check")
 
 
+def _answer_registration(question, scope, evidence):
+    prompt = SYSTEM_PROMPT
+    if scope.get('registration_tasks'):
+        prompt += ('\n按每个报名事项分别回答，明确相应材料、提交方式、适用条件与后续动作。'
+                   '学历学籍校验和身份证鉴证是不同事项，不能互相替代。'
+                   '照片的采集方式和背景要求分别引用支持它们的原文。'
+                   '原文的选点限制之后若给出了应选择的报考点，也须明确写入答复正文，不能只留在摘录里。'
+                   '问取消退费时，结合题设办理日期核对截止，写清取消已缴费报名信息和系统统一退费。'
+                   '正式报名截止须写明公历日期与钟点，不以总天数或预报名时段代替。')
+    result = synthesize(question, evidence, prompt, subquestions=explicit_subquestions(question),
+                        query_scope=scope if scope.get('registration_tasks') else None)
+    checked = checked_preregistration(question, evidence)
+    if checked and result['status'] != 'unavailable':
+        checked.update(model_status=result['status'])
+        if result.get('follow_up'):
+            checked['discarded_model_follow_up'] = result['follow_up']
+        result = dict(result, **checked)
+        result.pop('parts', None)
+        result.update(validate_answer(result, evidence))
+    if scope.get('registration_tasks'):
+        complete_registration_actions(question, result, evidence, scope['registration_tasks'])
+        if result['status'] != 'unavailable':
+            result.update(validate_answer(result, evidence))
+    return result
+
+
+def _answer_library_parts(plan, evidence):
+    parts = []
+    for item in plan:
+        relevant = [r for r in evidence if r['chunk_id'] in item['chunk_ids']]
+        scope = item['scope']
+        if scope.get('clarification'):
+            result = dict(status='clarify', claims=[], follow_up=scope['clarification'])
+        else:
+            result = answer_library(item['question'], scope, relevant)
+        parts.append(dict(result, id=len(parts) + 1, question=item['question']))
+    statuses = {p['status'] for p in parts}
+    result = dict(status=next(s for s in ('unavailable', 'insufficient', 'clarify', 'answered') if s in statuses),
+                  parts=parts, claims=[c for p in parts for c in p['claims']],
+                  follow_up=' '.join(p['follow_up'] for p in parts if p.get('follow_up')))
+    for field in ('error', 'scope_note'):
+        values = [p[field] for p in parts if p.get(field)]
+        if values:
+            result[field] = ' '.join(values)
+    return result
+
+
 def _answer_admission_parts(plan, evidence):
     parts = []
     for item in plan:
@@ -783,6 +843,8 @@ def _answer_admission_parts(plan, evidence):
                       "answer_origin": "scope_check"}
         elif kind == "law":
             result = _answer_law_qualification(question, scope, relevant)
+        elif kind in ('preregistration', 'registration_deadline'):
+            result = _answer_registration(question, scope, relevant)
         else:
             result = _answer_catalog_subject(question, relevant) if kind == "directory" else None
             if result is None:
@@ -819,6 +881,8 @@ def answer_question(store, question, method="natural", limit=5):
             result = _answer_admission_parts(scope["admission_parts"], relevant)
         elif review and review["personal"]:
             result = _answer_personal_review(review, relevant)
+        elif topic == 'library' and scope.get('library_parts'):
+            result = _answer_library_parts(scope['library_parts'], relevant)
         elif topic == "library" and scope.get("copy_checkout_ambiguous"):
             result = _clarify_copy_checkout(relevant)
         elif scope.get("clarification"):
@@ -836,30 +900,7 @@ def answer_question(store, question, method="natural", limit=5):
         elif scope.get("law_qualification") and relevant:
             result = _answer_law_qualification(text, scope, relevant)
         else:
-            prompt = SYSTEM_PROMPT
-            if scope.get('registration_tasks'):
-                prompt += ('\n按每个报名事项分别回答，明确相应材料、提交方式、适用条件与后续动作。'
-                           '学历学籍校验和身份证鉴证是不同事项，不能互相替代。'
-                           '照片的采集方式和背景要求分别引用支持它们的原文。'
-                           '原文的选点限制之后若给出了应选择的报考点，也须明确写入答复正文，不能只留在摘录里。'
-                           '问取消退费时，结合题设办理日期核对截止，写清取消已缴费报名信息和系统统一退费。'
-                           '正式报名截止须写明公历日期与钟点，不以总天数或预报名时段代替。')
-            result = synthesize(text, relevant, prompt, subquestions=explicit_subquestions(text),
-                                query_scope=scope if scope.get('registration_tasks') else None)
-            checked = checked_preregistration(text, relevant)
-            if checked and result['status'] != 'unavailable':
-                # 已明确身份和日期的省级时段不依赖招生单位/考点角色或窗口外的具体钟点。
-                # 只覆盖这一可完整核对的事项，其他主题的答复仍由各自分支合并。
-                checked.update(model_status=result['status'])
-                if result.get('follow_up'):
-                    checked['discarded_model_follow_up'] = result['follow_up']
-                result = dict(result, **checked)
-                result.pop('parts', None)
-                result.update(validate_answer(result, relevant))
-            if scope.get('registration_tasks'):
-                complete_registration_actions(text, result, relevant, scope['registration_tasks'])
-                if result['status'] != 'unavailable':
-                    result.update(validate_answer(result, relevant))
+            result = _answer_registration(text, scope, relevant)
         parts[topic] = result
     if len(parts) == 1:
         topic, result = next(iter(parts.items()))
