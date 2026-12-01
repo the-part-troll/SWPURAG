@@ -50,6 +50,10 @@ _COLLECTION_ACCESS = re.compile(r"外借|借出|借走|借回(?:家)?|带走|带
 _COLLECTION_SECTION = re.compile(r"^\d+楼")
 _COLLECTION_CATEGORY = re.compile(r"^([a-z]{1,2}-?)(?:\s+|\()(.+?)\)?$")
 _COLLECTION_CODE = re.compile(r"(?<![a-z0-9-])[a-z]{1,2}-?(?![a-z0-9-])")
+_NUMERIC_CLASS = re.compile(r"科图法|纯数字|全是数字|全数字|数字(?:分类|索书)")
+_PUBLICATION_YEAR = re.compile(r"(?<!\d)(\d{4})年(?:出版|出(?:的|版)|印)")
+_PAPER_STANDARDS = re.compile(r"纸[本质]标准规范")
+_SPECIFIC_HOLDING = re.compile(r"在架|在馆|入藏|有没有|是否收藏|哪一版|那一版|这[一]?版|\d{4}年.{0,4}(?:印|版)")
 _INLINE_COLUMN = re.compile(r"(?:^|;)\s*display\s*:\s*inline-block\s*(?:;|$)", re.IGNORECASE)
 _REALTIME = re.compile(r"(?:剩|还有|空余|空闲|空着|实时|余量|有没有).{0,10}(?:座位|座席|空位|空座)|(?:座位|座席|空位|空座).{0,10}(?:剩|空余|余量|空着)|余座")
 _REGULAR_WORDS = r"平时|平常|常规|通常|平日|普通|正常(?:情况下|开放|时间)|一般"
@@ -371,6 +375,7 @@ def _collection_groups(data_dir, rows, building, question, codes):
     sections = {}
     archives = {}
     categories = []
+    numeric_rules = []
     for row, scope in sorted(rows, key=lambda item: item[0]["ordinal"]):
         if row["page_type"] != "开放时间与文献分布" or scope["building"] != building:
             continue
@@ -381,6 +386,18 @@ def _collection_groups(data_dir, rows, building, question, codes):
         floor = sections.get(section)
         if floor is None:
             continue
+        # 数字分类旧书按原文的出版年界限匹配，不从相邻字母分类或室号推断。
+        cutoff = re.search(r"(\d{4})年以前出版.*科图法.*纯数字", row["text"])
+        if cutoff:
+            for book in re.split(r"[。！？!?；;]|另(?:外)?一本", question):
+                if not _NUMERIC_CLASS.search(book):
+                    continue
+                years = [int(y) for y in _PUBLICATION_YEAR.findall(book)]
+                applies = len(set(years)) == 1 and years[0] < int(cutoff[1])
+                numeric_rules.append([dict(row, collection_floor=True,
+                                           collection_conditions=dict(before_year=int(cutoff[1]),
+                                                                      publication_years=years,
+                                                                      applicable=applies))])
         digest = row["raw_sha256"]
         if digest not in archives:
             archives[digest] = _archived_collection_columns(data_dir, row)
@@ -407,7 +424,7 @@ def _collection_groups(data_dir, rows, building, question, codes):
         matches = groups.setdefault(floor["chunk_id"], {floor["chunk_id"]: dict(floor, collection_floor=True)})
         hit = matches.setdefault(row["chunk_id"], dict(row, collection_floor=False))
         hit.setdefault("collection_items", []).append(quote)
-    return [list(group.values()) for group in groups.values()]
+    return numeric_rules + [list(group.values()) for group in groups.values()]
 
 
 def _loan_aspects(question):
@@ -484,10 +501,13 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
     today = today or datetime.now(_SHANGHAI).date()
     if isinstance(today, str):
         today = date.fromisoformat(today)
-    day, date_source, date_error = _query_date(question, today)
+    # 出版/印刷年属于所查版本，不应成为「今天」的查询年份。
+    day, date_source, date_error = _query_date(_PUBLICATION_YEAR.sub('', question), today)
     period_query = bool(_EXTENDED_HOURS.search(question) and _PERIOD_END.search(question))
     buildings = [name for name, pattern in _BUILDINGS.items() if re.search(pattern, question)]
     machine = bool(_MACHINE.search(question))
+    paper_standards = bool(_PAPER_STANDARDS.search(question))
+    specific_holding = paper_standards and bool(_SPECIFIC_HOLDING.search(question))
     collection = bool(_COLLECTION_OBJECT.search(question) and
                       (_COLLECTION_LOCATION.search(question) or _COLLECTION_ACCESS.search(question)))
     # 同一批馆藏的外借条件由区域原文说明，只有独立的借还或续借事项进入通用借阅。
@@ -517,6 +537,8 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
     hours = machine or reading_hours
     services = (["hours"] if reading_hours else []) + (["devices"] if machine else [])
     services += (["collections"] if collection else []) + (["loans"] if loan_question else [])
+    if paper_standards:
+        services.append("paper_standards")
     if electronic_access:
         services.append("electronic_access")
     if document_delivery:
@@ -591,6 +613,20 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
         scope.update(dates=comparison, hours_by_date={})
 
     groups = []
+    if paper_standards:
+        # 一般收藏地点无需先选馆舍；具体版次和在架状态另查OPAC，不能由分布概述保证。
+        overview = [row for row, _ in rows if '图书馆利用指南' in row['page_type']
+                    and all(word in row['text'] for word in ('标准规范', '纸本收藏', '成都分馆'))]
+        groups.append(rank_candidates(store, question, 1, rows=overview, ranker=ranker,
+                                      trace=trace, topic='library', stage='paper_standards', fallback=True))
+        if not overview:
+            gaps.append('现有归档缺少纸本标准规范收藏地点的依据。')
+        if specific_holding:
+            catalogue = [row for row, _ in rows if '图书馆利用指南' in row['page_type']
+                         and all(word in row['text'] for word in ('馆藏书目查询', 'OPAC', '在馆情况'))]
+            groups.append(rank_candidates(store, question, 1, rows=catalogue, ranker=ranker,
+                                          trace=trace, topic='library', stage='catalogue_query', fallback=True))
+            gaps.append('现有归档无法确认指定版次是否入藏或今天是否在架，请通过馆藏书目查询（OPAC）核实具体记录。')
     if period_query:
         years = set(_YEAR.findall(question))
         if len(years) > 1:
@@ -722,6 +758,8 @@ def search_library(store, question, limit=5, today=None, *, ranker=None, trace=N
                 else:
                     scope["clarification"] = f"请补充{building}所问图书的具体类别或索书号，当前描述无法确定馆藏分类。"
             for area in matched:
+                if any(not row.get('collection_conditions', {}).get('applicable', True) for row in area):
+                    gaps.append('数字分类馆藏条款同时限定出版年份和分类方式，题设不足以符合该条款，无法据此确定该书位置或能否外借。')
                 groups.append(rank_candidates(store, question, len(area), rows=area, ranker=ranker,
                                               trace=trace, topic="library", stage="collection_area", fallback=True))
 

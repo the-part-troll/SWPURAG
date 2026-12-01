@@ -220,6 +220,34 @@ class LibraryScopeTest(unittest.TestCase):
         self.assertIsNone(scope["clarification"])
         self.assertEqual([hit["locator"]["paragraph"] for hit in hits], [18])
 
+    def test_dated_numeric_book_and_letter_category_keep_their_own_regions(self):
+        hits, scope = self.search('成都总馆一本1996年出的、索书号全是数字的旧书，另一本D类中文法律书，在哪层能借走吗？')
+        self.assertEqual([row['locator']['paragraph'] for row in hits], [2, 16])
+        self.assertTrue(hits[0]['collection_conditions']['applicable'])
+        self.assertIsNone(scope['clarification'])
+        hits, scope = self.search('成都总馆一本2001年出版、索书号全是数字的书，应该去A107吗，能借走吗？')
+        self.assertFalse(hits[0]['collection_conditions']['applicable'])
+        self.assertTrue(scope['unsupported'])
+        # 同一本书的出版年不能从问句另一册中借用。
+        hits, _ = self.search('成都总馆一本1996年出的D类书，另一本2001年出版、索书号全是数字的旧书，在哪层能借走吗？')
+        self.assertFalse(hits[0]['collection_conditions']['applicable'])
+
+    def test_branch_politics_collection_keeps_its_own_access_rule(self):
+        hits, scope = self.search('成都分馆的D类中文政治法律图书在哪层，能借走吗？')
+        self.assertEqual({row['locator']['paragraph'] for row in hits}, {24, 25})
+        self.assertIn('均不外借', next(row['text'] for row in hits if row['locator']['paragraph'] == 24))
+        self.assertIsNone(scope['clarification'])
+
+    def test_paper_reference_location_and_specific_record_are_separate(self):
+        hits, scope = self.search('成都校区的纸本标准规范一般收藏在哪里？')
+        self.assertEqual([row['locator']['paragraph'] for row in hits], [2])
+        self.assertFalse(scope['unsupported'])
+        hits, scope = self.search('成都校区哪里能翻纸本标准规范？2021年印的那一版今天在架吗？')
+        self.assertEqual([row['locator']['paragraph'] for row in hits], [2, 18])
+        self.assertEqual(scope['date'], '2026-11-13')
+        self.assertTrue(scope['unsupported'])
+        self.assertIsNone(scope['clarification'])
+
     def test_collection_location_and_lending_use_the_same_building_area(self):
         for building, paragraphs in (("二期", {28, 29}), ("一期", {17})):
             with self.subTest(building=building):

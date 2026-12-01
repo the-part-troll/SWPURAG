@@ -1,0 +1,20 @@
+{
+  "before_pass": 9,
+  "after_pass": 13,
+  "cases_per_phase": 13,
+  "citation_counts": {
+    "before": 16,
+    "after": 20
+  },
+  "stats": {
+    "sources": 8,
+    "documents": 21,
+    "versions": 21,
+    "chunks": 833,
+    "attempts": 38,
+    "failed_attempts": 0
+  },
+  "corpus_sha256": "574a66bd74f29a3466604f010015370a39a016a545449382beb9768d27dccf19",
+  "independent_first_run_unchanged": true,
+  "scoring": "人工判定只用于本轮开发回归，不修改独立首跑评分。"
+}

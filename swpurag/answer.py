@@ -115,7 +115,10 @@ LIBRARY_COLLECTION_PROMPT = """
 每条 quote 去除空白后必须有 4–500 个字符，逐字复制含类号与类名的完整分类项，双列时只摘引用到的分类项，
 直接复制所选 collection_items 的整项。引用楼层与外借限制时，把对应 text 中的楼层和规定一同逐字复制，
 不要只取楼层号或「不外借」。分类与楼层和外借规定都在同一段时，摘录须同时保留三项。
-不可只摘数字或类号，也不可补写原文没有的字词或把不连续字段拼成一条 quote。"""
+不可只摘数字或类号，也不可补写原文没有的字词或把不连续字段拼成一条 quote。
+一本书对应一组原文，不把某本书的出版年份用于另一本书。collection_conditions 给出原文年限与题设年份的核对，
+仅 applicable 为真时可据此判定该书所在区域；否则引用条款的适用限制并说明不能确定，不把该区域当作该书位置。
+同问多本书时，分别保留每本书的位置和外借规则；个人当前是否有可借复本不能由区域规定保证。"""
 
 CALENDAR_PROMPT = """
 只回答西南石油大学校级放假与调休上课安排。calendar_scope 标明每段的年份、节日、含首尾
@@ -425,6 +428,8 @@ def synthesize(question, evidence, system_prompt=SYSTEM_PROMPT, subquestions=(),
                 if not item.get("collection_floor") and len(item["collection_items"]) == 1:
                     # 分段时只把命中的完整分类项交给模型，证据仍保留整个可回查原段。
                     entry["text"] = item["collection_items"][0]
+            if item.get("collection_conditions"):
+                entry["collection_conditions"] = item["collection_conditions"]
         if item.get("topic") == "school_calendar":
             entry["calendar_scope"] = locator["calendar_scope"]
         if locator.get("kind") == "pdf":
@@ -568,6 +573,11 @@ def answer_library(question, scope, evidence):
                    '直接引用该年份公告，说明晚间截止钟点和适用期末日（含当日），不要求先提供到馆日期。')
     if "collections" in services:
         prompt += LIBRARY_COLLECTION_PROMPT
+    if 'paper_standards' in services:
+        prompt += ('\n纸本标准规范是馆藏事项，先引用指南的纸本收藏概述回答一般收藏地点。'
+                   '指定版次是否入藏和当天是否在架分别属于缺口；概述不能确认个别记录。'
+                   '有OPAC证据时引用其馆藏书目查询、搜索条件及在馆情况的原文指引，'
+                   '通用借阅流程不能证明纸本标准规范可外借。只问一般收藏地点时直接回答，不追问身份或馆舍。')
     if "electronic_access" in services:
         prompt += ("\n按读者指南引用校外访问电子资源功能和原文列出的全部认证方式。"
                    "用校外网络属于网络条件。个人账号权限和指定数据库能否登录另行说明缺口，"

@@ -1,0 +1,45 @@
+[
+  {
+    "id": "CR01",
+    "question": "成都总馆有一本2001年出版、索书号全是数字的旧书，应该去A107吗，能借走吗？",
+    "expected_status": "insufficient",
+    "required_claims": [],
+    "required_gap": "现有A107条款限定1998年以前出版且科图法分类，不能据2001年和纯数字索书号确认位置或外借。"
+  },
+  {
+    "id": "CR02",
+    "question": "成都分馆的D类中文政治法律图书在哪层，能借走吗？",
+    "expected_status": "answered",
+    "required_claims": [
+      {
+        "claim": "分馆一楼，不外借",
+        "evidence": [
+          {
+            "sample": "library-chengdu-hours",
+            "paragraph": 24
+          },
+          {
+            "sample": "library-chengdu-hours",
+            "paragraph": 25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CR03",
+    "question": "成都校区的纸本标准规范一般收藏在哪里？",
+    "expected_status": "answered",
+    "required_claims": [
+      {
+        "claim": "成都分馆收藏纸本标准规范",
+        "evidence": [
+          {
+            "sample": "library-chengdu-reader-guide",
+            "paragraph": 2
+          }
+        ]
+      }
+    ]
+  }
+]

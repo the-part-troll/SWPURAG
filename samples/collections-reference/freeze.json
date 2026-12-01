@@ -1,0 +1,7 @@
+{
+  "baseline_commit": "83061ab00a39425e5fa6bdce2de3269f3a455a62",
+  "corpus_sha256": "574a66bd74f29a3466604f010015370a39a016a545449382beb9768d27dccf19",
+  "acceptance_sha256_lf": "5134e95d3b1d2b2e81e094d09a2bb93604cd94f5eb4d88272a304d3d562f8434",
+  "frozen_at": "2026-12-01",
+  "notes": "修改生产代码前冻结；原P07/P12及两组QL06判据不变；本轮为开发回归。"
+}
