@@ -22,6 +22,7 @@ from .preregistration import checked_preregistration
 from .topics import interleave_hits, topic_questions
 from .public_services import DOMAINS, PUBLIC_PROMPT, search_services
 from .faculty import faculty_names, search_faculty, FACULTY_PROMPT
+from .college_info import search_college, PROMPT as COLLEGE_PROMPT
 
 
 ADMISSION_YEAR = 2027
@@ -311,7 +312,9 @@ def topic_evidence(store, question, method, limit, *, ranker=None, trace=None):
             library_date_clarification = ('请明确以哪一科、哪一天的考试推算前一晚，或直接提供到馆日期。'
                                           + (f'已记录您想留到{clock}。' if clock else ''))
     for topic, text in questions.items():
-        if topic == 'faculty':
+        if topic == 'college_info':
+            hits, scope = search_college(store, text, limit, ranker=ranker, trace=trace)
+        elif topic == 'faculty':
             hits, scope = search_faculty(store, text, limit, ranker=ranker, trace=trace)
         elif topic in DOMAINS:
             hits, scope = search_services(store, text, topic, limit, ranker=ranker, trace=trace)
@@ -443,14 +446,19 @@ def synthesize(question, evidence, system_prompt=SYSTEM_PROMPT, subquestions=(),
                 entry["collection_conditions"] = item["collection_conditions"]
         if item.get("topic") == "school_calendar":
             entry["calendar_scope"] = locator["calendar_scope"]
+        if item.get("topic") == "college_info":
+            entry['college_scope'] = locator.get('college_scope', {})
+            entry['updated_at'] = item.get('updated_at')
+            if locator.get('cells'):
+                entry['cells'] = locator['cells']
         if item.get("topic") == "faculty":
             entry["faculty_scope"] = locator.get("faculty_scope", {})
             entry["updated_at"] = item.get("updated_at")
         if locator.get("kind") == "pdf":
             contains_pdf = True
-            entry.update(format="pdf", page=locator["page"], row=locator["row"])
+            entry.update(format="pdf", page=locator["page"], row=locator.get("row"))
         context.append(entry)
-    if contains_pdf:
+    if contains_pdf and any(item.get("locator", {}).get("row_type") == "direction" for item in evidence):
         system_prompt += PDF_PROMPT
     try:
         model, candidate = request_model(question, context, system_prompt, subquestions, query_scope)
@@ -1007,15 +1015,24 @@ def answer_question(store, question, method="natural", limit=5):
         # 能确定范围歧义或证据缺口时，直接给出追问或说明。
         return_policy = scope.get("return_policy", {})
         review = review_question(text) if topic == "admissions" else None
-        if topic == 'faculty' and scope.get('clarification'):
+        if topic == 'college_info' and (scope.get('clarification') or not relevant):
+            result = dict(status='clarify' if scope.get('clarification') else 'insufficient',claims=[],follow_up=scope.get('clarification') or ' '.join(scope.get('unsupported') or ['当前归档中缺少适用的学院资料。']))
+        elif topic == 'faculty' and scope.get('clarification'):
             result = dict(status='clarify', claims=[], follow_up=scope['clarification'], answer_origin='scope_check')
         elif topic == 'faculty' and not relevant:
             result = dict(status='insufficient', claims=[], follow_up=' '.join(scope.get('unsupported') or ['当前收录的教师简介中未找到可支持本题的正文。']))
         elif topic in DOMAINS:
             prompt = PUBLIC_PROMPT + '\n本次领域为' + DOMAINS[topic]['label']
+            if topic == 'college_info':
+                prompt += COLLEGE_PROMPT
             if topic == 'faculty':
                 prompt += FACULTY_PROMPT
             result = synthesize(text, relevant, prompt, query_scope=scope)
+            if topic == 'college_info' and result['status'] != 'unavailable':
+                result['scope_note'] = '依据已归档的计算机与软件学院资料；请核对各份文件的适用年级、版本和招生年度。'
+                if scope.get('unsupported'):
+                    result['status'] = 'insufficient'
+                    result['follow_up'] = ' '.join([*scope['unsupported'], result.get('follow_up','')]).strip()
             if topic == 'faculty' and result['status'] != 'unavailable':
                 result['scope_note'] = ('以下是已收录简介中匹配本轮检索的例子，不是全院完整名单。' if not scope.get('names') else '以下依据已归档的教师简介；页面更新时间见证据卡。')
             if topic == 'faculty' and scope.get('unsupported') and result['status'] != 'unavailable':

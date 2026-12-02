@@ -186,9 +186,17 @@ def topic_questions(question, *, faculty_names=()):
             not _LIBRARY.search(match[0]) for match in _ADMISSION_ARRANGEMENT.finditer(clause))
         fragments = [fragment for part in _BREAK.split(clause)
                      if part for fragment in _IMPLICIT_QUESTION_BREAK.split(part) if fragment]
-        labels = [('faculty' if any(name in fragment for name in faculty_names) else
+        from .college_info import is_college_question
+        labels = [('college_info' if is_college_question(fragment) else
+                   'faculty' if any(name in fragment for name in faculty_names) else
                    _explicit_topic(fragment, has_library, catalog_question, calendar_context, admission_request))
                   for fragment in fragments]
+        for i, label in enumerate(labels):
+            if (label == 'faculty' and i > 0 and 'college_info' in labels[:i]
+                    and any('学位点' in fragment or '学位授权' in fragment for fragment in fragments[:i])
+                    and not re.search(r'教师|老师|教授|导师', fragments[i])
+                    and not any(name in fragments[i] for name in faculty_names)):
+                labels[i] = 'college_info'
         for i, (fragment, label) in enumerate(zip(fragments, labels)):
             # 逗号隔开的日期若紧跟馆舍问句，则归到该馆舍所在主题。
             next_label = next((topic for topic in labels[i + 1:] if topic), None)

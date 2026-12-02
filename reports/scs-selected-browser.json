@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-02",
+  "url": "http://127.0.0.1:8765/",
+  "curriculum": {
+    "question": "按2023版软件工程培养方案，适用哪些年级，最低毕业学分和学制是什么？",
+    "status": "已找到依据",
+    "applicable_grades": "2023-2026级",
+    "minimum_credits": 169.5,
+    "duration": "四年",
+    "archive": "/archive/747c97c107558f24bf926107ff82163777b414af987f1ff81b2dbd6512da7459.pdf#page=4",
+    "clicked_from_answer": true,
+    "new_tab_opened": true,
+    "pdf_toolbar": "4 / 7",
+    "page_layout_checked": true
+  },
+  "leadership": {
+    "question": "计算机与软件学院院长是谁，公开办公电话和地点是什么？",
+    "status": "已找到依据",
+    "dean": "彭博",
+    "phone": "028-83037509",
+    "office": "明理楼B304-A",
+    "page_updated_at": "2026-10-20",
+    "archive": "/archive/ae46fb85f3eab2592375814874e0153be4b079b20f8572a29032ef4da54b393d.html#L380",
+    "clicked_from_answer": true,
+    "new_tab_opened": true,
+    "highlighted_line": 380,
+    "content_verified": true
+  },
+  "validation_service_stopped": true
+}

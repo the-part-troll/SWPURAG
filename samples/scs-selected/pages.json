@@ -1,0 +1,495 @@
+[
+  {
+    "id": "scs-selected-b_ssxwdyl",
+    "url": "https://www.swpu.edu.cn/scs/yjsjy/b_ssxwdyl.htm",
+    "source_key": "scs-public-html",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/scs/",
+    "unit": "西南石油大学计算机与软件学院",
+    "page_type": "博、硕士学位点一览",
+    "topic": "college_info",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 80,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "college_scope": {
+      "kind": "degree",
+      "programs": [],
+      "applicable_years": [],
+      "publication_url": "https://www.swpu.edu.cn/scs/yjsjy/b_ssxwdyl.htm"
+    },
+    "verified_title": "博、硕士学位点一览"
+  },
+  {
+    "id": "scs-selected-5195",
+    "url": "https://www.swpu.edu.cn/scs/info/1234/5195.htm",
+    "source_key": "scs-public-html",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/scs/",
+    "unit": "西南石油大学计算机与软件学院",
+    "page_type": "计算机科学与技术专业",
+    "topic": "college_info",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 80,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "college_scope": {
+      "kind": "program",
+      "programs": [
+        "计算机科学与技术"
+      ],
+      "applicable_years": [],
+      "publication_url": "https://www.swpu.edu.cn/scs/info/1234/5195.htm"
+    },
+    "verified_title": "计算机科学与技术专业"
+  },
+  {
+    "id": "scs-selected-5198",
+    "url": "https://www.swpu.edu.cn/scs/info/1234/5198.htm",
+    "source_key": "scs-public-html",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/scs/",
+    "unit": "西南石油大学计算机与软件学院",
+    "page_type": "物联网工程专业",
+    "topic": "college_info",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 80,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "college_scope": {
+      "kind": "program",
+      "programs": [
+        "物联网工程"
+      ],
+      "applicable_years": [],
+      "publication_url": "https://www.swpu.edu.cn/scs/info/1234/5198.htm"
+    },
+    "verified_title": "物联网工程专业"
+  },
+  {
+    "id": "scs-selected-5201",
+    "url": "https://www.swpu.edu.cn/scs/info/1234/5201.htm",
+    "source_key": "scs-public-html",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/scs/",
+    "unit": "西南石油大学计算机与软件学院",
+    "page_type": "数据科学与大数据技术专业",
+    "topic": "college_info",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 80,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "college_scope": {
+      "kind": "program",
+      "programs": [
+        "数据科学与大数据技术"
+      ],
+      "applicable_years": [],
+      "publication_url": "https://www.swpu.edu.cn/scs/info/1234/5201.htm"
+    },
+    "verified_title": "数据科学与大数据技术专业"
+  },
+  {
+    "id": "scs-selected-5200",
+    "url": "https://www.swpu.edu.cn/scs/info/1234/5200.htm",
+    "source_key": "scs-public-html",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/scs/",
+    "unit": "西南石油大学计算机与软件学院",
+    "page_type": "网络空间安全专业",
+    "topic": "college_info",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 80,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "college_scope": {
+      "kind": "program",
+      "programs": [
+        "网络空间安全"
+      ],
+      "applicable_years": [],
+      "publication_url": "https://www.swpu.edu.cn/scs/info/1234/5200.htm"
+    },
+    "verified_title": "网络空间安全专业"
+  },
+  {
+    "id": "scs-selected-7169",
+    "url": "https://www.swpu.edu.cn/scs/info/1234/7169.htm",
+    "source_key": "scs-public-html",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/scs/",
+    "unit": "西南石油大学计算机与软件学院",
+    "page_type": "数字媒体技术",
+    "topic": "college_info",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 80,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "college_scope": {
+      "kind": "program",
+      "programs": [
+        "数字媒体技术"
+      ],
+      "applicable_years": [],
+      "publication_url": "https://www.swpu.edu.cn/scs/info/1234/7169.htm"
+    },
+    "verified_title": "数字媒体技术"
+  },
+  {
+    "id": "scs-selected-7168",
+    "url": "https://www.swpu.edu.cn/scs/info/1234/7168.htm",
+    "source_key": "scs-public-html",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/scs/",
+    "unit": "西南石油大学计算机与软件学院",
+    "page_type": "电子与计算机工程",
+    "topic": "college_info",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 80,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "college_scope": {
+      "kind": "program",
+      "programs": [
+        "电子与计算机工程"
+      ],
+      "applicable_years": [],
+      "publication_url": "https://www.swpu.edu.cn/scs/info/1234/7168.htm"
+    },
+    "verified_title": "电子与计算机工程"
+  },
+  {
+    "id": "scs-selected-5197",
+    "url": "https://www.swpu.edu.cn/scs/info/1234/5197.htm",
+    "source_key": "scs-public-html",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/scs/",
+    "unit": "西南石油大学计算机与软件学院",
+    "page_type": "网络工程专业",
+    "topic": "college_info",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 80,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "college_scope": {
+      "kind": "program",
+      "programs": [
+        "网络工程"
+      ],
+      "applicable_years": [],
+      "publication_url": "https://www.swpu.edu.cn/scs/info/1234/5197.htm"
+    },
+    "verified_title": "网络工程专业"
+  },
+  {
+    "id": "scs-selected-9602",
+    "url": "https://www.swpu.edu.cn/virtual_attach_file.vsb?afc=NMzTT2MRUDM77ZMtzT7oRviL8WfU49jPoRvaU8UYnm-4MmG0gihFp2hmCIa0MYy8U1yDMSyYL7Q2MllPUlMRUzWkozVknlrfoRnVolCDUzrFolL8LzL4MlQFL4r7UN7Jv2nto4OeosMmvYhXptQ0g474Lml0ozCaL1bw62w8c&oid=1459835785&tid=1325&nid=9602&e=.pdf",
+    "source_key": "graduate-catalog-attachments",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/virtual_attach_file.vsb",
+    "unit": "西南石油大学计算机与软件学院",
+    "page_type": "软件工程专业人才培养方案2023版",
+    "topic": "college_info",
+    "format": "pdf",
+    "pdf_layout": "public_text",
+    "title_hint": "软件工程专业人才培养方案2023版",
+    "college_scope": {
+      "kind": "curriculum",
+      "programs": [
+        "软件工程"
+      ],
+      "applicable_years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "version_label": "软件工程专业人才培养方案2023版",
+      "publication_url": "https://www.swpu.edu.cn/scs/info/1325/9602.htm",
+      "campus": null
+    },
+    "updated_at": "2023-09-30",
+    "verified_title": "软件工程专业人才培养方案2023版"
+  },
+  {
+    "id": "scs-selected-7212",
+    "url": "https://www.swpu.edu.cn/virtual_attach_file.vsb?afc=8LRCiPnRvZnzCsMDRLaUNVVM49aL87s8ozr7L4NZozN8UmC0gihFp2hmCIa0U1hfLkyYL1y8n7CYM4A7MNr2LmGDMRQfLzlbL8LiMlliLz6FL498U4A2ozTFM4vaUmvJv2nto4OeosMmvYhXptQ0g474Lml0M4-PL1bw62Z8c&oid=1459835785&tid=1325&nid=7212&e=.pdf",
+    "source_key": "graduate-catalog-attachments",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/virtual_attach_file.vsb",
+    "unit": "西南石油大学计算机与软件学院",
+    "page_type": "信息管理与信息系统本科专业人才培养方案-2022级",
+    "topic": "college_info",
+    "format": "pdf",
+    "pdf_layout": "public_text",
+    "title_hint": "信息管理与信息系统本科专业人才培养方案-2022级",
+    "college_scope": {
+      "kind": "curriculum",
+      "programs": [
+        "信息管理与信息系统"
+      ],
+      "applicable_years": [
+        2022
+      ],
+      "version_label": "信息管理与信息系统本科专业人才培养方案-2022级",
+      "publication_url": "https://www.swpu.edu.cn/scs/info/1325/7212.htm",
+      "campus": "南充校区"
+    },
+    "updated_at": "2023-03-06",
+    "verified_title": "信息管理与信息系统本科专业人才培养方案-2022级"
+  },
+  {
+    "id": "scs-selected-7210",
+    "url": "https://www.swpu.edu.cn/virtual_attach_file.vsb?afc=8nmNiinlCiUmM2MDzNPM4W7nm9DM77sZnm-iLml8n7MRnR-0gihFp2hmCIa0LkhRnSyYMYhRM4GZozG4MmrfMmf7nz-PnRGbUmLYozGYU8nFLmN4L8WfUlWFMl7bLR9Jv2nto4OeosMmvYhXptQ0g474Lml0M4-PLkbw62Z8c&oid=1459835785&tid=1325&nid=7210&e=.pdf",
+    "source_key": "graduate-catalog-attachments",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/virtual_attach_file.vsb",
+    "unit": "西南石油大学计算机与软件学院",
+    "page_type": "物联网工程专业人才培养方案-2019版",
+    "topic": "college_info",
+    "format": "pdf",
+    "pdf_layout": "public_text",
+    "title_hint": "物联网工程专业人才培养方案-2019版",
+    "college_scope": {
+      "kind": "curriculum",
+      "programs": [
+        "物联网工程"
+      ],
+      "applicable_years": [
+        2019
+      ],
+      "version_label": "物联网工程专业人才培养方案-2019版",
+      "publication_url": "https://www.swpu.edu.cn/scs/info/1325/7210.htm",
+      "campus": null
+    },
+    "updated_at": "2023-03-06",
+    "verified_title": "物联网工程专业人才培养方案-2019版"
+  },
+  {
+    "id": "scs-selected-7208",
+    "url": "https://www.swpu.edu.cn/virtual_attach_file.vsb?afc=8nmVikUmNDUmV2oDRUaL4ARLzrkMR-sPL8liMm-PL49YMRL0gihFp2hmCIa0nSyinkyZMShknm9ZM4M2M8lbLzfVoRMfU4vPUzLin7-ZU4TFoRn2M7l8Lm6FMN-bUlUJv2nto4OeosMmvYhXptQ0g474Lml0M4-aokbw62Z8c&oid=1459835785&tid=1325&nid=7208&e=.pdf",
+    "source_key": "graduate-catalog-attachments",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/virtual_attach_file.vsb",
+    "unit": "西南石油大学计算机与软件学院",
+    "page_type": "网络空间安全专业人才培养方案-2019",
+    "topic": "college_info",
+    "format": "pdf",
+    "pdf_layout": "public_text",
+    "title_hint": "网络空间安全专业人才培养方案-2019",
+    "college_scope": {
+      "kind": "curriculum",
+      "programs": [
+        "网络空间安全"
+      ],
+      "applicable_years": [
+        2019
+      ],
+      "version_label": "网络空间安全专业人才培养方案-2019",
+      "publication_url": "https://www.swpu.edu.cn/scs/info/1325/7208.htm",
+      "campus": null
+    },
+    "updated_at": "2023-03-06",
+    "verified_title": "网络空间安全专业人才培养方案-2019"
+  },
+  {
+    "id": "scs-selected-7206",
+    "url": "https://www.swpu.edu.cn/virtual_attach_file.vsb?afc=8L4Wi7LmCPL7rfMDRv8L7CiolM7Lm9sZnmQfnlV7UzfRL4l0gihFp2hmCIa0nSy4L1yankhfUm74MN-4L47ZnNLZoRAfMRlDL4A2o7CPUmWFnRnRM7QVMR6FMN-iUmGJv2nto4OeosMmvYhXptQ0g474Lml0M4-aM1bw62Z8c&oid=1459835785&tid=1325&nid=7206&e=.pdf",
+    "source_key": "graduate-catalog-attachments",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/virtual_attach_file.vsb",
+    "unit": "西南石油大学计算机与软件学院",
+    "page_type": "数字媒体技术本科专业人才培养方案-2022级",
+    "topic": "college_info",
+    "format": "pdf",
+    "pdf_layout": "public_text",
+    "title_hint": "数字媒体技术本科专业人才培养方案-2022级",
+    "college_scope": {
+      "kind": "curriculum",
+      "programs": [
+        "数字媒体技术"
+      ],
+      "applicable_years": [
+        2022
+      ],
+      "version_label": "数字媒体技术本科专业人才培养方案-2022级",
+      "publication_url": "https://www.swpu.edu.cn/scs/info/1325/7206.htm",
+      "campus": "南充校区"
+    },
+    "updated_at": "2023-03-06",
+    "verified_title": "数字媒体技术本科专业人才培养方案-2022级"
+  },
+  {
+    "id": "scs-selected-7201",
+    "url": "https://www.swpu.edu.cn/virtual_attach_file.vsb?afc=8MmGiYM8r7MlM2MD7C8o7nkM8-YUlWs7nRUYMzU8UzGbUzN0gihFp2hmCIa0L1hkMSy4Lky4UmUPU8L8UmGbL7MRUNCDo7U8nz-anR78M4fFM4LbUmLPoRAFMlU4LRGJv2nto4OeosMmvYhXptQ0g474Lml0M4-aLSbw62Z8c&oid=1459835785&tid=1325&nid=7201&e=.pdf",
+    "source_key": "graduate-catalog-attachments",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/virtual_attach_file.vsb",
+    "unit": "西南石油大学计算机与软件学院",
+    "page_type": "计算机科学与技术专业人才培养方案-2022级",
+    "topic": "college_info",
+    "format": "pdf",
+    "pdf_layout": "public_text",
+    "title_hint": "计算机科学与技术专业人才培养方案-2022级",
+    "college_scope": {
+      "kind": "curriculum",
+      "programs": [
+        "计算机科学与技术"
+      ],
+      "applicable_years": [
+        2022
+      ],
+      "version_label": "计算机科学与技术专业人才培养方案-2022级",
+      "publication_url": "https://www.swpu.edu.cn/scs/info/1325/7201.htm",
+      "campus": null
+    },
+    "updated_at": "2023-03-06",
+    "verified_title": "计算机科学与技术专业人才培养方案-2022级"
+  },
+  {
+    "id": "scs-selected-12672",
+    "url": "https://www.swpu.edu.cn/virtual_attach_file.vsb?afc=onmCuiMRL4LRvZMUN-YLmCbLzvbL8Mnfn7W2nz-YLR6RUz70gihFp2hmCIa0MkyZokhVLkhVMzC4ozGiMRnkU4vPLzl4oRvYUz7sMmN4o7WFLlLPLlLso7WFLz7bMN-Jv2nto4OeosMmvYhXptQ0g474LRl0Lz-DM4-JqdSnx&oid=1459835785&tid=1305&nid=12672&e=.pdf",
+    "source_key": "graduate-catalog-attachments",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/virtual_attach_file.vsb",
+    "unit": "西南石油大学计算机与软件学院",
+    "page_type": "关于对2027年硕士研究生招生考试初试专业课科目调整的通知",
+    "topic": "college_info",
+    "format": "pdf",
+    "pdf_layout": "public_text",
+    "title_hint": "关于对2027年硕士研究生招生考试初试专业课科目调整的通知",
+    "college_scope": {
+      "kind": "exam_change",
+      "programs": [
+        "低空技术与工程"
+      ],
+      "applicable_years": [
+        2027
+      ],
+      "version_label": "关于对2027年硕士研究生招生考试初试专业课科目调整的通知",
+      "publication_url": "https://www.swpu.edu.cn/scs/info/1305/12672.htm",
+      "campus": null
+    },
+    "updated_at": "2026-05-15",
+    "verified_title": "关于对2027年硕士研究生招生考试初试专业课科目调整的通知"
+  },
+  {
+    "id": "scs-selected-13462",
+    "url": "https://www.swpu.edu.cn/virtual_attach_file.vsb?afc=dLRC-ZLmliM7UYnWzGsLzLYL8n7Mm6H7oRvPo7nkUNnRM8C0gihFp2hmCIa0MkyaUYysnSh2o7UsUznkLN-PnlnkLN-inzNsnlCZMm-sLlnFLR9DMmUbLNQFL4GDnR-Jv2nto4OeosMmvYhXptQ0g474LRl0LzL8Mm-Jqdgnx&oid=1459835785&tid=1305&nid=13462&e=.pdf",
+    "source_key": "graduate-catalog-attachments",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/virtual_attach_file.vsb",
+    "unit": "西南石油大学计算机与软件学院",
+    "page_type": "计算机与软件学院2027年接收优秀应届本科毕业生免试攻读研究生（含直博生）招生办法",
+    "topic": "college_info",
+    "format": "pdf",
+    "pdf_layout": "public_text",
+    "title_hint": "计算机与软件学院2027年接收优秀应届本科毕业生免试攻读研究生（含直博生）招生办法",
+    "college_scope": {
+      "kind": "recommendation",
+      "programs": [
+        "计算机科学与技术",
+        "网络空间安全",
+        "软件工程",
+        "低空技术与工程",
+        "计算机技术",
+        "网络与信息安全"
+      ],
+      "applicable_years": [
+        2027
+      ],
+      "version_label": "计算机与软件学院2027年接收优秀应届本科毕业生免试攻读研究生（含直博生）招生办法",
+      "publication_url": "https://www.swpu.edu.cn/scs/info/1305/13462.htm",
+      "campus": null
+    },
+    "updated_at": "2026-09-14",
+    "verified_title": "计算机与软件学院2027年接收优秀应届本科毕业生免试攻读研究生（含直博生）招生办法"
+  },
+  {
+    "id": "scs-selected-11632",
+    "url": "https://www.swpu.edu.cn/virtual_attach_file.vsb?afc=eL4Uy4MNVRL4-iLhzr7MRNaMm-iLz632Ul-DMN78LlUPnR70gihFp2hmCIa0oShVLYh2n1h7L4rRolCbM87so7C8oz-bo7CsU4n2U87iUzAFoR-ioRGZLzfFL4QRL4-Jv2nto4OeosMmvYhXptQ0g474LRl0Lz7DL4-JqdBnx&oid=1459835785&tid=1305&nid=11632&e=.pdf",
+    "source_key": "graduate-catalog-attachments",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/virtual_attach_file.vsb",
+    "unit": "西南石油大学计算机与软件学院",
+    "page_type": "计算机与软件学院2026年硕士研究生招生复试录取工作办法",
+    "topic": "college_info",
+    "format": "pdf",
+    "pdf_layout": "public_text",
+    "title_hint": "计算机与软件学院2026年硕士研究生招生复试录取工作办法",
+    "college_scope": {
+      "kind": "retest",
+      "programs": [
+        "计算机科学与技术",
+        "网络空间安全",
+        "软件工程",
+        "低空技术与工程",
+        "计算机技术",
+        "网络与信息安全"
+      ],
+      "applicable_years": [
+        2026
+      ],
+      "version_label": "计算机与软件学院2026年硕士研究生招生复试录取工作办法",
+      "publication_url": "https://www.swpu.edu.cn/scs/info/1305/11632.htm",
+      "campus": null
+    },
+    "updated_at": "2026-03-24",
+    "verified_title": "计算机与软件学院2026年硕士研究生招生复试录取工作办法"
+  },
+  {
+    "id": "scs-selected-11442",
+    "url": "https://www.swpu.edu.cn/virtual_attach_file.vsb?afc=eM8Uy4LR-io7LDLh4M2ozlinm6RL7-38LRNaoR78M47ZM4v0gihFp2hmCIa0oSyanky8LSyZLRLYM4CZnzVVUNW2n7rkMln2L7LPLm7PUlWFozviLRA7nzTFM7LYLRvJv2nto4OeosMmvYhXptQ0g474LRl0Lz78MR-JqdBnx&oid=1459835785&tid=1305&nid=11442&e=.pdf",
+    "source_key": "graduate-catalog-attachments",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/virtual_attach_file.vsb",
+    "unit": "西南石油大学计算机与软件学院",
+    "page_type": "计算机与软件学院2026年博士研究生招生工作实施细则",
+    "topic": "college_info",
+    "format": "pdf",
+    "pdf_layout": "public_text",
+    "title_hint": "计算机与软件学院2026年博士研究生招生工作实施细则",
+    "college_scope": {
+      "kind": "doctorate",
+      "programs": [],
+      "applicable_years": [
+        2026
+      ],
+      "version_label": "计算机与软件学院2026年博士研究生招生工作实施细则",
+      "publication_url": "https://www.swpu.edu.cn/scs/info/1305/11442.htm",
+      "campus": null
+    },
+    "updated_at": "2026-02-27",
+    "verified_title": "计算机与软件学院2026年博士研究生招生工作实施细则"
+  },
+  {
+    "id": "scs-selected-xyld",
+    "url": "https://www.swpu.edu.cn/scs/xygk/xyld.htm",
+    "source_key": "scs-public-html",
+    "host": "www.swpu.edu.cn",
+    "path_prefix": "/scs/",
+    "unit": "西南石油大学计算机与软件学院",
+    "page_type": "学院领导",
+    "topic": "college_info",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 80,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "college_scope": {
+      "kind": "leadership",
+      "programs": [],
+      "applicable_years": [],
+      "publication_url": "https://www.swpu.edu.cn/scs/xygk/xyld.htm"
+    },
+    "verified_title": "学院领导"
+  }
+]

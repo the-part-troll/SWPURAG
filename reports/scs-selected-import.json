@@ -1,0 +1,223 @@
+{
+  "stats": {
+    "sources": 15,
+    "documents": 192,
+    "versions": 192,
+    "chunks": 3439,
+    "attempts": 209,
+    "failed_attempts": 0
+  },
+  "results": [
+    {
+      "status": "new",
+      "url": "https://www.swpu.edu.cn/scs/yjsjy/b_ssxwdyl.htm",
+      "document_id": 174,
+      "version_id": 174,
+      "current_version_id": 174,
+      "is_current": true,
+      "latest_success_fetched_at": "2026-12-02T12:12:03+08:00",
+      "attempt_id": 191,
+      "chunk_count": 9
+    },
+    {
+      "status": "new",
+      "url": "https://www.swpu.edu.cn/scs/info/1234/5195.htm",
+      "document_id": 175,
+      "version_id": 175,
+      "current_version_id": 175,
+      "is_current": true,
+      "latest_success_fetched_at": "2026-12-02T12:12:07+08:00",
+      "attempt_id": 192,
+      "chunk_count": 24
+    },
+    {
+      "status": "new",
+      "url": "https://www.swpu.edu.cn/scs/info/1234/5198.htm",
+      "document_id": 176,
+      "version_id": 176,
+      "current_version_id": 176,
+      "is_current": true,
+      "latest_success_fetched_at": "2026-12-02T12:12:08+08:00",
+      "attempt_id": 193,
+      "chunk_count": 40
+    },
+    {
+      "status": "new",
+      "url": "https://www.swpu.edu.cn/scs/info/1234/5201.htm",
+      "document_id": 177,
+      "version_id": 177,
+      "current_version_id": 177,
+      "is_current": true,
+      "latest_success_fetched_at": "2026-12-02T12:12:10+08:00",
+      "attempt_id": 194,
+      "chunk_count": 12
+    },
+    {
+      "status": "new",
+      "url": "https://www.swpu.edu.cn/scs/info/1234/5200.htm",
+      "document_id": 178,
+      "version_id": 178,
+      "current_version_id": 178,
+      "is_current": true,
+      "latest_success_fetched_at": "2026-12-02T12:12:13+08:00",
+      "attempt_id": 195,
+      "chunk_count": 12
+    },
+    {
+      "status": "new",
+      "url": "https://www.swpu.edu.cn/scs/info/1234/7169.htm",
+      "document_id": 179,
+      "version_id": 179,
+      "current_version_id": 179,
+      "is_current": true,
+      "latest_success_fetched_at": "2026-12-02T12:12:15+08:00",
+      "attempt_id": 196,
+      "chunk_count": 12
+    },
+    {
+      "status": "new",
+      "url": "https://www.swpu.edu.cn/scs/info/1234/7168.htm",
+      "document_id": 180,
+      "version_id": 180,
+      "current_version_id": 180,
+      "is_current": true,
+      "latest_success_fetched_at": "2026-12-02T12:12:16+08:00",
+      "attempt_id": 197,
+      "chunk_count": 12
+    },
+    {
+      "status": "new",
+      "url": "https://www.swpu.edu.cn/scs/info/1234/5197.htm",
+      "document_id": 181,
+      "version_id": 181,
+      "current_version_id": 181,
+      "is_current": true,
+      "latest_success_fetched_at": "2026-12-02T12:12:18+08:00",
+      "attempt_id": 198,
+      "chunk_count": 12
+    },
+    {
+      "status": "new",
+      "url": "https://www.swpu.edu.cn/virtual_attach_file.vsb?afc=NMzTT2MRUDM77ZMtzT7oRviL8WfU49jPoRvaU8UYnm-4MmG0gihFp2hmCIa0MYy8U1yDMSyYL7Q2MllPUlMRUzWkozVknlrfoRnVolCDUzrFolL8LzL4MlQFL4r7UN7Jv2nto4OeosMmvYhXptQ0g474Lml0ozCaL1bw62w8c&oid=1459835785&tid=1325&nid=9602&e=.pdf",
+      "document_id": 182,
+      "version_id": 182,
+      "current_version_id": 182,
+      "is_current": true,
+      "latest_success_fetched_at": "2026-12-02T12:14:14+08:00",
+      "attempt_id": 199,
+      "chunk_count": 56
+    },
+    {
+      "status": "new",
+      "url": "https://www.swpu.edu.cn/virtual_attach_file.vsb?afc=8LRCiPnRvZnzCsMDRLaUNVVM49aL87s8ozr7L4NZozN8UmC0gihFp2hmCIa0U1hfLkyYL1y8n7CYM4A7MNr2LmGDMRQfLzlbL8LiMlliLz6FL498U4A2ozTFM4vaUmvJv2nto4OeosMmvYhXptQ0g474Lml0M4-PL1bw62Z8c&oid=1459835785&tid=1325&nid=7212&e=.pdf",
+      "document_id": 183,
+      "version_id": 183,
+      "current_version_id": 183,
+      "is_current": true,
+      "latest_success_fetched_at": "2026-12-02T12:14:17+08:00",
+      "attempt_id": 200,
+      "chunk_count": 59
+    },
+    {
+      "status": "new",
+      "url": "https://www.swpu.edu.cn/virtual_attach_file.vsb?afc=8nmNiinlCiUmM2MDzNPM4W7nm9DM77sZnm-iLml8n7MRnR-0gihFp2hmCIa0LkhRnSyYMYhRM4GZozG4MmrfMmf7nz-PnRGbUmLYozGYU8nFLmN4L8WfUlWFMl7bLR9Jv2nto4OeosMmvYhXptQ0g474Lml0M4-PLkbw62Z8c&oid=1459835785&tid=1325&nid=7210&e=.pdf",
+      "document_id": 184,
+      "version_id": 184,
+      "current_version_id": 184,
+      "is_current": true,
+      "latest_success_fetched_at": "2026-12-02T12:14:21+08:00",
+      "attempt_id": 201,
+      "chunk_count": 66
+    },
+    {
+      "status": "new",
+      "url": "https://www.swpu.edu.cn/virtual_attach_file.vsb?afc=8nmVikUmNDUmV2oDRUaL4ARLzrkMR-sPL8liMm-PL49YMRL0gihFp2hmCIa0nSyinkyZMShknm9ZM4M2M8lbLzfVoRMfU4vPUzLin7-ZU4TFoRn2M7l8Lm6FMN-bUlUJv2nto4OeosMmvYhXptQ0g474Lml0M4-aokbw62Z8c&oid=1459835785&tid=1325&nid=7208&e=.pdf",
+      "document_id": 185,
+      "version_id": 185,
+      "current_version_id": 185,
+      "is_current": true,
+      "latest_success_fetched_at": "2026-12-02T12:14:25+08:00",
+      "attempt_id": 202,
+      "chunk_count": 78
+    },
+    {
+      "status": "new",
+      "url": "https://www.swpu.edu.cn/virtual_attach_file.vsb?afc=8L4Wi7LmCPL7rfMDRv8L7CiolM7Lm9sZnmQfnlV7UzfRL4l0gihFp2hmCIa0nSy4L1yankhfUm74MN-4L47ZnNLZoRAfMRlDL4A2o7CPUmWFnRnRM7QVMR6FMN-iUmGJv2nto4OeosMmvYhXptQ0g474Lml0M4-aM1bw62Z8c&oid=1459835785&tid=1325&nid=7206&e=.pdf",
+      "document_id": 186,
+      "version_id": 186,
+      "current_version_id": 186,
+      "is_current": true,
+      "latest_success_fetched_at": "2026-12-02T12:14:28+08:00",
+      "attempt_id": 203,
+      "chunk_count": 68
+    },
+    {
+      "status": "new",
+      "url": "https://www.swpu.edu.cn/virtual_attach_file.vsb?afc=8MmGiYM8r7MlM2MD7C8o7nkM8-YUlWs7nRUYMzU8UzGbUzN0gihFp2hmCIa0L1hkMSy4Lky4UmUPU8L8UmGbL7MRUNCDo7U8nz-anR78M4fFM4LbUmLPoRAFMlU4LRGJv2nto4OeosMmvYhXptQ0g474Lml0M4-aLSbw62Z8c&oid=1459835785&tid=1325&nid=7201&e=.pdf",
+      "document_id": 187,
+      "version_id": 187,
+      "current_version_id": 187,
+      "is_current": true,
+      "latest_success_fetched_at": "2026-12-02T12:14:32+08:00",
+      "attempt_id": 204,
+      "chunk_count": 71
+    },
+    {
+      "status": "new",
+      "url": "https://www.swpu.edu.cn/virtual_attach_file.vsb?afc=onmCuiMRL4LRvZMUN-YLmCbLzvbL8Mnfn7W2nz-YLR6RUz70gihFp2hmCIa0MkyZokhVLkhVMzC4ozGiMRnkU4vPLzl4oRvYUz7sMmN4o7WFLlLPLlLso7WFLz7bMN-Jv2nto4OeosMmvYhXptQ0g474LRl0Lz-DM4-JqdSnx&oid=1459835785&tid=1305&nid=12672&e=.pdf",
+      "document_id": 188,
+      "version_id": 188,
+      "current_version_id": 188,
+      "is_current": true,
+      "latest_success_fetched_at": "2026-12-02T12:14:35+08:00",
+      "attempt_id": 205,
+      "chunk_count": 3
+    },
+    {
+      "status": "new",
+      "url": "https://www.swpu.edu.cn/virtual_attach_file.vsb?afc=dLRC-ZLmliM7UYnWzGsLzLYL8n7Mm6H7oRvPo7nkUNnRM8C0gihFp2hmCIa0MkyaUYysnSh2o7UsUznkLN-PnlnkLN-inzNsnlCZMm-sLlnFLR9DMmUbLNQFL4GDnR-Jv2nto4OeosMmvYhXptQ0g474LRl0LzL8Mm-Jqdgnx&oid=1459835785&tid=1305&nid=13462&e=.pdf",
+      "document_id": 189,
+      "version_id": 189,
+      "current_version_id": 189,
+      "is_current": true,
+      "latest_success_fetched_at": "2026-12-02T12:14:37+08:00",
+      "attempt_id": 206,
+      "chunk_count": 20
+    },
+    {
+      "status": "new",
+      "url": "https://www.swpu.edu.cn/virtual_attach_file.vsb?afc=eL4Uy4MNVRL4-iLhzr7MRNaMm-iLz632Ul-DMN78LlUPnR70gihFp2hmCIa0oShVLYh2n1h7L4rRolCbM87so7C8oz-bo7CsU4n2U87iUzAFoR-ioRGZLzfFL4QRL4-Jv2nto4OeosMmvYhXptQ0g474LRl0Lz7DL4-JqdBnx&oid=1459835785&tid=1305&nid=11632&e=.pdf",
+      "document_id": 190,
+      "version_id": 190,
+      "current_version_id": 190,
+      "is_current": true,
+      "latest_success_fetched_at": "2026-12-02T12:14:39+08:00",
+      "attempt_id": 207,
+      "chunk_count": 44
+    },
+    {
+      "status": "new",
+      "url": "https://www.swpu.edu.cn/virtual_attach_file.vsb?afc=eM8Uy4LR-io7LDLh4M2ozlinm6RL7-38LRNaoR78M47ZM4v0gihFp2hmCIa0oSyanky8LSyZLRLYM4CZnzVVUNW2n7rkMln2L7LPLm7PUlWFozviLRA7nzTFM7LYLRvJv2nto4OeosMmvYhXptQ0g474LRl0Lz78MR-JqdBnx&oid=1459835785&tid=1305&nid=11442&e=.pdf",
+      "document_id": 191,
+      "version_id": 191,
+      "current_version_id": 191,
+      "is_current": true,
+      "latest_success_fetched_at": "2026-12-02T12:14:42+08:00",
+      "attempt_id": 208,
+      "chunk_count": 20
+    },
+    {
+      "status": "new",
+      "url": "https://www.swpu.edu.cn/scs/xygk/xyld.htm",
+      "document_id": 192,
+      "version_id": 192,
+      "current_version_id": 192,
+      "is_current": true,
+      "latest_success_fetched_at": "2026-12-02T12:12:42+08:00",
+      "attempt_id": 209,
+      "chunk_count": 5
+    }
+  ],
+  "starting_history_retained": true,
+  "attachment_source": "与既有附件复用相同host/path来源，资料主题与类型由文档分别限定"
+}

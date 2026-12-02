@@ -109,6 +109,9 @@ def service_ranker(query, candidates, limit, lexical):
 
 
 def service_topic(text):
+    from .college_info import is_college_question
+    if is_college_question(text):
+        return 'college_info'
     # 资助规定本身涉及研究生；普通教务用语不能抢走硕士报名材料事项。
     for topic in ('student_aid', 'academic', 'faculty'):
         if PATTERNS[topic].search(text):

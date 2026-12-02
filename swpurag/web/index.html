@@ -23,7 +23,7 @@
   <main class="workspace">
     <section class="question-panel" aria-labelledby="page-title">
       <h1 class="page-title" id="page-title">查询官网资料</h1>
-      <p class="intro">查询学院教师、本科教务、学生资助、硕士招生、成都校区图书馆服务和校级放假安排。回答会标明依据及原文位置。</p>
+      <p class="intro">查询学院专业与培养方案、学院教师、本科教务、学生资助、硕士招生、成都校区图书馆服务和校级放假安排。回答会标明依据及原文位置。</p>
       <form id="ask-form" class="ask-form">
         <label for="question" class="input-label">你的问题</label>
         <textarea id="question" name="question" rows="5" maxlength="1000" placeholder="例如，成都总馆平时几点关门？" aria-describedby="question-hint" required></textarea>
@@ -34,6 +34,9 @@
       </form>
       <section class="examples" aria-labelledby="examples-title">
         <h2 id="examples-title">试试这些问题</h2>
+        <button type="button" class="example-button" data-question="按2023版软件工程培养方案，适用哪些年级，最低毕业学分和学制是什么？">
+          <span class="example-topic">学院</span><span>培养方案的适用年级和毕业学分</span><span class="example-arrow" aria-hidden="true">↗</span>
+        </button>
         <button type="button" class="example-button" data-question="何秋燕老师的主要研究方向和公开邮箱是什么？">
           <span class="example-topic">教师</span><span>查询教师研究方向与联系邮箱</span><span class="example-arrow" aria-hidden="true">↗</span>
         </button>

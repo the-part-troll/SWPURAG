@@ -16,6 +16,9 @@ def extract_document(body, charset, sample):
         if not body.startswith(b"%PDF-"):
             raise ValueError("Archived document has no PDF signature")
         # 仅解析 PDF 时加载其可选依赖，HTML 导入可独立运行。
+        if sample.get("pdf_layout") == "public_text":
+            from .pdf_text import extract_pdf_text
+            return extract_pdf_text(body, sample)
         from .pdf import extract_pdf
 
         return extract_pdf(body, sample)
@@ -23,6 +26,9 @@ def extract_document(body, charset, sample):
     if sample.get('topic') == 'faculty':
         from .faculty import annotate_profile
         annotate_profile(result[0], result[1], sample)
+    if sample.get("topic") == "college_info":
+        from .college_info import annotate
+        annotate(result[1], sample)
     return result
 
 
@@ -61,6 +67,8 @@ def content_hash(sample, title, chunks):
         if not all(scopes):
             raise ValueError("School calendar evidence requires a calendar scope for each block")
         version["calendar_scopes"] = scopes
+    if version.get('topic') == 'college_info':
+        version['college_scopes'] = [chunk['locator']['college_scope'] for chunk in chunks]
     if version.get('topic') == 'faculty':
         version['faculty_scopes'] = [chunk['locator']['faculty_scope'] for chunk in chunks]
     payload = json.dumps(version, ensure_ascii=False, sort_keys=True).encode("utf-8")
