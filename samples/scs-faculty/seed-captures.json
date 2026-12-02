@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/13252.htm",
+    "fetched_at": "2026-12-02T10:55:57+08:00",
+    "final_url": "https://www.swpu.edu.cn/scs/info/1168/13252.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "03f64df12da24dab3d9fdb3935f2d5b238d4d446c906cafc9de374d2175795d9",
+    "raw_path": "raw/03f64df12da24dab3d9fdb3935f2d5b238d4d446c906cafc9de374d2175795d9.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/10462.htm",
+    "fetched_at": "2026-12-02T10:55:58+08:00",
+    "final_url": "https://www.swpu.edu.cn/scs/info/1169/10462.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "9e27a15aa3c68ff36b8083236c448119b4986eda9ec45d5e890d2de7ad94d11d",
+    "raw_path": "raw/9e27a15aa3c68ff36b8083236c448119b4986eda9ec45d5e890d2de7ad94d11d.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/10022.htm",
+    "fetched_at": "2026-12-02T10:56:01+08:00",
+    "final_url": "https://www.swpu.edu.cn/scs/info/1170/10022.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "1df84096a24e9419323b659111b082df97215ca21bf690513e02017f90b90ef5",
+    "raw_path": "raw/1df84096a24e9419323b659111b082df97215ca21bf690513e02017f90b90ef5.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1171/4078.htm",
+    "fetched_at": "2026-12-02T10:56:03+08:00",
+    "final_url": "https://www.swpu.edu.cn/scs/info/1171/4078.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "3540956984a30421ea3947bde54fe06852ff40a23f50923706bb97ec4aa3737d",
+    "raw_path": "raw/3540956984a30421ea3947bde54fe06852ff40a23f50923706bb97ec4aa3737d.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/",
+    "fetched_at": "2026-12-02T10:56:05+08:00",
+    "final_url": "https://www.swpu.edu.cn/scs/",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "20028825680fa4d13783d1dd191632d89ff2730f4c5c761a4cb81f389885834c",
+    "raw_path": "raw/20028825680fa4d13783d1dd191632d89ff2730f4c5c761a4cb81f389885834c.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/yjsjy/b_ssxwdyl.htm",
+    "fetched_at": "2026-12-02T10:56:07+08:00",
+    "final_url": "https://www.swpu.edu.cn/scs/yjsjy/b_ssxwdyl.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "82f38154928751d9c34d4d741e2919f11d02bb9f975f5810a1f5cee9d9823173",
+    "raw_path": "raw/82f38154928751d9c34d4d741e2919f11d02bb9f975f5810a1f5cee9d9823173.html"
+  }
+]

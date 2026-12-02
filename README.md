@@ -1,6 +1,8 @@
 # 西南石油大学官网 RAG
 
-2026-11-12 建立。同一问答入口支持**本科教务与证书办理、学生资助、2027 年普通硕士招生、成都校区图书馆服务、校级放假与调休**。默认库现有 **49 篇文档、1,820 个正文块、66 条导入记录**。新增教务和资助各 14 篇，含成绩核查、选课、缓考、辅修、毕业论文、证书补办、奖助与贷款等公开资料。校情、公告和教师简介可用通用检索查询。[本轮覆盖、验收与缺口](reports/campus-services.md)
+2026-11-12 建立。同一问答入口支持**计算机与软件学院教师、本科教务与证书办理、学生资助、2027 年普通硕士招生、成都校区图书馆服务、校级放假与调休**。默认库现有 **173 篇文档、2,816 个正文块、190 条导入记录**。其中本轮按用户清单接入 **124 个学院教师简介页、996 个正文块**，可查询公开研究方向、职称、邮箱、经历和代表性成果。[教师接入与来源记录](reports/scs-faculty.md) · [教务和资助覆盖](reports/campus-services.md)
+
+教师栏目归类与正文职称分别保存；同名人物先澄清。页面更新日期随引文展示，缺少研究方向或招生名额时说明缺口。124 是简介页数，包含独立英文页面，不等同于去重后的教师人数。
 
 ## 环境配置
 
@@ -26,12 +28,13 @@ Set-Location 'P:\SWPURAG'
 conda activate SWPU_RAG
 $env:PYTHONIOENCODING = 'utf-8'
 python -B -m swpurag search "计算机与软件学院全日制085404初试考什么？" --scoped
+python -B -m swpurag ask "何秋燕老师的研究方向和公开邮箱是什么？"
 python -B -m swpurag ask "石油与天然气工程学院非全日制085706的03油气储运工程方向初试考什么？"
 python -B -m swpurag ask "2026年12月18日成都二期图书馆晚上几点关门？"
 python -B -m swpurag ask "计算机与软件学院全日制085404初试第四门是什么？另外，成都总馆平时几点关门？"
 ```
 
-`ask` 先识别主题。教务和资助共用按主题限定的通用词法检索，并保留条目标题与正文的关联。招生默认按招生年度、学习方式、学院和专业范围检索，图书馆按校区、馆舍、服务和日期过滤。复合问题分别检索和引证，共用 Top 5。有会改变答案的缺失条件时先追问。`--retriever natural` 可复现原招生自然检索。
+`ask` 先识别主题。教师按姓名和原文分区检索；教务和资助共用按主题限定的通用词法检索，并保留条目标题与正文的关联。招生默认按招生年度、学习方式、学院和专业范围检索，图书馆按校区、馆舍、服务和日期过滤。复合问题分别检索和引证，共用 Top 5。有会改变答案的缺失条件时先追问。`--retriever natural` 可复现原招生自然检索。
 
 [图书馆与跨主题评测](reports/library-evaluation.md) · [图书馆来源清单](reports/library-sources.md) · [双目录范围对照](reports/admissions-catalog-scope.md) · [招生来源清单](reports/admissions-sources.md)
 
@@ -80,6 +83,8 @@ python -B -m swpurag serve --port 8765
 | `samples/pages.json` | 十三个明确的 URL、正文校验，以及招生、图书馆适用信息 |
 | `samples/captures.json` | 实际抓取记录，包括 URL、HTTP 状态、抓取时间、原件相对路径和 SHA-256 |
 | `samples/discovery/` | 两份四川网报资料的入库清单和抓取收据，以及栏目候选和验收题 |
+| `samples/scs-faculty/` | 用户教师 URL 清单快照、124 页归档收据、姓名与栏目清单及接入验收 |
+| `收录范围/codex推荐收录/` | 经检查的后续栏目建议及注意事项 |
 | `data/raw/` | 官网响应的原始 HTML 和 PDF 字节。按 SHA-256 命名，Git 保留字节级换行 |
 | `data/corpus.sqlite3` | 本地默认库，可从原件离线重建 |
 | `tests/` | 公开样本、合成版本变更、异常正文和引用边界验证 |
@@ -112,7 +117,7 @@ python -B -m swpurag serve --port 8765
 
 ## 运行方式
 
-在已激活 `SWPU_RAG` 的终端进入项目目录。从空库依次离线回放下列八份清单，可重建 **49 篇、1,820 个正文块**并生成 **50 条**本次导入记录。第五份清单回放 2026 年延时公告的复核收据和 2025 年图书馆假期公告，第六份清单回放 2025 年暑假和 2026 年春季法定节假日两份校级通知。当前默认库保留扩栏前的 38 条记录，共有 66 条。[2025 年图书馆假期日期标注依据](samples/library-update/holiday-calendar-provenance.json)
+在已激活 `SWPU_RAG` 的终端进入项目目录。从空库依次离线回放下列九份清单，可重建 **173 篇、2,816 个正文块**，生成 **174 条**本次导入记录。当前默认库保留了此前的尝试历史，共 **190 条**。两者有效文档和正文一致，尝试次数因历史保留而不同。第五、六份清单中的旧公告维持各自日期依据。[教师接入、重复导入及回滚](reports/scs-faculty.md)
 
 ```powershell
 Set-Location 'P:\SWPURAG'
@@ -125,9 +130,12 @@ python -B -m swpurag import --manifest samples/library-update/pages.json --captu
 python -B -m swpurag import --manifest samples/calendar-column/pages.json --captures samples/calendar-column/captures.json
 python -B -m swpurag import --manifest samples/campus-services/academic/pages.json --captures samples/campus-services/academic/captures.json
 python -B -m swpurag import --manifest samples/campus-services/aid/pages.json --captures samples/campus-services/aid/captures.json
+python -B -m swpurag import --manifest samples/scs-faculty/pages.json --captures samples/scs-faculty/captures.json
 ```
 
-回滚到 **19 篇、828 块、34 条导入记录**时，先关闭本地演示和导入窗口，再从 `data/local/calendar-column-promotion/before.sqlite3` 恢复。[回滚命令](reports/calendar-column-promotion.md#回滚)
+本轮可回滚到扩展教师资料前的 **49 篇、1,820 块、66 条导入记录**，备份为 `data/local/scs-faculty/before.sqlite3`，步骤见[教师接入报告](reports/scs-faculty.md#回滚)。
+
+历史回滚到 **19 篇、828 块、34 条导入记录**时，先关闭本地演示和导入窗口，再从 `data/local/calendar-column-promotion/before.sqlite3` 恢复。[回滚命令](reports/calendar-column-promotion.md#回滚)
 
 ```powershell
 python -B -m swpurag stats

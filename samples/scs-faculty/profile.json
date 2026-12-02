@@ -1,0 +1,11 @@
+{
+  "body_selectors": [
+    "#vsb_content",
+    ".v_news_content"
+  ],
+  "minimum_body_chars": 30,
+  "page_type": "学院教师简介",
+  "date_labels": {
+    "updated_at": "更新时间"
+  }
+}

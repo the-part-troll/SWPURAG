@@ -23,7 +23,7 @@
   <main class="workspace">
     <section class="question-panel" aria-labelledby="page-title">
       <h1 class="page-title" id="page-title">查询官网资料</h1>
-      <p class="intro">查询本科教务、学生资助、硕士招生、成都校区图书馆服务和校级放假安排。回答会标明依据及原文位置。</p>
+      <p class="intro">查询学院教师、本科教务、学生资助、硕士招生、成都校区图书馆服务和校级放假安排。回答会标明依据及原文位置。</p>
       <form id="ask-form" class="ask-form">
         <label for="question" class="input-label">你的问题</label>
         <textarea id="question" name="question" rows="5" maxlength="1000" placeholder="例如，成都总馆平时几点关门？" aria-describedby="question-hint" required></textarea>
@@ -34,6 +34,9 @@
       </form>
       <section class="examples" aria-labelledby="examples-title">
         <h2 id="examples-title">试试这些问题</h2>
+        <button type="button" class="example-button" data-question="何秋燕老师的主要研究方向和公开邮箱是什么？">
+          <span class="example-topic">教师</span><span>查询教师研究方向与联系邮箱</span><span class="example-arrow" aria-hidden="true">↗</span>
+        </button>
         <button type="button" class="example-button" data-question="本科课程成绩有疑问，成绩公布后几天内申请核查，申请交给谁？">
           <span class="example-topic">教务</span><span>课程成绩如何申请核查？</span><span class="example-arrow" aria-hidden="true">↗</span>
         </button>

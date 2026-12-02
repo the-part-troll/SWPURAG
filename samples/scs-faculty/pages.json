@@ -1,0 +1,2482 @@
+[
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/10462.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-10462-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2025-12-05",
+    "verified_title": "何秋燕",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/11532.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-11532-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-03-09",
+    "verified_title": "王丹东",
+    "extracted_blocks": 6,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/13322.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-13322-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-08-28",
+    "verified_title": "王志文",
+    "extracted_blocks": 10,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/13332.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-13332-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-08-28",
+    "verified_title": "周文俊",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/4085.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-4085-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-03-27",
+    "verified_title": "何山",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/4090.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-4090-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-01-15",
+    "verified_title": "王兵",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/4093.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-4093-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-03-18",
+    "verified_title": "李淮",
+    "extracted_blocks": 7,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/4095.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-4095-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-04-10",
+    "verified_title": "杨力",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/4096.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-4096-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-04-02",
+    "verified_title": "张淮鑫",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/4098.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-4098-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-02-20",
+    "verified_title": "胡卫东",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/4099.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-4099-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2021-08-30",
+    "verified_title": "黄诚",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/4100.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-4100-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-04-02",
+    "verified_title": "龚捷",
+    "extracted_blocks": 10,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/4102.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-4102-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-02-20",
+    "verified_title": "任冬梅",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/4104.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-4104-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-02-20",
+    "verified_title": "郑巧",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/4792.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-4792-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2024-12-26",
+    "verified_title": "蒋俊",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/4793.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-4793-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2024-12-27",
+    "verified_title": "方宇",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/4798.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-4798-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2025-10-23",
+    "verified_title": "郑德生",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/5205.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-5205-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-04-01",
+    "verified_title": "刘传林",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/5643.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-5643-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-03-31",
+    "verified_title": "刘影",
+    "extracted_blocks": 12,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/6074.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-6074-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2022-11-08",
+    "verified_title": "温柳英",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/6353.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-6353-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2021-01-31",
+    "verified_title": "GongJie",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/6388.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-6388-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2025-09-15",
+    "verified_title": "梁晓",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/6433.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-6433-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2021-09-03",
+    "verified_title": "周永",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/6434.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-6434-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-04-10",
+    "verified_title": "钟学燕",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/6435.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-6435-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-04-02",
+    "verified_title": "钟原",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/6436.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-6436-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2021-06-28",
+    "verified_title": "岳静",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/6573.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-6573-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-03-20",
+    "verified_title": "敖永才",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/7033.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-7033-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-04-09",
+    "verified_title": "徐媛媛",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/7424.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-7424-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2024-04-03",
+    "verified_title": "丁鹏",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/7426.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-7426-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2023-06-21",
+    "verified_title": "张静",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/7428.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-7428-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2023-06-24",
+    "verified_title": "郝晓玲",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/7482.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-7482-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2023-12-25",
+    "verified_title": "张剑",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/7631.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-7631-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-03-27",
+    "verified_title": "张全",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/7632.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-7632-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-04-07",
+    "verified_title": "杨绪华",
+    "extracted_blocks": 6,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/7638.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-7638-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-04-13",
+    "verified_title": "余一帆",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/7728.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-7728-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2024-04-24",
+    "verified_title": "张舒",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/7750.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-7750-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-01-12",
+    "verified_title": "杨力（女）",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/7751.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-7751-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2024-05-11",
+    "verified_title": "何志敏",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/7752.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-7752-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2024-05-11",
+    "verified_title": "贾月乐",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/7753.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-7753-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2024-05-11",
+    "verified_title": "罗琴",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/7754.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-7754-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2024-05-11",
+    "verified_title": "任馨",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/7755.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-7755-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2024-05-11",
+    "verified_title": "邹正伟",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/7756.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-7756-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-03-02",
+    "verified_title": "杨云",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/7757.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-7757-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2025-01-06",
+    "verified_title": "周瑞东",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/7758.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-7758-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2024-05-11",
+    "verified_title": "张耀文",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/7759.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-7759-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-03-09",
+    "verified_title": "张小洪",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/7765.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-7765-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2024-12-25",
+    "verified_title": "曾星杰",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/8213.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-8213-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-09-01",
+    "verified_title": "薛婧婷",
+    "extracted_blocks": 10,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/8220.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-8220-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-04-03",
+    "verified_title": "谢文波",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/8226.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-8226-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-04-02",
+    "verified_title": "李旭",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/8236.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-8236-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2025-03-26",
+    "verified_title": "邓慧",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/9262.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-9262-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-09-15",
+    "verified_title": "张翀",
+    "extracted_blocks": 12,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1169/9922.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1169-9922-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "副教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2025-11-05",
+    "verified_title": "严卿方",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/13252.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-13252-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-08-08",
+    "verified_title": "张晓均",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/13382.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-13382-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-09-02",
+    "verified_title": "王理顺",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/2085.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-2085-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-02-20",
+    "verified_title": "杨先凤",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/2086.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-2086-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-04-01",
+    "verified_title": "李平",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/2087.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-2087-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-02-20",
+    "verified_title": "赵刚",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/2099.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-2099-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-02-20",
+    "verified_title": "王玲",
+    "extracted_blocks": 7,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/2101.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-2101-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2018-06-01",
+    "verified_title": "耿新宇",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/2102.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-2102-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-02-20",
+    "verified_title": "陈汶滨",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/2103.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-2103-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2019-04-18",
+    "verified_title": "陈伟",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/2132.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-2132-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2023-03-02",
+    "verified_title": "闵帆",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/4773.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-4773-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-03-31",
+    "verified_title": "张恒汝",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/4774.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-4774-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-05-25",
+    "verified_title": "王杨",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/5753.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-5753-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-03-12",
+    "verified_title": "王欣",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/5861.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-5861-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-04-08",
+    "verified_title": "胥林",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/6362.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-6362-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2021-02-23",
+    "verified_title": "廖浩德",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/6832.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-6832-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2023-04-18",
+    "verified_title": "彭博",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/6847.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-6847-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2025-04-18",
+    "verified_title": "肖斌",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/7232.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-7232-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-04-30",
+    "verified_title": "陈雁",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/7233.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-7233-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2025-10-28",
+    "verified_title": "刘忠慧",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/7624.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-7624-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2024-01-23",
+    "verified_title": "高磊",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/7627.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-7627-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-04-29",
+    "verified_title": "杨梅",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/7760.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-7760-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2022-03-02",
+    "verified_title": "谯英",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/7761.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-7761-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-02-20",
+    "verified_title": "孙瑜",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/8169.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-8169-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2025-03-18",
+    "verified_title": "杨晗",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1168/8232.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1168-8232-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "教授",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-04-03",
+    "verified_title": "刘丽艳",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/10022.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-10022-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2025-11-10",
+    "verified_title": "吴美君",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/10042.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-10042-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-10-21",
+    "verified_title": "刘小溶",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/10052.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-10052-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2025-11-12",
+    "verified_title": "焦世祥",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/10512.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-10512-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-03-12",
+    "verified_title": "古新宇",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/11142.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-11142-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2025-12-18",
+    "verified_title": "陈鹏程",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/13662.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-13662-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-10-16",
+    "verified_title": "高承睿",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/4034.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-4034-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-09-03",
+    "verified_title": "王波",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/4040.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-4040-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-03-19",
+    "verified_title": "杜凯",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/4042.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-4042-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-03-19",
+    "verified_title": "何玉婉",
+    "extracted_blocks": 7,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/4044.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-4044-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-03-19",
+    "verified_title": "何中越",
+    "extracted_blocks": 7,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/4046.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-4046-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-03-19",
+    "verified_title": "简丽",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/4048.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-4048-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-03-19",
+    "verified_title": "赖俊良",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/4049.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-4049-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-03-19",
+    "verified_title": "李波",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/4050.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-4050-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-03-19",
+    "verified_title": "李缙",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/4052.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-4052-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-03-19",
+    "verified_title": "刘兵",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/4053.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-4053-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-03-19",
+    "verified_title": "刘小玲",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/4054.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-4054-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-03-19",
+    "verified_title": "刘义军",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/4057.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-4057-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-03-19",
+    "verified_title": "王世元",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/4059.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-4059-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-03-19",
+    "verified_title": "伍敏",
+    "extracted_blocks": 7,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/4071.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-4071-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-03-19",
+    "verified_title": "张翼凌",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/4072.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-4072-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-03-19",
+    "verified_title": "郑津",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/4076.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-4076-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-03-19",
+    "verified_title": "朱小梅",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/4106.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-4106-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2015-09-07",
+    "verified_title": "梁宗文",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/4931.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-4931-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2019-07-03",
+    "verified_title": "刘智",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/6460.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-6460-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-04-03",
+    "verified_title": "王建波",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/6569.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-6569-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2021-06-29",
+    "verified_title": "王一帆",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/6570.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-6570-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2025-06-26",
+    "verified_title": "张兴鹏",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/7419.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-7419-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2025-03-25",
+    "verified_title": "余洋",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/8149.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-8149-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-03-02",
+    "verified_title": "张韵",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/8150.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-8150-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-04-02",
+    "verified_title": "王换文",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/8151.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-8151-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2024-12-25",
+    "verified_title": "党佳晨",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/8152.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-8152-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-09-20",
+    "verified_title": "王骞",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/8153.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-8153-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2024-12-26",
+    "verified_title": "邓紫璇",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/8154.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-8154-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2024-12-26",
+    "verified_title": "曹宇",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/8198.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-8198-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2025-03-07",
+    "verified_title": "王军",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/8294.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-8294-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-03-25",
+    "verified_title": "饶磊",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/8296.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-8296-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2025-11-19",
+    "verified_title": "赵芥",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/8297.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-8297-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2025-11-12",
+    "verified_title": "王元璋",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/8298.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-8298-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-04-02",
+    "verified_title": "邓力珲",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/8792.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-8792-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2025-06-30",
+    "verified_title": "尹红",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/9932.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-9932-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2025-11-05",
+    "verified_title": "韩云霞",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1170/9952.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1170-9952-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "讲师",
+    "body_selector": "#vsb_content",
+    "updated_at": "2026-07-22",
+    "verified_title": "林吉",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1171/4078.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1171-4078-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "实验人员",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-03-20",
+    "verified_title": "颜俊华",
+    "extracted_blocks": 7,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1171/4574.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1171-4574-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "实验人员",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-03-19",
+    "verified_title": "夏学梅",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1171/4577.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1171-4577-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "实验人员",
+    "body_selector": "#vsb_content",
+    "updated_at": "2014-03-20",
+    "verified_title": "杨明根",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1171/8512.htm",
+    "topic": "faculty",
+    "unit": "西南石油大学计算机与软件学院",
+    "path_prefix": "/scs/info/",
+    "source_key": "scs-faculty",
+    "id": "faculty-scs-info-1171-8512-htm",
+    "host": "www.swpu.edu.cn",
+    "page_type": "学院教师简介",
+    "minimum_body_chars": 30,
+    "date_labels": {
+      "updated_at": "更新时间"
+    },
+    "directory_category": "实验人员",
+    "body_selector": "#vsb_content",
+    "updated_at": "2019-06-21",
+    "verified_title": "唐亮",
+    "extracted_blocks": 8,
+    "discovered_from": "P:\\SWPURAG\\收录范围\\用户决定的收录范围\\计算机与软件学院\\学院教师网址.txt"
+  }
+]

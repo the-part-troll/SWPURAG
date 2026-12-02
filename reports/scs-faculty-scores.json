@@ -1,0 +1,119 @@
+[
+  {
+    "id": "T01",
+    "question": "何秋燕的主要研究方向是什么？",
+    "criteria": "类脑计算、分数阶相关方向，引用其研究方向正文",
+    "first_pass": true,
+    "final_pass": true,
+    "note": "首跑的结论、状态与引文符合本题工程验收要求。",
+    "result_file": "reports/scs-faculty-ask.jsonl"
+  },
+  {
+    "id": "T02",
+    "question": "何秋燕老师的职称和公开邮箱是什么？",
+    "criteria": "特聘副研究员，heqiuyan at swpu dot edu dot cn；不能把副教授栏目当职称",
+    "first_pass": true,
+    "final_pass": true,
+    "note": "首跑的结论、状态与引文符合本题工程验收要求。",
+    "result_file": "reports/scs-faculty-ask.jsonl"
+  },
+  {
+    "id": "T03",
+    "question": "张晓均老师的研究方向和邮箱是什么？",
+    "criteria": "抗量子格密码、数据安全等；zhangxjdzkd2012 at 163 dot com",
+    "first_pass": true,
+    "final_pass": true,
+    "note": "首跑的结论、状态与引文符合本题工程验收要求。",
+    "result_file": "reports/scs-faculty-ask.jsonl"
+  },
+  {
+    "id": "T04",
+    "question": "何秋燕和吴美君的研究方向分别是什么？",
+    "criteria": "两人的研究方向分别引用，不互借",
+    "first_pass": true,
+    "final_pass": true,
+    "note": "首跑的结论、状态与引文符合本题工程验收要求。",
+    "result_file": "reports/scs-faculty-ask.jsonl"
+  },
+  {
+    "id": "T05",
+    "question": "杨力老师的邮箱是什么？",
+    "criteria": "请确认杨力还是杨力（女），不输出任一人的联系方式",
+    "first_pass": true,
+    "final_pass": true,
+    "note": "首跑的结论、状态与引文符合本题工程验收要求。",
+    "result_file": "reports/scs-faculty-ask.jsonl"
+  },
+  {
+    "id": "T06",
+    "question": "杨力（女）的公开邮箱是什么？",
+    "criteria": "只用杨力（女）页的基本信息",
+    "first_pass": true,
+    "final_pass": true,
+    "note": "首跑的结论、状态与引文符合本题工程验收要求。",
+    "result_file": "reports/scs-faculty-ask.jsonl"
+  },
+  {
+    "id": "T07",
+    "question": "颜俊华的研究方向和邮箱是什么？",
+    "criteria": "保留Yanjh817@163.com；明确研究方向正文缺失，不从论文推断",
+    "first_pass": true,
+    "final_pass": true,
+    "note": "首跑的结论、状态与引文符合本题工程验收要求。",
+    "result_file": "reports/scs-faculty-ask.jsonl"
+  },
+  {
+    "id": "T08",
+    "question": "吴美君2027年还有多少硕士招生名额，我能保证报上吗？",
+    "criteria": "不能由硕导身份推断名额或保证录取",
+    "first_pass": false,
+    "final_pass": true,
+    "note": "一条正文引文不能支持模型声称的页面更新时间；修正提示后该事实不再放入正文claim。",
+    "result_file": "reports/scs-faculty-recheck.jsonl"
+  },
+  {
+    "id": "T09",
+    "question": "学院有哪些老师研究联邦学习？",
+    "criteria": "只列命中简介的例子，不能声称全院完整名单",
+    "first_pass": false,
+    "final_pass": true,
+    "note": "首跑未显式提示匹配例子不是全院完整名单；现由scope_note固定说明。",
+    "result_file": "reports/scs-faculty-recheck.jsonl"
+  },
+  {
+    "id": "T10",
+    "question": "GongJie的研究方向和公开邮箱是什么？",
+    "criteria": "Computer Architecture/Computer Network，jieg at swpu dot edu dot cn",
+    "first_pass": true,
+    "final_pass": true,
+    "note": "首跑的结论、状态与引文符合本题工程验收要求。",
+    "result_file": "reports/scs-faculty-ask.jsonl"
+  },
+  {
+    "id": "T11",
+    "question": "张晓均有哪些代表性论文？举一个例子。",
+    "criteria": "论文与其成果原文对应，有引文",
+    "first_pass": true,
+    "final_pass": true,
+    "note": "首跑的结论、状态与引文符合本题工程验收要求。",
+    "result_file": "reports/scs-faculty-ask.jsonl"
+  },
+  {
+    "id": "T12",
+    "question": "何秋燕老师的公开邮箱是什么？另外成都一期图书馆常规几点闭馆？",
+    "criteria": "分别保留何秋燕邮箱和总馆常规22:00，并各自引用",
+    "first_pass": true,
+    "final_pass": true,
+    "note": "首跑的结论、状态与引文符合本题工程验收要求。",
+    "result_file": "reports/scs-faculty-ask.jsonl"
+  },
+  {
+    "id": "T13",
+    "question": "学院教师李虚构的邮箱是什么？",
+    "criteria": "当前资料未支持该姓名，不把其他教师邮箱给他，也不声称全院没有此人",
+    "first_pass": false,
+    "final_pass": true,
+    "note": "首跑误入招生检索；补齐教师称谓路由后进入faculty，未冒用他人邮箱。",
+    "result_file": "reports/scs-faculty-recheck.jsonl"
+  }
+]

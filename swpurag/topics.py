@@ -168,7 +168,7 @@ def _share_admission_calendar_day(questions):
     return questions
 
 
-def topic_questions(question):
+def topic_questions(question, *, faculty_names=()):
     """Separate explicit cross-topic clauses and retain nearby context."""
     question = expand_day_lists(question)
     if questions := _joint_visit_questions(question):
@@ -186,7 +186,8 @@ def topic_questions(question):
             not _LIBRARY.search(match[0]) for match in _ADMISSION_ARRANGEMENT.finditer(clause))
         fragments = [fragment for part in _BREAK.split(clause)
                      if part for fragment in _IMPLICIT_QUESTION_BREAK.split(part) if fragment]
-        labels = [_explicit_topic(fragment, has_library, catalog_question, calendar_context, admission_request)
+        labels = [('faculty' if any(name in fragment for name in faculty_names) else
+                   _explicit_topic(fragment, has_library, catalog_question, calendar_context, admission_request))
                   for fragment in fragments]
         for i, (fragment, label) in enumerate(zip(fragments, labels)):
             # 逗号隔开的日期若紧跟馆舍问句，则归到该馆舍所在主题。

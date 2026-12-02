@@ -15,7 +15,14 @@ def write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + '.tmp')
     temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    temporary.replace(path)
+    for attempt in range(12):
+        try:
+            temporary.replace(path)
+            break
+        except PermissionError:
+            if attempt == 11:
+                raise
+            time.sleep(0.1)
 
 
 def read_tree(data_dir, receipt):
@@ -72,9 +79,11 @@ def acquire(plan, profile, data_dir, output, cached=()):
             continue
         sample = {key: row[key] for key in ('url', 'topic', 'unit', 'path_prefix', 'source_key')}
         sample.update(id=row['topic'] + '-' + re.sub(r'\W+', '-', urlsplit(row['url']).path).strip('-'),
-                      host=urlsplit(row['url']).netloc, page_type='公开办事指南与管理文件',
+                      host=urlsplit(row['url']).netloc, page_type=profile.get('page_type', '公开办事指南与管理文件'),
                       minimum_body_chars=profile.get('minimum_body_chars', 100),
-                      date_labels={'published_at': '发布日期'})
+                      date_labels=profile.get('date_labels', {'published_at': '发布日期'}))
+        if row.get('directory_category'):
+            sample['directory_category'] = row['directory_category']
         validate_url(sample)
         receipt = cache.get(row['url'])
         if receipt is None:

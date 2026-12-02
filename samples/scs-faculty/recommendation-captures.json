@@ -1,0 +1,142 @@
+[
+  {
+    "url": "https://www.swpu.edu.cn/scs/yjsjy/b_ssxwdyl.htm",
+    "fetched_at": "2026-12-02T10:56:07+08:00",
+    "final_url": "https://www.swpu.edu.cn/scs/yjsjy/b_ssxwdyl.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "82f38154928751d9c34d4d741e2919f11d02bb9f975f5810a1f5cee9d9823173",
+    "raw_path": "raw/82f38154928751d9c34d4d741e2919f11d02bb9f975f5810a1f5cee9d9823173.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/bksjy/zysz.htm",
+    "fetched_at": "2026-12-02T11:01:44+08:00",
+    "final_url": "https://www.swpu.edu.cn/scs/bksjy/zysz.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "a843b41ddb3788b89186a11cca13201c2b800b8c44c23b5352ab2ce435e6944b",
+    "raw_path": "raw/a843b41ddb3788b89186a11cca13201c2b800b8c44c23b5352ab2ce435e6944b.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/bksjy/pyfa.htm",
+    "fetched_at": "2026-12-02T11:01:45+08:00",
+    "final_url": "https://www.swpu.edu.cn/scs/bksjy/pyfa.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "9f26ab06e5ebf69cb428782ea143c042fcbda497cb581ed0f06203cd9e97b1c0",
+    "raw_path": "raw/9f26ab06e5ebf69cb428782ea143c042fcbda497cb581ed0f06203cd9e97b1c0.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1387",
+    "fetched_at": "2026-12-02T11:01:47+08:00",
+    "final_url": "https://www.swpu.edu.cn/scs/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1387",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": "utf-8",
+    "raw_sha256": "809114d1ca8ad809c22c9645b12c7679bfcd34cde7033d2067bba3934aa4d066",
+    "raw_path": "raw/809114d1ca8ad809c22c9645b12c7679bfcd34cde7033d2067bba3934aa4d066.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/yjsjy/yjszs.htm",
+    "fetched_at": "2026-12-02T11:01:48+08:00",
+    "final_url": "https://www.swpu.edu.cn/scs/yjsjy/yjszs.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "7311a7606149f45ec5054d933f868a9d4295349590117bf7375927eef44e5fa8",
+    "raw_path": "raw/7311a7606149f45ec5054d933f868a9d4295349590117bf7375927eef44e5fa8.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/info/1055/12682.htm",
+    "fetched_at": "2026-12-02T11:01:50+08:00",
+    "final_url": "https://www.swpu.edu.cn/scs/info/1055/12682.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "2b9c2fe11bff9ea4fe45210008b5e94fdc0d641cc5d2a003a7f172d23e74850f",
+    "raw_path": "raw/2b9c2fe11bff9ea4fe45210008b5e94fdc0d641cc5d2a003a7f172d23e74850f.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/xygk/xyjj.htm",
+    "fetched_at": "2026-12-02T11:01:52+08:00",
+    "final_url": "https://www.swpu.edu.cn/scs/xygk/xyjj.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "f79844f1c6a17b2402776bbb18f9930ec24d1041393f86df8c6f95dacffb9622",
+    "raw_path": "raw/f79844f1c6a17b2402776bbb18f9930ec24d1041393f86df8c6f95dacffb9622.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/kxyj/kytd.htm",
+    "fetched_at": "2026-12-02T11:01:53+08:00",
+    "final_url": "https://www.swpu.edu.cn/scs/kxyj/kytd.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "9bb946860e81ebbb621f263757c4ec8c0ba84c85e93dfe30f95cb1275d622a66",
+    "raw_path": "raw/9bb946860e81ebbb621f263757c4ec8c0ba84c85e93dfe30f95cb1275d622a66.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/kxyj/kypt.htm",
+    "fetched_at": "2026-12-02T11:01:55+08:00",
+    "final_url": "https://www.swpu.edu.cn/scs/kxyj/kypt.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "4c6c50bc18037bd29cc66f5fd5897ccdad8bcadd023136f672ed4887455188d9",
+    "raw_path": "raw/4c6c50bc18037bd29cc66f5fd5897ccdad8bcadd023136f672ed4887455188d9.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/bksjy/ksxx.htm",
+    "fetched_at": "2026-12-02T11:01:57+08:00",
+    "final_url": "https://www.swpu.edu.cn/scs/bksjy/ksxx.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "f1b641cfecc7a1d2a0d390df292ce6f12dab0dbb7a638b4b2b7a15ca42a5b405",
+    "raw_path": "raw/f1b641cfecc7a1d2a0d390df292ce6f12dab0dbb7a638b4b2b7a15ca42a5b405.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/bksjy/xkzxxx.htm",
+    "fetched_at": "2026-12-02T11:02:00+08:00",
+    "final_url": "https://www.swpu.edu.cn/scs/bksjy/xkzxxx.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "7136ea7f09c944792072d52440c0f91269eb4984851a415b5368b3a00b13b946",
+    "raw_path": "raw/7136ea7f09c944792072d52440c0f91269eb4984851a415b5368b3a00b13b946.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/bksjy/zlxz.htm",
+    "fetched_at": "2026-12-02T11:02:02+08:00",
+    "final_url": "https://www.swpu.edu.cn/scs/bksjy/zlxz.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "7df41f3cbd9fe09f1371a9e68e21763de010697349343df8a2d7087971ddc717",
+    "raw_path": "raw/7df41f3cbd9fe09f1371a9e68e21763de010697349343df8a2d7087971ddc717.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/syzx/syfs.htm",
+    "fetched_at": "2026-12-02T11:02:03+08:00",
+    "final_url": "https://www.swpu.edu.cn/scs/syzx/syfs.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "a9e6d085f4afc41b0088808353987538e59116550a8c255ae4933f9b435e0066",
+    "raw_path": "raw/a9e6d085f4afc41b0088808353987538e59116550a8c255ae4933f9b435e0066.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/scs/xsgz/bysjy.htm",
+    "fetched_at": "2026-12-02T11:02:05+08:00",
+    "final_url": "https://www.swpu.edu.cn/scs/xsgz/bysjy.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "74d9b42f7c41fe9ae738a15965d837053769b54b3b4a93d0761d336b17497b2b",
+    "raw_path": "raw/74d9b42f7c41fe9ae738a15965d837053769b54b3b4a93d0761d336b17497b2b.html"
+  }
+]

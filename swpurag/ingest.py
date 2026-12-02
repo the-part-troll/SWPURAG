@@ -19,7 +19,11 @@ def extract_document(body, charset, sample):
         from .pdf import extract_pdf
 
         return extract_pdf(body, sample)
-    return extract_html(body, charset, sample)
+    result = extract_html(body, charset, sample)
+    if sample.get('topic') == 'faculty':
+        from .faculty import annotate_profile
+        annotate_profile(result[0], result[1], sample)
+    return result
 
 
 def content_hash(sample, title, chunks):
@@ -57,6 +61,8 @@ def content_hash(sample, title, chunks):
         if not all(scopes):
             raise ValueError("School calendar evidence requires a calendar scope for each block")
         version["calendar_scopes"] = scopes
+    if version.get('topic') == 'faculty':
+        version['faculty_scopes'] = [chunk['locator']['faculty_scope'] for chunk in chunks]
     payload = json.dumps(version, ensure_ascii=False, sort_keys=True).encode("utf-8")
     return hashlib.sha256(payload).hexdigest()
 

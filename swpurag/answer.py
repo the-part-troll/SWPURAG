@@ -21,6 +21,7 @@ from .registration_answer import complete_registration_actions
 from .preregistration import checked_preregistration
 from .topics import interleave_hits, topic_questions
 from .public_services import DOMAINS, PUBLIC_PROMPT, search_services
+from .faculty import faculty_names, search_faculty, FACULTY_PROMPT
 
 
 ADMISSION_YEAR = 2027
@@ -276,7 +277,7 @@ def _retrieve_admissions(store, question, method, limit):
 def topic_evidence(store, question, method, limit, *, ranker=None, trace=None):
     if limit < 1:
         raise ValueError("Search limit must be positive")
-    questions = topic_questions(question)
+    questions = topic_questions(question, faculty_names=faculty_names(store))
     scopes = {}
     groups = []
     calendar = None
@@ -310,7 +311,9 @@ def topic_evidence(store, question, method, limit, *, ranker=None, trace=None):
             library_date_clarification = ('请明确以哪一科、哪一天的考试推算前一晚，或直接提供到馆日期。'
                                           + (f'已记录您想留到{clock}。' if clock else ''))
     for topic, text in questions.items():
-        if topic in DOMAINS:
+        if topic == 'faculty':
+            hits, scope = search_faculty(store, text, limit, ranker=ranker, trace=trace)
+        elif topic in DOMAINS:
             hits, scope = search_services(store, text, topic, limit, ranker=ranker, trace=trace)
         elif topic == "library":
             if library_date_clarification:
@@ -440,6 +443,9 @@ def synthesize(question, evidence, system_prompt=SYSTEM_PROMPT, subquestions=(),
                 entry["collection_conditions"] = item["collection_conditions"]
         if item.get("topic") == "school_calendar":
             entry["calendar_scope"] = locator["calendar_scope"]
+        if item.get("topic") == "faculty":
+            entry["faculty_scope"] = locator.get("faculty_scope", {})
+            entry["updated_at"] = item.get("updated_at")
         if locator.get("kind") == "pdf":
             contains_pdf = True
             entry.update(format="pdf", page=locator["page"], row=locator["row"])
@@ -1001,9 +1007,20 @@ def answer_question(store, question, method="natural", limit=5):
         # 能确定范围歧义或证据缺口时，直接给出追问或说明。
         return_policy = scope.get("return_policy", {})
         review = review_question(text) if topic == "admissions" else None
-        if topic in DOMAINS:
-            result = synthesize(text, relevant, PUBLIC_PROMPT + '\n本次领域为' + DOMAINS[topic]['label'],
-                                query_scope=scope)
+        if topic == 'faculty' and scope.get('clarification'):
+            result = dict(status='clarify', claims=[], follow_up=scope['clarification'], answer_origin='scope_check')
+        elif topic == 'faculty' and not relevant:
+            result = dict(status='insufficient', claims=[], follow_up=' '.join(scope.get('unsupported') or ['当前收录的教师简介中未找到可支持本题的正文。']))
+        elif topic in DOMAINS:
+            prompt = PUBLIC_PROMPT + '\n本次领域为' + DOMAINS[topic]['label']
+            if topic == 'faculty':
+                prompt += FACULTY_PROMPT
+            result = synthesize(text, relevant, prompt, query_scope=scope)
+            if topic == 'faculty' and result['status'] != 'unavailable':
+                result['scope_note'] = ('以下是已收录简介中匹配本轮检索的例子，不是全院完整名单。' if not scope.get('names') else '以下依据已归档的教师简介；页面更新时间见证据卡。')
+            if topic == 'faculty' and scope.get('unsupported') and result['status'] != 'unavailable':
+                result['status'] = 'insufficient'
+                result['follow_up'] = ' '.join(dict.fromkeys([*scope['unsupported'], result.get('follow_up', '')])).strip()
         elif topic == "library" and return_policy.get("kind") == "overlap":
             result = _library_overlap_answer(text, scope, relevant)
         elif scope.get("admission_parts"):

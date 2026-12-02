@@ -110,7 +110,7 @@ def service_ranker(query, candidates, limit, lexical):
 
 def service_topic(text):
     # 资助规定本身涉及研究生；普通教务用语不能抢走硕士报名材料事项。
-    for topic in ('student_aid', 'academic'):
+    for topic in ('student_aid', 'academic', 'faculty'):
         if PATTERNS[topic].search(text):
             if topic == 'academic' and ADMISSIONS_CONTEXT.search(text):
                 continue
