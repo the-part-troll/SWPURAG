@@ -312,7 +312,10 @@ def topic_evidence(store, question, method, limit, *, ranker=None, trace=None):
             library_date_clarification = ('请明确以哪一科、哪一天的考试推算前一晚，或直接提供到馆日期。'
                                           + (f'已记录您想留到{clock}。' if clock else ''))
     for topic, text in questions.items():
-        if topic == 'college_info':
+        if topic == 'contacts':
+            from .contacts import search_contacts
+            hits, scope = search_contacts(store, text, limit, ranker=ranker, trace=trace)
+        elif topic == 'college_info':
             hits, scope = search_college(store, text, limit, ranker=ranker, trace=trace)
         elif topic == 'faculty':
             hits, scope = search_faculty(store, text, limit, ranker=ranker, trace=trace)
@@ -375,13 +378,19 @@ def evidence_with_context(store, hits):
     seen = {hit["chunk_id"] for hit in hits}
     by_position = {(row["version_id"], row["ordinal"]): row for row in rows}
 
-    def add_context(row, kind):
+    def add_context(row, kind, topic="admissions"):
         # 表头和条款标题用于解释命中片段，不占用检索名次。
         if row["chunk_id"] not in seen:
             evidence.append(dict(row, id=len(evidence) + 1, rank=None, context=kind,
-                                 evidence_topic="admissions"))
+                                 evidence_topic=topic))
             seen.add(row["chunk_id"])
 
+    for hit in hits:
+        if hit["evidence_topic"] == "contacts":
+            paragraph = hit["locator"].get("contact_scope", {}).get("section_paragraph")
+            header = by_position.get((hit["version_id"], paragraph))
+            if header and header["chunk_id"] != hit["chunk_id"]:
+                add_context(header, "contact_section", "contacts")
     for row in rows:
         key = row["version_id"], row["locator"].get("selector")
         if key in header_keys:
@@ -1015,7 +1024,11 @@ def answer_question(store, question, method="natural", limit=5):
         # 能确定范围歧义或证据缺口时，直接给出追问或说明。
         return_policy = scope.get("return_policy", {})
         review = review_question(text) if topic == "admissions" else None
-        if topic == 'college_info' and (scope.get('clarification') or not relevant):
+        if topic == 'contacts':
+            from .contacts import answer_contacts
+            result = validate_answer(answer_contacts(text, scope, relevant), relevant)
+            result.update(answer_origin='contact_directory', scope_note='依据已归档的官方电话目录；028补全来自用户确认规则，未改写官网原文。')
+        elif topic == 'college_info' and (scope.get('clarification') or not relevant):
             result = dict(status='clarify' if scope.get('clarification') else 'insufficient',claims=[],follow_up=scope.get('clarification') or ' '.join(scope.get('unsupported') or ['当前归档中缺少适用的学院资料。']))
         elif topic == 'faculty' and scope.get('clarification'):
             result = dict(status='clarify', claims=[], follow_up=scope['clarification'], answer_origin='scope_check')

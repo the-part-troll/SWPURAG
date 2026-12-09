@@ -14,7 +14,7 @@ const evidenceList = document.querySelector("#evidence-list");
 
 const topics = new Map([
   ["admissions", "硕士招生"], ["library", "图书馆服务"], ["school_calendar", "校级放假与调休"],
-  ["academic", "本科教务与证书办理"], ["student_aid", "学生资助"], ["faculty", "学院教师"], ["college_info", "学院公开资料"],
+  ["academic", "本科教务与证书办理"], ["student_aid", "学生资助"], ["faculty", "学院教师"], ["college_info", "学院公开资料"], ["contacts", "官方电话与信箱"],
 ]);
 const statuses = new Map([
   ["answered", "已找到依据"], ["partial", "部分已回答"], ["clarify", "需要补充"],

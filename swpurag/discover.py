@@ -26,6 +26,7 @@ CURRENT_MANIFESTS = (
     Path("samples/scs-faculty/pages.json"),
     Path("samples/scs-selected/pages.json"),
     Path("samples/college-expansion/pages.json"),
+    Path("samples/official-contacts/pages.json"),
 )
 SEPARATED_DATE = r"([0-9]+)\s*[/.]\s*([0-9]+)\s*[/.]\s*([0-9]+)"
 

@@ -1,8 +1,10 @@
 # 西南石油大学官网 RAG
 
-2026-11-12建立，2026-12-09扩展学院资料。同一问答入口支持多个学院的教师、专业、培养方案、学位点与公开规则，以及本科教务、学生资助、2027年普通硕士招生、成都图书馆和校级放假安排。默认库现有 **2,632篇文档、76,568个当前正文块、2,650条导入记录**；全版本累计76,635块。[本轮范围、逐学院数量和缺口](reports/college-expansion.md)
+2026-11-12建立，2026-12-09扩展学院资料并接入官方电话目录。同一问答入口支持多个学院的教师、专业、培养方案、学位点与公开规则，以及本科教务、学生资助、2027年普通硕士招生、成都图书馆和校级放假安排。默认库现有 **2,685篇文档、77,503个当前正文块、2,703条导入记录**；全版本累计77,570块。[本轮范围、逐学院数量和缺口](reports/college-expansion.md)
 
 教师简介按发布URL保存，目录分类与正文职称分开；同名跨学院先澄清，未知姓名不借用他人联系方式。邮箱等明确字段先按原文字段取证，重复简介不会重复占用证据预算。学院资料保留发布机构、专业、适用年级或版本、招生年度与发布页关系；旧年招生办法不能直接用于新年度。多入口简介页数不等于教师人数。[原计算机学院接入](reports/scs-faculty.md) · [多学院接入](reports/college-expansion.md)
+
+官方电话目录新增53页、920条联系条目，原号与按用户规则补028的拨号形式分别保存。单位、科室、传真和南充分组可回查原件；这批目录未提供邮箱地址。联系方式查询使用结构化原文条目直接作答，不需要模型调用。[收录思路、路径与结构](收录范围/已收录/官方电话信箱-收录说明.md) · [验收报告](reports/official-contacts.md)
 
 ## 环境配置
 
@@ -30,6 +32,7 @@ $env:PYTHONIOENCODING = 'utf-8'
 python -B -m swpurag search "计算机与软件学院全日制085404初试考什么？" --scoped
 python -B -m swpurag ask "按2023版软件工程培养方案，适用哪些年级，最低毕业学分和学制是什么？"
 python -B -m swpurag ask "何秋燕老师的研究方向和公开邮箱是什么？"
+python -B -m swpurag ask "发展规划处处长办公室电话是多少？"
 python -B -m swpurag ask "石油与天然气工程学院非全日制085706的03油气储运工程方向初试考什么？"
 python -B -m swpurag ask "2026年12月18日成都二期图书馆晚上几点关门？"
 python -B -m swpurag ask "计算机与软件学院全日制085404初试第四门是什么？另外，成都总馆平时几点关门？"
@@ -75,7 +78,7 @@ python -B -m swpurag serve --port 8765
 
 资料更新的采前去重、同 URL 版本验证和 110 题复跑见 [图书馆资料更新试验](reports/library-update.md)。
 
-本轮备份为`data/local/college-expansion/before.sqlite3`，回滚恢复192篇、3,439块、209条记录，详见[本轮报告](reports/college-expansion.md#复跑与回滚)。
+本轮联系方式接入前的备份为`data/local/official-contacts/before.sqlite3`，可恢复2,632篇、76,568个当前块、2,650条记录；回滚命令见[联系方式报告](reports/official-contacts.md#回滚)。此前学院扩展的192篇备份仍保留在`data/local/college-expansion/before.sqlite3`。
 
 ## 工作区
 
@@ -88,6 +91,7 @@ python -B -m swpurag serve --port 8765
 | `samples/discovery/` | 两份四川网报资料的入库清单和抓取收据，以及栏目候选和验收题 |
 | `samples/scs-selected/` | 用户选定学院资料的发布页、附件关系、原件收据和工程验收 |
 | `samples/scs-faculty/` | 用户教师 URL 清单快照、124 页归档收据、姓名与栏目清单及接入验收 |
+| `samples/official-contacts/` | 官方电话目录的53页清单、抓取收据、920条结构化联系条目和复跑工具 |
 | `收录范围/codex推荐收录/` | 经检查的后续栏目建议及注意事项 |
 | `data/raw/` | 官网响应的原始 HTML 和 PDF 字节。按 SHA-256 命名，Git 保留字节级换行 |
 | `data/corpus.sqlite3` | 本地默认库，可从原件离线重建 |
@@ -121,7 +125,7 @@ python -B -m swpurag serve --port 8765
 
 ## 运行方式
 
-在已激活 `SWPU_RAG` 的终端进入项目目录。从空库依次离线回放下列十一份清单，可重建 **2,632篇、2,633个版本、76,635个全版本正文块**（当前76,568块），产生 **2,634条**本次导入记录；默认库保留历史尝试，共2,650条。资料与原件关系保存在清单及定位元数据中。
+在已激活 `SWPU_RAG` 的终端进入项目目录。从空库依次离线回放下列十二份清单，可重建 **2,685篇、2,686个版本、77,570个全版本正文块**（当前77,503块），产生 **2,687条**本次导入记录；默认库保留历史尝试，共2,703条。资料与原件关系保存在清单及定位元数据中。
 
 ```powershell
 Set-Location 'P:\SWPURAG'
@@ -137,6 +141,7 @@ python -B -m swpurag import --manifest samples/campus-services/aid/pages.json --
 python -B -m swpurag import --manifest samples/scs-faculty/pages.json --captures samples/scs-faculty/captures.json
 python -B -m swpurag import --manifest samples/scs-selected/pages.json --captures samples/scs-selected/captures.json
 python -B -m swpurag import --manifest samples/college-expansion/pages.json --captures samples/college-expansion/captures.json
+python -B -m swpurag import --manifest samples/official-contacts/pages.json --captures samples/official-contacts/captures.json
 ```
 
 本轮可回滚到 **173 篇、2,816 块、190 条导入记录**，备份为 `data/local/scs-selected/before.sqlite3`，步骤见[本轮报告](reports/scs-selected.md#回滚)。

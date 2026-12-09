@@ -6,6 +6,7 @@ import re
 from .date_text import expand_day_lists
 from .exam_timing import requested_subjects
 from .public_services import service_topic
+from .contacts import is_contact_question
 
 
 _LIBRARY = re.compile(
@@ -59,6 +60,8 @@ _JOINT_VISIT = re.compile(
 
 
 def _explicit_topic(fragment, has_library, catalog_question, calendar_context, admission_request):
+    if is_contact_question(fragment):
+        return "contacts"
     if _LIBRARY.search(fragment):
         return "library"
     service = service_topic(fragment)
@@ -202,6 +205,7 @@ def topic_questions(question, *, faculty_names=()):
                      if part for fragment in _IMPLICIT_QUESTION_BREAK.split(part) if fragment]
         from .college_info import is_college_question
         labels = [('faculty' if _faculty_reference(fragment,faculty_names) and re.search(r'教师|老师|教授|导师|研究方向|邮箱|电话',fragment) else
+                   'contacts' if is_contact_question(fragment) else
                    'college_info' if is_college_question(fragment) else
                    'faculty' if _faculty_reference(fragment,faculty_names) else
                    _explicit_topic(fragment, has_library, catalog_question, calendar_context, admission_request))
@@ -229,7 +233,7 @@ def topic_questions(question, *, faculty_names=()):
         return _share_admission_calendar_day(_share_calendar_day(questions))
     topic = next(iter(groups), "admissions")
     # 保留单主题的整句。招生弱词和馆舍同时出现时沿用原有馆舍优先规则。
-    if _LIBRARY.search(question):
+    if _LIBRARY.search(question) and topic != "contacts":
         topic = "library"
     return {topic: question}
 

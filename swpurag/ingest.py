@@ -32,6 +32,9 @@ def extract_document(body, charset, sample):
     if sample.get("topic") == "college_info":
         from .college_info import annotate
         annotate(result[1], sample)
+    if sample.get("topic") == "contacts":
+        from .contacts import annotate
+        annotate(result[1], sample, body, charset)
     return result
 
 
@@ -74,6 +77,8 @@ def content_hash(sample, title, chunks):
         version['college_scopes'] = [chunk['locator']['college_scope'] for chunk in chunks]
     if version.get('topic') == 'faculty':
         version['faculty_scopes'] = [chunk['locator']['faculty_scope'] for chunk in chunks]
+    if version.get('topic') == 'contacts':
+        version['contact_scopes'] = [chunk['locator']['contact_scope'] for chunk in chunks]
     payload = json.dumps(version, ensure_ascii=False, sort_keys=True).encode("utf-8")
     return hashlib.sha256(payload).hexdigest()
 

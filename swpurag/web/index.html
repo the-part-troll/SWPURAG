@@ -23,7 +23,7 @@
   <main class="workspace">
     <section class="question-panel" aria-labelledby="page-title">
       <h1 class="page-title" id="page-title">查询官网资料</h1>
-      <p class="intro">查询学院专业与培养方案、学院教师、本科教务、学生资助、硕士招生、成都校区图书馆服务和校级放假安排。回答会标明依据及原文位置。</p>
+      <p class="intro">查询学院专业与培养方案、学院教师、本科教务、学生资助、硕士招生、成都校区图书馆服务、校级放假安排和官方联系方式。回答会标明依据及原文位置。</p>
       <form id="ask-form" class="ask-form">
         <label for="question" class="input-label">你的问题</label>
         <textarea id="question" name="question" rows="5" maxlength="1000" placeholder="例如，成都总馆平时几点关门？" aria-describedby="question-hint" required></textarea>
@@ -34,6 +34,9 @@
       </form>
       <section class="examples" aria-labelledby="examples-title">
         <h2 id="examples-title">试试这些问题</h2>
+        <button type="button" class="example-button" data-question="发展规划处处长办公室电话是多少？">
+          <span class="example-topic">联系</span><span>查询官方办公室电话</span><span class="example-arrow" aria-hidden="true">↗</span>
+        </button>
         <button type="button" class="example-button" data-question="机电工程学院刘伟吉老师的研究方向和公开邮箱是什么？">
           教师研究方向与公开邮箱
         </button>
