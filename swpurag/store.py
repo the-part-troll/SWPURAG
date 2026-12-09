@@ -374,7 +374,19 @@ class Store:
             "error": error,
         }
 
-    def current_chunks(self, *, topic=None):
+    def current_chunks(self, *, topic=None, units=None, titles=None, admission_year=None, version_ids=None):
+        conditions = ["(? IS NULL OR v.topic = ?)"]
+        parameters = [topic, topic]
+        if admission_year is not None:
+            conditions.append("v.admission_year = ?")
+            parameters.append(admission_year)
+        for column, values in (("v.unit", units), ("v.title", titles), ("v.id", version_ids)):
+            if values is not None:
+                values = list(values)
+                if not values:
+                    return
+                conditions.append(column + " IN (" + ",".join("?" for _ in values) + ")")
+                parameters.extend(values)
         rows = self.db.execute(
             """
             SELECT d.url, v.*, c.id AS chunk_id, c.ordinal, c.text, c.locator,
@@ -383,15 +395,20 @@ class Store:
             JOIN sources AS s ON s.id = d.source_id
             JOIN versions AS v ON v.id = d.current_version_id
             JOIN chunks AS c ON c.version_id = v.id
-            WHERE (? IS NULL OR v.topic = ?)
-            """,
-            (topic, topic),
+            WHERE """ + " AND ".join(conditions),
+            parameters,
         )
         for row in rows:
             result = dict(row)
             result["version_id"] = result.pop("id")
             result["locator"] = json.loads(result["locator"])
             yield result
+
+    def chunks_for_versions(self, version_ids):
+        return self.current_chunks(version_ids=version_ids)
+
+    def chunks_for_admission(self, year):
+        return self.current_chunks(admission_year=year)
 
     def search(self, query, limit=5, admission_year=None, *, topic=None):
         if limit < 1:

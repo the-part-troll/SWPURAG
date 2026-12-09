@@ -1,6 +1,12 @@
 """Positioned text and table extraction for public plans and notices."""
 from io import BytesIO
 import re
+import os
+import json
+import gzip
+import hashlib
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 
 def _extract_pdf_text(body,sample):
@@ -47,15 +53,50 @@ def _extract_pdf_text(body,sample):
                     chunks.append(dict(text=text,locator=dict(kind='pdf',page=page_number,table=table_number,row=row_number,bbox=[round(v,3) for v in geometry.bbox],bbox_origin='top-left',bbox_unit='pt',cells=cells,row_type='table')))
             page.close()
     if not chunks:raise ValueError('PDF没有可定位的文本，需单独处理扫描件')
-    from .college_info import annotate
-    annotate(chunks,sample)
-    return sample['title_hint'],chunks,{}
+    return chunks
 
 
 def extract_pdf_text(body,sample):
     from pdfminer.psparser import PSException
     from pdfplumber.utils.exceptions import MalformedPDFException, PdfminerException
     try:
-        return _extract_pdf_text(body,sample)
+        cache_dir = os.environ.get('SWPURAG_PDF_POSITION_CACHE')
+        chunks = None
+        cache_path = None
+        if cache_dir:
+            # Cache only source text and geometry. College/year/person scopes are applied afresh.
+            raw_digest = hashlib.sha256(body).hexdigest()
+            parser_digest = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+            cache_path = Path(cache_dir) / (raw_digest + '-' + parser_digest + '.json.gz')
+            try:
+                record = json.loads(gzip.decompress(cache_path.read_bytes()))
+                encoded = json.dumps(record['chunks'],ensure_ascii=False,sort_keys=True).encode()
+                if (record['raw_sha256']==raw_digest and record['parser_sha256']==parser_digest
+                        and hashlib.sha256(encoded).hexdigest()==record['chunks_sha256']):
+                    chunks=record['chunks']
+            except (OSError,ValueError,KeyError,EOFError):
+                pass
+        if chunks is None:
+            chunks = _extract_pdf_text(body,sample)
+            if cache_path:
+                temporary=None
+                try:
+                    cache_path.parent.mkdir(parents=True,exist_ok=True)
+                    encoded=json.dumps(chunks,ensure_ascii=False,sort_keys=True).encode()
+                    record=dict(raw_sha256=raw_digest,parser_sha256=parser_digest,
+                                chunks_sha256=hashlib.sha256(encoded).hexdigest(),chunks=chunks)
+                    with NamedTemporaryFile(dir=cache_path.parent,delete=False) as stream:
+                        temporary=Path(stream.name)
+                        stream.write(gzip.compress(json.dumps(record,ensure_ascii=False).encode()))
+                    os.replace(temporary,cache_path)
+                except OSError:
+                    pass
+                finally:
+                    if temporary and temporary.exists():
+                        try:temporary.unlink()
+                        except OSError:pass
+        from .college_info import annotate
+        annotate(chunks,sample)
+        return sample['title_hint'],chunks,{}
     except (PSException,MalformedPDFException,PdfminerException) as error:
         raise ValueError('PDF文件无法解析：'+str(error)) from error

@@ -42,7 +42,7 @@ _RANGE_END = re.compile(r"\s*(?:至|到|[-–—~～])\s*\d")
 _DEPENDENT_HOLIDAY = re.compile(r"(?:放假|假期)(?:的)?(?:时候|时|期间)\s*$")
 _OWN_SCHEDULE = re.compile(r"平时|平常|常规|平日|通常|周[一二三四五六日天]|星期[一二三四五六日天]|周末")
 _ASK_DATE_RANGE = re.compile(r"从哪天|哪[一两几]天|哪两个|哪天|几天|几号|从何|什么时候|起止|哪周")
-_BREAK = re.compile(r"([。？！?!；;，,])|(?:另外|还有|以及|同时)(?=.{2,})|"
+_BREAK = re.compile(r"([。？！?!；;，,])|(?:另外|还有(?!多少|几|什么|哪些)|以及|同时)(?=.{2,})|"
                     r"(?:和|那(?![天日]|两[天日]))(?=(?:成都|南充)?.{0,6}图书馆|学校.{0,8}(?:放假|调休|上课))")
 _IMPLICIT_QUESTION_BREAK = re.compile(
     r"(?<=[吗嘛])(?=\s*(?:学校|全校|校级|西南石油大学|"
@@ -168,6 +168,20 @@ def _share_admission_calendar_day(questions):
     return questions
 
 
+def _faculty_reference(fragment, names):
+    """A known name in ordinary prose is not automatically a person request."""
+    intent=re.search(r'老师|教师|教授|导师|讲师|研究|邮箱|电话|简介|介绍|是谁|是什么人|职称|任职|经历|毕业|教育|成果|论文|项目|课程|授课|教学|教什么|工作|办公室|哪个学院|招收|招生名额',fragment)
+    for name in names:
+        if name not in fragment:
+            continue
+        if fragment.strip(' ，,。？！?!；;')==name:
+            return True
+        if intent and (re.search(re.escape(name)+r'\s*(?:(?:(?:19|20)\d{2}\s*年(?:度)?|今年|明年|去年|后年)\s*)?(?:老师|教师|教授|导师|讲师|的|是|有|还|能|会|可|主要|研究|邮箱|电话|简介|职称|任职|毕业|教育|成果|授课|教学|办公|在哪|从事|做什么|现在|目前|担任|工作|教|招生|招收)',fragment)
+                       or re.search(r'(?:老师|教师|教授|导师|讲师)'+re.escape(name),fragment)):
+            return True
+    return False
+
+
 def topic_questions(question, *, faculty_names=()):
     """Separate explicit cross-topic clauses and retain nearby context."""
     question = expand_day_lists(question)
@@ -187,8 +201,9 @@ def topic_questions(question, *, faculty_names=()):
         fragments = [fragment for part in _BREAK.split(clause)
                      if part for fragment in _IMPLICIT_QUESTION_BREAK.split(part) if fragment]
         from .college_info import is_college_question
-        labels = [('college_info' if is_college_question(fragment) else
-                   'faculty' if any(name in fragment for name in faculty_names) else
+        labels = [('faculty' if _faculty_reference(fragment,faculty_names) and re.search(r'教师|老师|教授|导师|研究方向|邮箱|电话',fragment) else
+                   'college_info' if is_college_question(fragment) else
+                   'faculty' if _faculty_reference(fragment,faculty_names) else
                    _explicit_topic(fragment, has_library, catalog_question, calendar_context, admission_request))
                   for fragment in fragments]
         for i, label in enumerate(labels):

@@ -246,6 +246,10 @@ def extract(body, charset, sample):
             or RESPONSE_NOTICES.match(browser_title) or RESPONSE_NOTICES.match(title)):
         raise ValueError("Missing title or page indicates an access or verification error")
 
+    if sample.get('title_override'):
+        if sample.get('verified_browser_title') != browser_title:
+            raise ValueError('Verified browser title no longer matches manifest')
+        title = sample['title_override']
     chunks = []
     # 同一页面的不同馆舍容器可各自带适用范围。
     sections = sample.get("body_sections") or [{"selector": sample.get("body_selector")}]

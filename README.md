@@ -1,8 +1,8 @@
 # 西南石油大学官网 RAG
 
-2026-11-12 建立。同一问答入口支持**计算机与软件学院学位点、专业介绍、培养方案、学院招生细则和领导信息，以及学院教师、本科教务与证书办理、学生资助、2027 年普通硕士招生、成都校区图书馆服务、校级放假与调休**。默认库现有 **192 篇文档、3,439 个正文块、209 条导入记录**。本轮按用户选定范围新增 **19 份资料、623 个正文块**，其中10份PDF共76页。[本轮接入、逐项来源和验收](reports/scs-selected.md)
+2026-11-12建立，2026-12-09扩展学院资料。同一问答入口支持多个学院的教师、专业、培养方案、学位点与公开规则，以及本科教务、学生资助、2027年普通硕士招生、成都图书馆和校级放假安排。默认库现有 **2,632篇文档、76,568个当前正文块、2,650条导入记录**；全版本累计76,635块。[本轮范围、逐学院数量和缺口](reports/college-expansion.md)
 
-教师部分保留124个简介页，栏目归类与正文职称分别保存；同名人物先澄清。学院资料保留各专业、培养方案适用年级或版本、招生年度及发布页关系；2026年复试办法不能用来确认2027年安排。页面更新时间随引文展示。[教师接入](reports/scs-faculty.md) · [教务和资助覆盖](reports/campus-services.md)
+教师简介按发布URL保存，目录分类与正文职称分开；同名跨学院先澄清，未知姓名不借用他人联系方式。邮箱等明确字段先按原文字段取证，重复简介不会重复占用证据预算。学院资料保留发布机构、专业、适用年级或版本、招生年度与发布页关系；旧年招生办法不能直接用于新年度。多入口简介页数不等于教师人数。[原计算机学院接入](reports/scs-faculty.md) · [多学院接入](reports/college-expansion.md)
 
 ## 环境配置
 
@@ -75,6 +75,8 @@ python -B -m swpurag serve --port 8765
 
 资料更新的采前去重、同 URL 版本验证和 110 题复跑见 [图书馆资料更新试验](reports/library-update.md)。
 
+本轮备份为`data/local/college-expansion/before.sqlite3`，回滚恢复192篇、3,439块、209条记录，详见[本轮报告](reports/college-expansion.md#复跑与回滚)。
+
 ## 工作区
 
 | 位置 | 用途 |
@@ -119,7 +121,7 @@ python -B -m swpurag serve --port 8765
 
 ## 运行方式
 
-在已激活 `SWPU_RAG` 的终端进入项目目录。从空库依次离线回放下列十份清单，可重建 **192 篇、3,439 个正文块**，生成 **193 条**本次导入记录。当前默认库保留历史尝试，共 **209 条**；有效文档和正文相同。最后一份清单导入选定学院资料的HTML正文和PDF附件，发布页与附件关系保存在定位元数据中。[接入、重建与回滚](reports/scs-selected.md)
+在已激活 `SWPU_RAG` 的终端进入项目目录。从空库依次离线回放下列十一份清单，可重建 **2,632篇、2,633个版本、76,635个全版本正文块**（当前76,568块），产生 **2,634条**本次导入记录；默认库保留历史尝试，共2,650条。资料与原件关系保存在清单及定位元数据中。
 
 ```powershell
 Set-Location 'P:\SWPURAG'
@@ -134,6 +136,7 @@ python -B -m swpurag import --manifest samples/campus-services/academic/pages.js
 python -B -m swpurag import --manifest samples/campus-services/aid/pages.json --captures samples/campus-services/aid/captures.json
 python -B -m swpurag import --manifest samples/scs-faculty/pages.json --captures samples/scs-faculty/captures.json
 python -B -m swpurag import --manifest samples/scs-selected/pages.json --captures samples/scs-selected/captures.json
+python -B -m swpurag import --manifest samples/college-expansion/pages.json --captures samples/college-expansion/captures.json
 ```
 
 本轮可回滚到 **173 篇、2,816 块、190 条导入记录**，备份为 `data/local/scs-selected/before.sqlite3`，步骤见[本轮报告](reports/scs-selected.md#回滚)。

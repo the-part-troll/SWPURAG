@@ -217,7 +217,7 @@ def search_scoped(store, question, limit, admission_year, *, ranker=None, trace=
         return [], {'unsupported_exam': '现有归档缺少所问本科课程或期末考试的具体安排，不能使用硕士初试章程确定开考日期和时刻。'}
     if admission_role_unclear(query):
         return [], {'clarification': '您是想报考西南石油大学作为招生单位，还是选择西南石油大学校本部报考点参加考试？'}
-    rows = [row for row in store.current_chunks() if row.get("admission_year") == admission_year]
+    rows = [row for row in (store.chunks_for_admission(admission_year) if hasattr(store,"chunks_for_admission") else store.current_chunks()) if row.get("admission_year") == admission_year]
     exam_site = mentions_exam_site(query)
     own_unit = bool(_OWN_UNIT.search(query))
     external_site = exam_site and _OTHER_UNIT.search(query) and not own_unit

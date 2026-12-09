@@ -371,7 +371,7 @@ def evidence_with_context(store, hits):
         if match and match.group(2) != "1":
             header_keys.add((hit["version_id"], match.group(1) + "tr:nth-of-type(1)"))
     versions = {hit["version_id"] for hit in hits}
-    rows = [row for row in store.current_chunks() if row["version_id"] in versions]
+    rows = [row for row in (store.chunks_for_versions(versions) if hasattr(store,"chunks_for_versions") else store.current_chunks()) if row["version_id"] in versions]
     seen = {hit["chunk_id"] for hit in hits}
     by_position = {(row["version_id"], row["ordinal"]): row for row in rows}
 
@@ -1024,12 +1024,16 @@ def answer_question(store, question, method="natural", limit=5):
         elif topic in DOMAINS:
             prompt = PUBLIC_PROMPT + '\n本次领域为' + DOMAINS[topic]['label']
             if topic == 'college_info':
-                prompt += COLLEGE_PROMPT
+                if scope.get('multi_college'):
+                    from .multi_college import PROMPT as MULTI_COLLEGE_PROMPT
+                    prompt += MULTI_COLLEGE_PROMPT
+                else:
+                    prompt += COLLEGE_PROMPT
             if topic == 'faculty':
                 prompt += FACULTY_PROMPT
             result = synthesize(text, relevant, prompt, query_scope=scope)
             if topic == 'college_info' and result['status'] != 'unavailable':
-                result['scope_note'] = '依据已归档的计算机与软件学院资料；请核对各份文件的适用年级、版本和招生年度。'
+                result['scope_note'] = ('依据已归档的学院公开资料；请核对各份文件的学院、适用年级、版本和招生年度。' if scope.get('multi_college') else '依据已归档的计算机与软件学院资料；请核对各份文件的适用年级、版本和招生年度。')
                 if scope.get('unsupported'):
                     result['status'] = 'insufficient'
                     result['follow_up'] = ' '.join([*scope['unsupported'], result.get('follow_up','')]).strip()

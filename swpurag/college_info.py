@@ -13,7 +13,8 @@ def is_college_question(question):
     graduate=college and re.search(r'推免|推荐免试|博士|直博|复试.*(?:线上|线下|方式|总成绩|录取|比例|资格审查)',question)
     program=any(name in question for name in PROGRAMS) and re.search(r'学分|学制|授予.*学位|课程|什么课|学什么|就业|培养',question)
     degree=college and re.search(r'(?<![0-9A-Za-z])0[0-9]{3}[0-9A-Z][0-9]',question) and '研究方向' in question
-    return bool(PATTERN.search(question) or graduate or program or degree)
+    from .multi_college import is_public_question
+    return bool(PATTERN.search(question) or graduate or program or degree or is_public_question(question))
 
 
 def annotate(chunks,sample):
@@ -24,11 +25,18 @@ def annotate(chunks,sample):
             section=text
         scope=dict(sample['college_scope'])
         scope['section']=section
+        if scope.get('college'):
+            from .multi_college import PROGRAMS as PUBLIC_PROGRAMS
+            compact=re.sub(r'\s+','',text)
+            campus=[c for c in ('成都','南充') if c+'校区' in compact]
+            if campus:scope['campus']=campus[0] if len(campus)==1 else 'mixed'
+            if scope['kind']=='program' and not scope.get('programs'):
+                scope['programs']=[p for p in PUBLIC_PROGRAMS if compact.startswith(p+'（') or compact.startswith(p+'专业（')]
         if scope['kind']=='degree':
             match=re.match(r'([0-9]{4}[0-9A-Z][0-9])',re.sub(r'\s+','',text))
             if match:
                 scope['program_code']=match[1]
-            scope['programs']=[name for name in PROGRAMS if name in text]
+            scope['programs']=[name for name in PROGRAMS if name in text] if not scope.get('college') else scope.get('programs',[])
             scope['study_mode']='非全日制' if '非全日制' in text else ('全日制' if '全日制' in text else None)
         if scope['kind']=='leadership':
             scope['person']=text.split('\n')[0].split('：')[-1]
@@ -46,7 +54,13 @@ def college_ranker(query,candidates,limit,lexical):
 
 def search_college(store,question,limit,*,ranker=None,trace=None):
     from .topics import interleave_hits
-    rows=list(store.current_chunks(topic='college_info'))
+    from .multi_college import colleges_in, is_public_question, search_public
+    if (any(c!='计算机与软件学院' for c in colleges_in(question)) or is_public_question(question)):
+        return search_public(store,question,limit,ranker=ranker,trace=trace)
+    if (not colleges_in(question) and not any(p in question for p in PROGRAMS)
+            and store.db.execute("SELECT 1 FROM versions v JOIN documents d ON d.current_version_id=v.id WHERE v.topic='college_info' AND v.unit NOT LIKE '%计算机与软件学院' LIMIT 1").fetchone()):
+        return search_public(store,question,limit,ranker=ranker,trace=trace)
+    rows=[r for r in store.current_chunks(topic='college_info') if not r['locator'].get('college_scope',{}).get('college')]
     names=[name for name in PROGRAMS if name in question]
     names=[name for name in names if not any(name!=other and name in other for other in names)]
     years=re.findall(r'(?<!\d)((?:19|20)\d{2})\s*[年级版]',question)

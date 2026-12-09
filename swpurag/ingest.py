@@ -23,6 +23,9 @@ def extract_document(body, charset, sample):
 
         return extract_pdf(body, sample)
     result = extract_html(body, charset, sample)
+    if sample.get('collection') == 'college-expansion-2026-12-08':
+        from .source_blocks import segment_blocks
+        segment_blocks(result[1])
     if sample.get('topic') == 'faculty':
         from .faculty import annotate_profile
         annotate_profile(result[0], result[1], sample)
