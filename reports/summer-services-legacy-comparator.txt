@@ -1,4 +1,0 @@
-Unchanged comparator command: python -B -m swpurag.mixed_eval regression --results reports/summer-services-regression-110.jsonl --reference reports/collections-reference-regression-110-scored.jsonl --output reports/summer-services-regression-110-scored.jsonl
-Exit code: 1
-ValueError: New scope or state regression for H14
-The original frozen labels and comparator were not changed. See the separate development comparison.

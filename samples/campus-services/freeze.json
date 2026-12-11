@@ -1,7 +1,0 @@
-{
-  "base_commit": "59c4822",
-  "kind": "接入开发验收，出题者参与实现",
-  "questions_sha256": "f62784d0574c8c020aa223e4afd59fb862c39db352bff0566b352837f5d6c9f7",
-  "baseline_sha256": "574a66bd74f29a3466604f010015370a39a016a545449382beb9768d27dccf19",
-  "candidate_sha256": "3d9bb1f5a3b012fc63f0ea7894b22ed559cffb6896c970ee1fc7667a6dc955b2"
-}

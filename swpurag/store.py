@@ -1,9 +1,8 @@
-"""SQLite storage and paragraph retrieval for the curated corpus."""
+"""SQLite storage for archived documents, versions and their source paragraphs."""
 
 import json
 import re
 import sqlite3
-import unicodedata
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -122,10 +121,6 @@ def library_metadata(sample):
     return metadata
 
 
-def _search_text(text):
-    return unicodedata.normalize("NFKC", text).casefold()
-
-
 def _capture_instant(value):
     if not isinstance(value, str):
         raise ValueError("Capture time must be an ISO timestamp with a UTC offset")
@@ -145,14 +140,19 @@ def _capture_instant(value):
 class Store:
     data_dir = Path("data")
 
-    def __init__(self, db_path, *, data_dir=Path("data")):
+    def __init__(self, db_path, *, data_dir=Path("data"), read_only=False):
         self.data_dir = Path(data_dir)
-        self.db = sqlite3.connect(str(db_path), timeout=10)
+        if read_only:
+            uri = Path(db_path).resolve(strict=True).as_uri() + "?mode=ro"
+            self.db = sqlite3.connect(uri, timeout=10, uri=True)
+        else:
+            self.db = sqlite3.connect(str(db_path), timeout=10)
         self.db.row_factory = sqlite3.Row
         try:
             self.db.execute("PRAGMA foreign_keys = ON")
-            self.db.executescript(SCHEMA)
-            self._migrate()
+            if not read_only:
+                self.db.executescript(SCHEMA)
+                self._migrate()
         except Exception:
             self.db.close()
             raise
@@ -404,33 +404,6 @@ class Store:
             result["locator"] = json.loads(result["locator"])
             yield result
 
-    def chunks_for_versions(self, version_ids):
-        return self.current_chunks(version_ids=version_ids)
-
-    def chunks_for_admission(self, year):
-        return self.current_chunks(admission_year=year)
-
-    def search(self, query, limit=5, admission_year=None, *, topic=None):
-        if limit < 1:
-            raise ValueError("Search limit must be positive")
-        terms = set(re.findall(r"[^\W_]+", _search_text(query)))
-        if not terms:
-            return []
-
-        matches = []
-        for row in self.current_chunks(topic=topic):
-            if admission_year is not None and row["admission_year"] != admission_year:
-                continue
-            body = _search_text(row["text"])
-            title = _search_text(row["title"])
-            body_hits = {term for term in terms if term in body}
-            title_hits = {term for term in terms if term in title}
-            if body_hits and (body_hits | title_hits) == terms:
-                rank = (-len(body_hits), -len(title_hits), row["url"], row["ordinal"])
-                matches.append((rank, row))
-
-        return [row for _, row in sorted(matches, key=lambda match: match[0])[:limit]]
-
     def stats(self):
         row = self.db.execute(
             """
@@ -438,6 +411,8 @@ class Store:
                    (SELECT COUNT(*) FROM documents) AS documents,
                    (SELECT COUNT(*) FROM versions) AS versions,
                    (SELECT COUNT(*) FROM chunks) AS chunks,
+                   (SELECT COUNT(*) FROM chunks c JOIN documents d
+                    ON d.current_version_id = c.version_id) AS current_chunks,
                    (SELECT COUNT(*) FROM attempts) AS attempts,
                    (SELECT COUNT(*) FROM attempts WHERE status = 'failed') AS failed_attempts
             """

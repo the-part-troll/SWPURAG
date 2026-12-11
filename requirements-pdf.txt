@@ -2,7 +2,7 @@
 pdfplumber==0.11.9
 pdfminer.six==20251230
 
-# Vector retrieval and reranking
+# Offline paragraph embeddings
 numpy==2.5.5
 torch==2.15.0
 transformers==5.23.0

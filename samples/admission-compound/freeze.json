@@ -1,7 +1,0 @@
-{
-  "basis_date": "2026-11-29",
-  "timezone": "Asia/Shanghai",
-  "baseline_commit": "441e349a1fdbb91589b2e1423146289f91bc023b",
-  "corpus_sha256": "574a66bd74f29a3466604f010015370a39a016a545449382beb9768d27dccf19",
-  "acceptance_sha256_lf": "e6b4d82232e053efe431f65e5d11ebbe3e407fe2ad6f1c00e13ba410eb1c4903"
-}
