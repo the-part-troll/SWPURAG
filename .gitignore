@@ -261,6 +261,7 @@ Desktop.ini
 /tmp/
 /.test-*/
 /data/local/
+/data/raw/
 /reports/local/
 *.tmp
 
