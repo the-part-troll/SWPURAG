@@ -1,0 +1,392 @@
+[
+  {
+    "unit": "南充校区党委",
+    "text": "校区领导",
+    "header": true,
+    "locator": {
+      "kind": "html",
+      "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1)",
+      "line": 151,
+      "column": 4,
+      "anchor": null,
+      "paragraph": 1,
+      "contact_scope": {
+        "unit": "南充校区党委",
+        "office": "校区领导",
+        "section": "校区领导",
+        "section_paragraph": 1,
+        "section_line": 151,
+        "campus": "南充",
+        "is_header": true,
+        "channels": [],
+        "value_raw": "",
+        "excluded": false,
+        "schema_version": 1
+      }
+    }
+  },
+  {
+    "unit": "南充校区党委",
+    "text": "党政办公室",
+    "header": true,
+    "locator": {
+      "kind": "html",
+      "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(9)",
+      "line": 189,
+      "column": 4,
+      "anchor": null,
+      "paragraph": 9,
+      "contact_scope": {
+        "unit": "南充校区党委",
+        "office": "党政办公室",
+        "section": "党政办公室",
+        "section_paragraph": 9,
+        "section_line": 189,
+        "campus": "南充",
+        "is_header": true,
+        "channels": [],
+        "value_raw": "",
+        "excluded": false,
+        "schema_version": 1
+      }
+    }
+  },
+  {
+    "unit": "南充校区党委",
+    "text": "学生发展部（团委）",
+    "header": true,
+    "locator": {
+      "kind": "html",
+      "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(17)",
+      "line": 227,
+      "column": 4,
+      "anchor": null,
+      "paragraph": 17,
+      "contact_scope": {
+        "unit": "南充校区党委",
+        "office": "学生发展部(团委)",
+        "section": "学生发展部(团委)",
+        "section_paragraph": 17,
+        "section_line": 227,
+        "campus": "南充",
+        "is_header": true,
+        "channels": [],
+        "value_raw": "",
+        "excluded": false,
+        "schema_version": 1
+      }
+    }
+  },
+  {
+    "unit": "南充校区党委",
+    "text": "安全与后勤保障部",
+    "header": true,
+    "locator": {
+      "kind": "html",
+      "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(26)",
+      "line": 270,
+      "column": 4,
+      "anchor": null,
+      "paragraph": 26,
+      "contact_scope": {
+        "unit": "南充校区党委",
+        "office": "安全与后勤保障部",
+        "section": "安全与后勤保障部",
+        "section_paragraph": 26,
+        "section_line": 270,
+        "campus": "南充",
+        "is_header": true,
+        "channels": [],
+        "value_raw": "",
+        "excluded": false,
+        "schema_version": 1
+      }
+    }
+  },
+  {
+    "unit": "南充校区党委",
+    "text": "教务部",
+    "header": true,
+    "locator": {
+      "kind": "html",
+      "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(39)",
+      "line": 333,
+      "column": 4,
+      "anchor": null,
+      "paragraph": 39,
+      "contact_scope": {
+        "unit": "南充校区党委",
+        "office": "教务部",
+        "section": "教务部",
+        "section_paragraph": 39,
+        "section_line": 333,
+        "campus": "南充",
+        "is_header": true,
+        "channels": [],
+        "value_raw": "",
+        "excluded": false,
+        "schema_version": 1
+      }
+    }
+  },
+  {
+    "unit": "南充校区党委",
+    "text": "机电工程学院",
+    "header": true,
+    "locator": {
+      "kind": "html",
+      "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(49)",
+      "line": 381,
+      "column": 4,
+      "anchor": null,
+      "paragraph": 49,
+      "contact_scope": {
+        "unit": "南充校区党委",
+        "office": "机电工程学院",
+        "section": "机电工程学院",
+        "section_paragraph": 49,
+        "section_line": 381,
+        "campus": "南充",
+        "is_header": true,
+        "channels": [],
+        "value_raw": "",
+        "excluded": false,
+        "schema_version": 1
+      }
+    }
+  },
+  {
+    "unit": "南充校区党委",
+    "text": "新能源与材料学院",
+    "header": true,
+    "locator": {
+      "kind": "html",
+      "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(52)",
+      "line": 394,
+      "column": 4,
+      "anchor": null,
+      "paragraph": 52,
+      "contact_scope": {
+        "unit": "南充校区党委",
+        "office": "新能源与材料学院",
+        "section": "新能源与材料学院",
+        "section_paragraph": 52,
+        "section_line": 394,
+        "campus": "南充",
+        "is_header": true,
+        "channels": [],
+        "value_raw": "",
+        "excluded": false,
+        "schema_version": 1
+      }
+    }
+  },
+  {
+    "unit": "南充校区党委",
+    "text": "计算机科学学院",
+    "header": true,
+    "locator": {
+      "kind": "html",
+      "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(55)",
+      "line": 407,
+      "column": 4,
+      "anchor": null,
+      "paragraph": 55,
+      "contact_scope": {
+        "unit": "南充校区党委",
+        "office": "计算机科学学院",
+        "section": "计算机科学学院",
+        "section_paragraph": 55,
+        "section_line": 407,
+        "campus": "南充",
+        "is_header": true,
+        "channels": [],
+        "value_raw": "",
+        "excluded": false,
+        "schema_version": 1
+      }
+    }
+  },
+  {
+    "unit": "南充校区党委",
+    "text": "电气信息学院",
+    "header": true,
+    "locator": {
+      "kind": "html",
+      "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(58)",
+      "line": 420,
+      "column": 4,
+      "anchor": null,
+      "paragraph": 58,
+      "contact_scope": {
+        "unit": "南充校区党委",
+        "office": "电气信息学院",
+        "section": "电气信息学院",
+        "section_paragraph": 58,
+        "section_line": 420,
+        "campus": "南充",
+        "is_header": true,
+        "channels": [],
+        "value_raw": "",
+        "excluded": false,
+        "schema_version": 1
+      }
+    }
+  },
+  {
+    "unit": "南充校区党委",
+    "text": "土木工程与测绘学院",
+    "header": true,
+    "locator": {
+      "kind": "html",
+      "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(61)",
+      "line": 433,
+      "column": 4,
+      "anchor": null,
+      "paragraph": 61,
+      "contact_scope": {
+        "unit": "南充校区党委",
+        "office": "土木工程与测绘学院",
+        "section": "土木工程与测绘学院",
+        "section_paragraph": 61,
+        "section_line": 433,
+        "campus": "南充",
+        "is_header": true,
+        "channels": [],
+        "value_raw": "",
+        "excluded": false,
+        "schema_version": 1
+      }
+    }
+  },
+  {
+    "unit": "南充校区党委",
+    "text": "理学院",
+    "header": true,
+    "locator": {
+      "kind": "html",
+      "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(64)",
+      "line": 446,
+      "column": 4,
+      "anchor": null,
+      "paragraph": 64,
+      "contact_scope": {
+        "unit": "南充校区党委",
+        "office": "理学院",
+        "section": "理学院",
+        "section_paragraph": 64,
+        "section_line": 446,
+        "campus": "南充",
+        "is_header": true,
+        "channels": [],
+        "value_raw": "",
+        "excluded": false,
+        "schema_version": 1
+      }
+    }
+  },
+  {
+    "unit": "南充校区党委",
+    "text": "经济管理学院",
+    "header": true,
+    "locator": {
+      "kind": "html",
+      "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(67)",
+      "line": 459,
+      "column": 4,
+      "anchor": null,
+      "paragraph": 67,
+      "contact_scope": {
+        "unit": "南充校区党委",
+        "office": "经济管理学院",
+        "section": "经济管理学院",
+        "section_paragraph": 67,
+        "section_line": 459,
+        "campus": "南充",
+        "is_header": true,
+        "channels": [],
+        "value_raw": "",
+        "excluded": false,
+        "schema_version": 1
+      }
+    }
+  },
+  {
+    "unit": "离退休工作处、关心下一代工作委员会",
+    "text": "成都校区",
+    "header": true,
+    "locator": {
+      "kind": "html",
+      "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1)",
+      "line": 151,
+      "column": 4,
+      "anchor": null,
+      "paragraph": 1,
+      "contact_scope": {
+        "unit": "离退休工作处、关心下一代工作委员会",
+        "office": "成都校区",
+        "section": "成都校区",
+        "section_paragraph": 1,
+        "section_line": 151,
+        "campus": "成都",
+        "is_header": true,
+        "channels": [],
+        "value_raw": "",
+        "excluded": false,
+        "schema_version": 1
+      }
+    }
+  },
+  {
+    "unit": "离退休工作处、关心下一代工作委员会",
+    "text": "南充校区",
+    "header": true,
+    "locator": {
+      "kind": "html",
+      "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(15)",
+      "line": 206,
+      "column": 4,
+      "anchor": null,
+      "paragraph": 15,
+      "contact_scope": {
+        "unit": "离退休工作处、关心下一代工作委员会",
+        "office": "南充校区",
+        "section": "南充校区",
+        "section_paragraph": 15,
+        "section_line": 206,
+        "campus": "南充",
+        "is_header": true,
+        "channels": [],
+        "value_raw": "",
+        "excluded": false,
+        "schema_version": 1
+      }
+    }
+  },
+  {
+    "unit": "校医院",
+    "text": "成都校区",
+    "header": true,
+    "locator": {
+      "kind": "html",
+      "selector": "#vsb_content > div:nth-of-type(1) > div:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1)",
+      "line": 151,
+      "column": 4,
+      "anchor": null,
+      "paragraph": 1,
+      "contact_scope": {
+        "unit": "校医院",
+        "office": "成都校区",
+        "section": "成都校区",
+        "section_paragraph": 1,
+        "section_line": 151,
+        "campus": "成都",
+        "is_header": true,
+        "channels": [],
+        "value_raw": "",
+        "excluded": false,
+        "schema_version": 1
+      }
+    }
+  }
+]

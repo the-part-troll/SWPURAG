@@ -1,0 +1,1062 @@
+[
+  {
+    "id": "contact-2204",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2204.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学公共服务电话",
+    "contact_unit": "公共服务电话",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "公共服务电话",
+    "verified_browser_title": "公共服务电话-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2203",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2203.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学党政办公室（校地合作办公室）、保密委办公室",
+    "contact_unit": "党政办公室（校地合作办公室）、保密委办公室",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "党政办公室（校地合作办公室）、保密委办公室",
+    "verified_browser_title": "党政办公室（校地合作办公室）、保密委办公室-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2202",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2202.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学驻校纪检监察组（校纪委）办公室",
+    "contact_unit": "驻校纪检监察组（校纪委）办公室",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "驻校纪检监察组（校纪委）办公室",
+    "verified_browser_title": "驻校纪检监察组（校纪委）办公室-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2201",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2201.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学党委组织部、党建办公室、党校",
+    "contact_unit": "党委组织部、党建办公室、党校",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "党委组织部、党建办公室、党校",
+    "verified_browser_title": "党委组织部、党建办公室、党校-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2200",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2200.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学机关党委",
+    "contact_unit": "机关党委",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "机关党委",
+    "verified_browser_title": "机关党委-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2199",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2199.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学党委宣传部、新闻中心",
+    "contact_unit": "党委宣传部、新闻中心",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "党委宣传部、新闻中心",
+    "verified_browser_title": "党委宣传部、新闻中心-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2205",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2205.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学党委统战部",
+    "contact_unit": "党委统战部",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "党委统战部",
+    "verified_browser_title": "党委统战部-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2163",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2163.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学南充校区党委",
+    "contact_unit": "南充校区党委",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "南充校区党委",
+    "verified_browser_title": "南充校区党委-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2198",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2198.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学党委教师工作部、人事处、人才工作办公室",
+    "contact_unit": "党委教师工作部、人事处、人才工作办公室",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "党委教师工作部、人事处、人才工作办公室",
+    "verified_browser_title": "党委教师工作部、人事处、人才工作办公室-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2197",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2197.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学党委学生工作部（处）",
+    "contact_unit": "党委学生工作部（处）",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "党委学生工作部（处）",
+    "verified_browser_title": "党委学生工作部（处）-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2196",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2196.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学党委保卫部（人民武装部）、保卫处",
+    "contact_unit": "党委保卫部（人民武装部）、保卫处",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "党委保卫部（人民武装部）、保卫处",
+    "verified_browser_title": "党委保卫部（人民武装部）、保卫处-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2195",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2195.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学工会",
+    "contact_unit": "工会",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "工会",
+    "verified_browser_title": "工会-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2194",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2194.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学团委",
+    "contact_unit": "团委",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "团委",
+    "verified_browser_title": "团委-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2193",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2193.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学发展规划处",
+    "contact_unit": "发展规划处",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "发展规划处",
+    "verified_browser_title": "发展规划处-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2192",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2192.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学教务处",
+    "contact_unit": "教务处",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "教务处",
+    "verified_browser_title": "教务处-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2191",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2191.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学科学技术发展研究院（创新联合体）",
+    "contact_unit": "科学技术发展研究院（创新联合体）",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "科学技术发展研究院（创新联合体）",
+    "verified_browser_title": "科学技术发展研究院（创新联合体）-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-3110",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/3110.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学人文社会科学处",
+    "contact_unit": "人文社会科学处",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "人文社会科学处",
+    "verified_browser_title": "人文社会科学处-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2190",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2190.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学研究生院（一流学科建设办公室）",
+    "contact_unit": "研究生院（一流学科建设办公室）",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "研究生院（一流学科建设办公室）",
+    "verified_browser_title": "研究生院（一流学科建设办公室）-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2189",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2189.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学教学评估处（教师教学发展中心）",
+    "contact_unit": "教学评估处（教师教学发展中心）",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "教学评估处（教师教学发展中心）",
+    "verified_browser_title": "教学评估处（教师教学发展中心）-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2187",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2187.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学招生就业处（大学生职业规划与就业指导中心）",
+    "contact_unit": "招生就业处（大学生职业规划与就业指导中心）",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "招生就业处（大学生职业规划与就业指导中心）",
+    "verified_browser_title": "招生就业处（大学生职业规划与就业指导中心）-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2186",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2186.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学大学生创新创业中心（创新创业学院、大学生创新创业俱乐部）",
+    "contact_unit": "大学生创新创业中心（创新创业学院、大学生创新创业俱乐部）",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "大学生创新创业中心（创新创业学院、大学生创新创业俱乐部）",
+    "verified_browser_title": "大学生创新创业中心（创新创业学院、大学生创新创业俱乐部）-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2185",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2185.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学心理发展与服务中心",
+    "contact_unit": "心理发展与服务中心",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "心理发展与服务中心",
+    "verified_browser_title": "心理发展与服务中心-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2184",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2184.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学计划财务处（采购中心）",
+    "contact_unit": "计划财务处（采购中心）",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "计划财务处（采购中心）",
+    "verified_browser_title": "计划财务处（采购中心）-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2183",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2183.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学审计处",
+    "contact_unit": "审计处",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "审计处",
+    "verified_browser_title": "审计处-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2182",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2182.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学实验室与设备管理处",
+    "contact_unit": "实验室与设备管理处",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "实验室与设备管理处",
+    "verified_browser_title": "实验室与设备管理处-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2181",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2181.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学国有资产管理处",
+    "contact_unit": "国有资产管理处",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "国有资产管理处",
+    "verified_browser_title": "国有资产管理处-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2180",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2180.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学基建处",
+    "contact_unit": "基建处",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "基建处",
+    "verified_browser_title": "基建处-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2179",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2179.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学离退休工作处、关心下一代工作委员会",
+    "contact_unit": "离退休工作处、关心下一代工作委员会",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "离退休工作处、关心下一代工作委员会",
+    "verified_browser_title": "离退休工作处、关心下一代工作委员会-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2178",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2178.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学石油与天然气工程学院",
+    "contact_unit": "石油与天然气工程学院",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "石油与天然气工程学院",
+    "verified_browser_title": "石油与天然气工程学院-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2177",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2177.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学地球科学与技术学院",
+    "contact_unit": "地球科学与技术学院",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "地球科学与技术学院",
+    "verified_browser_title": "地球科学与技术学院-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2176",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2176.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学机电工程学院",
+    "contact_unit": "机电工程学院",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "机电工程学院",
+    "verified_browser_title": "机电工程学院-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2175",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2175.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学化学化工学院",
+    "contact_unit": "化学化工学院",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "化学化工学院",
+    "verified_browser_title": "化学化工学院-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2174",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2174.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学新能源与材料学院/光伏新能源现代产业学院",
+    "contact_unit": "新能源与材料学院/光伏新能源现代产业学院",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "新能源与材料学院/光伏新能源现代产业学院",
+    "verified_browser_title": "新能源与材料学院/光伏新能源现代产业学院-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2173",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2173.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学计算机与软件学院",
+    "contact_unit": "计算机与软件学院",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "计算机与软件学院",
+    "verified_browser_title": "计算机与软件学院-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-3710",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/3710.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学电气信息学院",
+    "contact_unit": "电气信息学院",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "电气信息学院",
+    "verified_browser_title": "电气信息学院-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2171",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2171.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学土木工程与测绘学院",
+    "contact_unit": "土木工程与测绘学院",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "土木工程与测绘学院",
+    "verified_browser_title": "土木工程与测绘学院-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2170",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2170.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学理学院",
+    "contact_unit": "理学院",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "理学院",
+    "verified_browser_title": "理学院-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2169",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2169.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学经济管理学院/MBA教育中心",
+    "contact_unit": "经济管理学院/MBA教育中心",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "经济管理学院/MBA教育中心",
+    "verified_browser_title": "经济管理学院/MBA教育中心-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2168",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2168.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学法学院",
+    "contact_unit": "法学院",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "法学院",
+    "verified_browser_title": "法学院-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2167",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2167.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学马克思主义学院",
+    "contact_unit": "马克思主义学院",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "马克思主义学院",
+    "verified_browser_title": "马克思主义学院-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2166",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2166.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学外国语学院",
+    "contact_unit": "外国语学院",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "外国语学院",
+    "verified_browser_title": "外国语学院-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2165",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2165.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学体育学院（体育工作委员会）",
+    "contact_unit": "体育学院（体育工作委员会）",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "体育学院（体育工作委员会）",
+    "verified_browser_title": "体育学院（体育工作委员会）-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2164",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2164.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学艺术学院",
+    "contact_unit": "艺术学院",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "艺术学院",
+    "verified_browser_title": "艺术学院-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2162",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2162.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学科技园管理办公室",
+    "contact_unit": "科技园管理办公室",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "科技园管理办公室",
+    "verified_browser_title": "科技园管理办公室-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2161",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2161.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学学报中心",
+    "contact_unit": "学报中心",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "学报中心",
+    "verified_browser_title": "学报中心-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2159",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2159.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学图书馆",
+    "contact_unit": "图书馆",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "图书馆",
+    "verified_browser_title": "图书馆-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2158",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2158.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学档案馆",
+    "contact_unit": "档案馆",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "档案馆",
+    "verified_browser_title": "档案馆-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2157",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2157.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学网络与信息化中心",
+    "contact_unit": "网络与信息化中心",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "网络与信息化中心",
+    "verified_browser_title": "网络与信息化中心-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2156",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2156.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学工程训练中心",
+    "contact_unit": "工程训练中心",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "工程训练中心",
+    "verified_browser_title": "工程训练中心-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2155",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2155.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学继续教育学院",
+    "contact_unit": "继续教育学院",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "继续教育学院",
+    "verified_browser_title": "继续教育学院-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2146",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2146.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学后勤部",
+    "contact_unit": "后勤部",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "后勤部",
+    "verified_browser_title": "后勤部-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2144",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2144.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学校医院",
+    "contact_unit": "校医院",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "校医院",
+    "verified_browser_title": "校医院-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  },
+  {
+    "id": "contact-2140",
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2140.htm",
+    "host": "www.swpu.edu.cn",
+    "source_key": "official-contacts",
+    "path_prefix": "/dzb/",
+    "unit": "西南石油大学油气藏地质及开发工程国家重点实验室",
+    "contact_unit": "油气藏地质及开发工程国家重点实验室",
+    "topic": "contacts",
+    "page_type": "官方电话目录",
+    "body_selector": "#vsb_content",
+    "minimum_body_chars": 5,
+    "title_override": "油气藏地质及开发工程国家重点实验室",
+    "verified_browser_title": "油气藏地质及开发工程国家重点实验室-西南石油大学党政办公室（校地合作办公室）",
+    "discovered_from": [
+      "https://www.swpu.edu.cn/dzb/index/dhyx.htm"
+    ],
+    "collection": "official-contacts-2026-12-09",
+    "phone_normalization_rule": "user-confirmed-830-local-add-028-v1"
+  }
+]

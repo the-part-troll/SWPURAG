@@ -1,0 +1,913 @@
+{
+  "authorization": "用户确认：不错，就按你的推荐收录范围来",
+  "scope": [
+    {
+      "college": "石油与天然气工程学院",
+      "home": "https://www.swpu.edu.cn/sgy/",
+      "file": "石油与天然气工程学院-推荐收录.md",
+      "recommendations": [
+        {
+          "title": "教师名录",
+          "url": "https://www.swpu.edu.cn/sgy/szdw/jsml.htm",
+          "description": "按教研室下钻，收录研究方向、经历及公开联系方式。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "石油工程教研室教师",
+          "url": "https://www.swpu.edu.cn/sgy/szdw/jsml/sugc.htm",
+          "description": "教师分组入口；其他教研室从总名录继续。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "本科培养方案",
+          "url": "https://www.swpu.edu.cn/sgy/rcpy/bkspy1/pyfa.htm",
+          "description": "已见2025级各专业、特色班方案，保留班型与年级。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "本科专业介绍",
+          "url": "https://www.swpu.edu.cn/sgy/zsgz/bkzs.htm",
+          "description": "石油工程、油气储运、海洋油气等专业简介。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "研究生招生信息",
+          "url": "https://www.swpu.edu.cn/sgy/rcpy/yjspy1/zsxx.htm",
+          "description": "推免等学院招生办法，按招生年度收录。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "研究生培养",
+          "url": "https://www.swpu.edu.cn/sgy/rcpy/yjspy1.htm",
+          "description": "择取培养方案、实践及学位办理规定。",
+          "status": "栏目已核查"
+        }
+      ],
+      "examples": [
+        {
+          "title": "石油工程专业简介",
+          "url": "https://www.swpu.edu.cn/sgy/info/2044/42653.htm",
+          "status": "正文已抽查"
+        },
+        {
+          "title": "2025级海洋油气工程培养方案",
+          "url": "https://www.swpu.edu.cn/sgy/info/5606/59387.htm",
+          "status": "栏目链接已定位，附件待核验"
+        },
+        {
+          "title": "2027年推免招生办法",
+          "url": "https://www.swpu.edu.cn/sgy/info/5613/67647.htm",
+          "status": "栏目链接已定位，正文待逐篇核验"
+        }
+      ],
+      "notes": [
+        "教师页存在不同正文模板；不要把荣休、学工或管理岗位统一认定为在岗教学教师。"
+      ]
+    },
+    {
+      "college": "地球科学与技术学院",
+      "home": "https://www.swpu.edu.cn/dky/",
+      "file": "地球科学与技术学院-推荐收录.md",
+      "recommendations": [
+        {
+          "title": "教师名录",
+          "url": "https://www.swpu.edu.cn/dky/szdw/jsml.htm",
+          "description": "按基础地质、沉积、物探、测井等教研室组织简介。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "本科专业设置",
+          "url": "https://www.swpu.edu.cn/dky/bkspy/zysz.htm",
+          "description": "专业特色、学制、学位与培养定位。",
+          "status": "正文已抽查"
+        },
+        {
+          "title": "博士学位授权学科",
+          "url": "https://www.swpu.edu.cn/dky/xkyyjs/bsxwsqxk.htm",
+          "description": "博士授权学科及研究方向。",
+          "status": "正文已抽查"
+        },
+        {
+          "title": "硕士学位授权学科",
+          "url": "https://www.swpu.edu.cn/dky/xkyyjs/ssxwsqxk.htm",
+          "description": "区分学术学位与专业领域。",
+          "status": "正文已抽查"
+        },
+        {
+          "title": "研究生培养方案",
+          "url": "https://www.swpu.edu.cn/dky/xkyyjs/pyfa.htm",
+          "description": "已见2025版及专项方案，区分学习方式。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "研究生招生工作",
+          "url": "https://www.swpu.edu.cn/dky/xkyyjs/zsgz.htm",
+          "description": "学院推免等具体招生办法。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "现任领导",
+          "url": "https://www.swpu.edu.cn/dky/jgsz/xrld.htm",
+          "description": "职责分工及公开联系信息，作为补充。",
+          "status": "正文已抽查"
+        }
+      ],
+      "examples": [
+        {
+          "title": "付修根教师简介",
+          "url": "https://www.swpu.edu.cn/dky/szdw/jsml/jcdzjys/js/fxy.htm",
+          "status": "正文已抽查"
+        },
+        {
+          "title": "2027年推免招生办法",
+          "url": "https://www.swpu.edu.cn/dky/info/1038/42851.htm",
+          "status": "栏目链接已定位，正文待逐篇核验"
+        }
+      ],
+      "notes": [
+        "优先研究生栏目中的“招生工作”；招生就业同名栏目主要是宣传活动，不宜整栏采集。"
+      ]
+    },
+    {
+      "college": "机电工程学院",
+      "home": "https://www.swpu.edu.cn/jdy/",
+      "file": "机电工程学院-推荐收录.md",
+      "recommendations": [
+        {
+          "title": "全院教师名录",
+          "url": "https://www.swpu.edu.cn/jdy/szdw/jsmign_lu.htm",
+          "description": "涵盖多个专业，不再只取机械工程一个目录。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "本科专业设置",
+          "url": "https://www.swpu.edu.cn/jdy/bksjy/zysz.htm",
+          "description": "各专业培养目标、毕业要求与介绍。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "导师风采",
+          "url": "https://www.swpu.edu.cn/jdy/yjsjy/dsfc.htm",
+          "description": "研究方向、可招学科与导师公开联系方式。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "研究生招生工作",
+          "url": "https://www.swpu.edu.cn/jdy/yjsjy/zsgz.htm",
+          "description": "推免、申请考核和硕博连读等办法。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "研究生培养管理",
+          "url": "https://www.swpu.edu.cn/jdy/yjsjy/pygl.htm",
+          "description": "培养方案、实践和培养管理规定。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "学位管理",
+          "url": "https://www.swpu.edu.cn/jdy/yjsjy/xwgl.htm",
+          "description": "学位点介绍及学位申请条件。",
+          "status": "栏目已核查"
+        }
+      ],
+      "examples": [
+        {
+          "title": "刘伟吉教师简介",
+          "url": "https://www.swpu.edu.cn/jdy/info/2305/27370.htm",
+          "status": "正文已抽查"
+        },
+        {
+          "title": "2027年推免招生办法",
+          "url": "https://www.swpu.edu.cn/jdy/info/1025/34880.htm",
+          "status": "栏目链接已定位，正文待逐篇核验"
+        }
+      ],
+      "notes": [
+        "学位管理栏目同时存在2013、2014、2018级旧规定和修订版，必须保留适用年级及版本。"
+      ]
+    },
+    {
+      "college": "化学化工学院",
+      "home": "https://www.swpu.edu.cn/hgy/",
+      "file": "化学化工学院-推荐收录.md",
+      "recommendations": [
+        {
+          "title": "教师名录",
+          "url": "https://www.swpu.edu.cn/hgy/szdw/jsml.htm",
+          "description": "教师简介、研究方向与公开邮箱。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "博士生导师",
+          "url": "https://www.swpu.edu.cn/hgy/szdw/bssds.htm",
+          "description": "导师资格及研究方向的补充入口。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "硕士生导师",
+          "url": "https://www.swpu.edu.cn/hgy/szdw/sssds.htm",
+          "description": "与教师名录按人物和URL核重。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "本科专业介绍",
+          "url": "https://www.swpu.edu.cn/hgy/bkszszl/bkzyjs.htm",
+          "description": "应用化学、环境、安全等专业介绍。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "研究生教育",
+          "url": "https://www.swpu.edu.cn/hgy/rcpy/yjsjy.htm",
+          "description": "优先招生办法、培养文件与学位办理通知。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "研究生培养方案发布页",
+          "url": "https://www.swpu.edu.cn/hgy/info/1832/23127.htm",
+          "description": "已定位发布页，须进一步取得附件正文。",
+          "status": "发布页已核查；正文/附件待核验"
+        },
+        {
+          "title": "师生办事服务指南",
+          "url": "https://www.swpu.edu.cn/hgy/info/2476/11631.htm",
+          "description": "学生办事入口索引；具体规则回到原发布部门核对。",
+          "status": "正文已抽查"
+        }
+      ],
+      "examples": [
+        {
+          "title": "马丽丽教师简介",
+          "url": "https://www.swpu.edu.cn/hgy/info/2091/10353.htm",
+          "status": "正文已抽查"
+        },
+        {
+          "title": "2027年推免招生办法",
+          "url": "https://www.swpu.edu.cn/hgy/info/2162/47441.htm",
+          "status": "发布页已核查，正文/附件待核验"
+        }
+      ],
+      "notes": [
+        "旧“学科介绍”链接 http://www.swpu.edu.cn/hgy/rcpy/xkjs2025.htm 返回404，暂不收录。",
+        "办事指南含校级外链，只按需要择取，不顺着外链扩成管理部门全站采集。"
+      ]
+    },
+    {
+      "college": "新能源与材料学院",
+      "home": "https://www.swpu.edu.cn/cly/",
+      "file": "新能源与材料学院-推荐收录.md",
+      "recommendations": [
+        {
+          "title": "教师名录",
+          "url": "https://www.swpu.edu.cn/cly/szdw/jsml.htm",
+          "description": "按专业收录简介，区分教学科研与教学管理岗位。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "本科专业与培养资料",
+          "url": "https://www.swpu.edu.cn/cly/rcpy/bksjy/zyjs.htm",
+          "description": "专业、特色班培养方案及课程要求。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "2023级专业人才培养方案",
+          "url": "https://www.swpu.edu.cn/cly/info/1009/11502.htm",
+          "description": "发布页已确认，后续核查各专业附件。",
+          "status": "发布页已核查；附件待核验"
+        },
+        {
+          "title": "研究生教育",
+          "url": "https://www.swpu.edu.cn/cly/rcpy/yjsjy.htm",
+          "description": "当年招生办法、培养与实践管理资料。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "研究生招生专栏",
+          "url": "https://www.swpu.edu.cn/cly/yjszs.htm",
+          "description": "学科介绍等基础材料，具体当年办法以研究生教育栏目为先。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "学院领导",
+          "url": "https://www.swpu.edu.cn/cly/xygk/jgsz/xyld.htm",
+          "description": "职责及办公联系信息，作为补充。",
+          "status": "正文已抽查"
+        }
+      ],
+      "examples": [
+        {
+          "title": "李星教师简介",
+          "url": "https://www.swpu.edu.cn/cly/szdw/jsml2/xnyclyqj/js/lixing.htm",
+          "status": "页面文字已抽查，需适配正文模板"
+        },
+        {
+          "title": "2027年推免招生办法",
+          "url": "https://www.swpu.edu.cn/cly/info/1015/21575.htm",
+          "status": "栏目链接已定位，正文待逐篇核验"
+        }
+      ],
+      "notes": [
+        "本科、研究生栏目混有教学新闻，只择取方案、制度和办事信息。",
+        "光伏新能源现代产业学院另有独立推荐文件；两站人物或资料可能重复，应核重。"
+      ]
+    },
+    {
+      "college": "光伏新能源现代产业学院",
+      "home": "https://www.swpu.edu.cn/ipv/",
+      "file": "光伏新能源现代产业学院-推荐收录.md",
+      "recommendations": [
+        {
+          "title": "师资队伍",
+          "url": "https://www.swpu.edu.cn/ipv/szdw.htm",
+          "description": "研究领域、教师简介与公开联系方式。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "本科生教育",
+          "url": "https://www.swpu.edu.cn/ipv/rcpy/bksjy.htm",
+          "description": "新能源材料与器件等培养与专业介绍。",
+          "status": "正文已抽查"
+        }
+      ],
+      "examples": [
+        {
+          "title": "周莹教师简介",
+          "url": "https://www.swpu.edu.cn/ipv/info/1013/1865.htm",
+          "status": "正文已抽查"
+        }
+      ],
+      "notes": [
+        "学校目录使用“光伏新能源现代产业学院”，其首页标题为“光伏产业技术研究院”，收录时保留原发布机构名称。",
+        "研究生教育页仅“内容更新中”；招生页仅跳向学校通用入口，这两项暂不列为有效正文来源。",
+        "与新能源与材料学院交叉的人员或内容需核重。"
+      ]
+    },
+    {
+      "college": "电气信息学院",
+      "home": "https://www.swpu.edu.cn/dxy/",
+      "file": "电气信息学院-推荐收录.md",
+      "recommendations": [
+        {
+          "title": "师资队伍",
+          "url": "https://www.swpu.edu.cn/dxy/szdw/szdw.htm",
+          "description": "教师简介、方向与联系方式。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "本科专业设置",
+          "url": "https://www.swpu.edu.cn/dxy/bkspy/zysz.htm",
+          "description": "电气、自动化、通信、机器人等专业介绍。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "学科建设概况",
+          "url": "https://www.swpu.edu.cn/dxy/yjsjy/xkjsgk.htm",
+          "description": "硕士授权学科、专业领域与研究基础。",
+          "status": "正文已抽查"
+        },
+        {
+          "title": "研究生招生信息",
+          "url": "https://www.swpu.edu.cn/dxy/yjsjy/yjszsxx.htm",
+          "description": "推免、复试、调剂、导师招生名单等，按年份择取。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "研究生培养",
+          "url": "https://www.swpu.edu.cn/dxy/yjsjy/yjspy.htm",
+          "description": "学位成果要求、开题、中期与答辩流程。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "科研团队",
+          "url": "https://www.swpu.edu.cn/dxy/kxyj/kytd.htm",
+          "description": "团队方向，可与教师简介建立明确关联。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "人才培养方案",
+          "url": "https://www.swpu.edu.cn/dxy/bkspy/rcpyfa.htm",
+          "description": "目录有2023级各专业方案，但内页访问仍需核实。",
+          "status": "目录可见；样本内页受限，暂缓正文采集"
+        }
+      ],
+      "examples": [
+        {
+          "title": "汪敏教师简介",
+          "url": "https://www.swpu.edu.cn/dxy/info/1314/11774.htm",
+          "status": "正文已抽查"
+        },
+        {
+          "title": "2025级起执行的硕士学位成果要求",
+          "url": "https://www.swpu.edu.cn/dxy/info/1149/14663.htm",
+          "status": "栏目链接已定位，正文待逐篇核验"
+        }
+      ],
+      "notes": [
+        "抽查2023级电气工程方案内页返回“系统提示：您无权访问此页面”，HTTP200不等于拿到了方案正文。"
+      ]
+    },
+    {
+      "college": "土木工程与测绘学院",
+      "home": "https://www.swpu.edu.cn/tcy/",
+      "file": "土木工程与测绘学院-推荐收录.md",
+      "recommendations": [
+        {
+          "title": "教师名录",
+          "url": "https://www.swpu.edu.cn/tcy/szdw/jsml2/jsml.htm",
+          "description": "按教研室、职称与导师身份收录简介。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "本科专业介绍",
+          "url": "https://www.swpu.edu.cn/tcy/bks/zyjs.htm",
+          "description": "土木、测绘、工程管理、建环、智能建造等专业。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "本科培养方案",
+          "url": "https://www.swpu.edu.cn/tcy/bks/pyfa.htm",
+          "description": "已见2025、2026级等方案，保留专业与班级范围。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "学位点介绍",
+          "url": "https://www.swpu.edu.cn/tcy/yjs/xwdjs1.htm",
+          "description": "学科授权及培养层次，具体内页逐项核对。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "硕士招生",
+          "url": "https://www.swpu.edu.cn/tcy/yjs/zsgz/sszs.htm",
+          "description": "学院当年推免、复试和调剂办法。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "科研团队",
+          "url": "https://www.swpu.edu.cn/tcy/kxyj/kytd.htm",
+          "description": "工程安全、建设管理、测绘监测等团队方向。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "实验室开放",
+          "url": "https://www.swpu.edu.cn/tcy/sysjs/syskf.htm",
+          "description": "预约流程、开放管理和非工作日使用制度。",
+          "status": "栏目已核查"
+        }
+      ],
+      "examples": [
+        {
+          "title": "冯辉红教师简介",
+          "url": "https://www.swpu.edu.cn/tcy/szdw/jsml2/gcgljys/js/fhh.htm",
+          "status": "页面文字已抽查，需适配正文模板"
+        },
+        {
+          "title": "实验室开放预约流程",
+          "url": "https://www.swpu.edu.cn/tcy/info/2463/27528.htm",
+          "status": "正文已抽查"
+        }
+      ],
+      "notes": [
+        "预约制度可以收录；实际空闲房间、申请结果等个人实时数据不属于公开页面规则。"
+      ]
+    },
+    {
+      "college": "理学院",
+      "home": "https://www.swpu.edu.cn/lxy/",
+      "file": "理学院-推荐收录.md",
+      "recommendations": [
+        {
+          "title": "教师名单",
+          "url": "https://www.swpu.edu.cn/lxy/szdw/md.htm",
+          "description": "按数学、物理及职称下钻。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "研究生导师信息",
+          "url": "https://www.swpu.edu.cn/lxy/yjsjy1/dsxx.htm",
+          "description": "导师方向与公开联系方式，注意兼职或跨学院导师。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "本科专业简介",
+          "url": "https://www.swpu.edu.cn/lxy/bkjy1/zyjj.htm",
+          "description": "数学、信息计算、人工智能、光电等专业介绍。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "本科培养方案",
+          "url": "https://www.swpu.edu.cn/lxy/bkjy1/pyfa.htm",
+          "description": "各专业培养目标、课程和毕业要求。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "研究生培养与学位规定",
+          "url": "https://www.swpu.edu.cn/lxy/yjsjy1/pyfa.htm",
+          "description": "择取学位成果要求及培养相关文件。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "研究生招生信息",
+          "url": "https://www.swpu.edu.cn/lxy/yjsjy1/zsxx.htm",
+          "description": "学院推免、复试等年度办法。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "现任领导",
+          "url": "https://www.swpu.edu.cn/lxy/info/2566/5339.htm",
+          "description": "公开职责和联系信息，作为补充。",
+          "status": "正文已抽查"
+        }
+      ],
+      "examples": [
+        {
+          "title": "杨雁导师简介",
+          "url": "https://www.swpu.edu.cn/lxy/info/2514/6414.htm",
+          "status": "正文已抽查"
+        },
+        {
+          "title": "人工智能专业培养方案",
+          "url": "https://www.swpu.edu.cn/lxy/info/2472/5698.htm",
+          "status": "栏目链接已定位，正文待逐篇核验"
+        }
+      ],
+      "notes": [
+        "导师名单可能包含跨学院合作人员；不以导师名单代替本院人事归属。",
+        "“研究生培养方案”栏目也含学位成果规定，按文件真实标题分类。"
+      ]
+    },
+    {
+      "college": "经济管理学院",
+      "home": "https://www.swpu.edu.cn/sem/",
+      "file": "经济管理学院-推荐收录.md",
+      "recommendations": [
+        {
+          "title": "教师名录",
+          "url": "https://www.swpu.edu.cn/sem/szdw1/jsml.htm",
+          "description": "按教研室下钻，区分成都、南充及管理岗位。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "研究生导师",
+          "url": "https://www.swpu.edu.cn/sem/szdw1/yjsds.htm",
+          "description": "导师研究方向；区分校外兼职与校内教师。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "本科专业设置",
+          "url": "https://www.swpu.edu.cn/sem/bksjy1/zysz.htm",
+          "description": "优先其中明确标注成都校区的专业与培养资料。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "学科概况",
+          "url": "https://www.swpu.edu.cn/sem/yjsjy1/xkgk.htm",
+          "description": "学科建设与授权基础信息。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "硕士培养",
+          "url": "https://www.swpu.edu.cn/sem/yjsjy1/sspy.htm",
+          "description": "已见2025版培养方案，分学硕、专硕和学习方式。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "硕士生招生",
+          "url": "https://www.swpu.edu.cn/sem/zsjy1/ssszs.htm",
+          "description": "学院推免等招生办法，按年度使用。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "学院领导",
+          "url": "https://www.swpu.edu.cn/sem/xygk1/xyld.htm",
+          "description": "公开职责和联系信息，作为补充。",
+          "status": "正文已抽查"
+        }
+      ],
+      "examples": [
+        {
+          "title": "工商管理培养资料（成都校区）",
+          "url": "https://www.swpu.edu.cn/sem/info/1348/13941.htm",
+          "status": "正文已抽查"
+        },
+        {
+          "title": "2025版管理科学与工程硕士培养方案",
+          "url": "https://www.swpu.edu.cn/sem/info/1029/15999.htm",
+          "status": "栏目链接已定位，正文待逐篇核验"
+        }
+      ],
+      "notes": [
+        "抽查余晓钟导师页，可提取正文仅姓名；简介图文、附件或其他模板需单独验证，不能认定全院简介都能直接提取。",
+        "本科专业列表混有南充校区，当前只优先成都条目。"
+      ]
+    },
+    {
+      "college": "法学院",
+      "home": "https://www.swpu.edu.cn/wfy/",
+      "file": "法学院-推荐收录.md",
+      "recommendations": [
+        {
+          "title": "教师名录",
+          "url": "https://www.swpu.edu.cn/wfy/szdw1/jsml.htm",
+          "description": "教师方向、研究经历与公开联系信息。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "学科专业",
+          "url": "https://www.swpu.edu.cn/wfy/xkjs1/xkzy.htm",
+          "description": "法学、社会工作本科专业及法学、社会学学科介绍。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "导师队伍",
+          "url": "https://www.swpu.edu.cn/wfy/xkjs1/dsdw.htm",
+          "description": "区分法学、法律、社会学、社会工作等培养类型。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "本科生教育",
+          "url": "https://www.swpu.edu.cn/wfy/rcpy/bksjy.htm",
+          "description": "转专业、毕业论文及答辩实施方案等学生规则。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "研究生教育",
+          "url": "https://www.swpu.edu.cn/wfy/rcpy/yjsjy.htm",
+          "description": "补修课程、实践、开题和答辩安排，保留适用年级。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "领导班子",
+          "url": "https://www.swpu.edu.cn/wfy/xygk1/ldbz.htm",
+          "description": "公开职责及办公联系信息，作为补充。",
+          "status": "正文已抽查"
+        }
+      ],
+      "examples": [
+        {
+          "title": "刘金华教师简介",
+          "url": "https://www.swpu.edu.cn/wfy/info/1118/18497.htm",
+          "status": "正文已抽查"
+        },
+        {
+          "title": "2024级学生转专业实施细则",
+          "url": "https://www.swpu.edu.cn/wfy/info/1307/22737.htm",
+          "status": "栏目链接已定位，正文待逐篇核验"
+        }
+      ],
+      "notes": [
+        "“研究生招生”栏目当前显示共0条，暂不作为正文来源。",
+        "导师页发现跳向土木工程与测绘学院的个人链接，须核实跨学院身份，不能直接当成本院专任教师。"
+      ]
+    },
+    {
+      "college": "马克思主义学院",
+      "home": "https://www.swpu.edu.cn/szb/",
+      "file": "马克思主义学院-推荐收录.md",
+      "recommendations": [
+        {
+          "title": "教师名录",
+          "url": "https://www.swpu.edu.cn/szb/szdw/jsml.htm",
+          "description": "教师简介、研究方向和公开邮箱。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "研究生招生",
+          "url": "https://www.swpu.edu.cn/szb/rcpy/yjszs.htm",
+          "description": "2027年推免、2026年复试等年度办法。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "研究生教育",
+          "url": "https://www.swpu.edu.cn/szb/rcpy/yjsjy.htm",
+          "description": "优先学位论文、答辩和学位授予文件。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "导师研究方向",
+          "url": "https://www.swpu.edu.cn/szb/xkjs/dsdw.htm",
+          "description": "研究方向资料，可辅助选题和了解学科。",
+          "status": "栏目已核查"
+        }
+      ],
+      "examples": [
+        {
+          "title": "崔发展教师简介",
+          "url": "https://www.swpu.edu.cn/szb/info/1281/10507.htm",
+          "status": "正文已抽查"
+        },
+        {
+          "title": "2027年推免招生办法",
+          "url": "https://www.swpu.edu.cn/szb/info/1289/26183.htm",
+          "status": "栏目链接已定位，正文待逐篇核验"
+        },
+        {
+          "title": "2026年答辩与学位授予细则",
+          "url": "https://www.swpu.edu.cn/szb/info/1290/18843.htm",
+          "status": "栏目链接已定位，正文待逐篇核验"
+        }
+      ],
+      "notes": [
+        "导师方向栏目可见2018年资料，只作有日期的历史依据。",
+        "本科招生、教育栏目目前以宣传和教学活动为主，不优先整栏收录；本轮未定位可确认的完整本科培养方案。"
+      ]
+    },
+    {
+      "college": "外国语学院",
+      "home": "https://www.swpu.edu.cn/wyx/",
+      "file": "外国语学院-推荐收录.md",
+      "recommendations": [
+        {
+          "title": "教师名录",
+          "url": "https://www.swpu.edu.cn/wyx/xygk/szdw/jsml.htm",
+          "description": "按语种、教研室收录教师方向和公开联系方式。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "本科招生",
+          "url": "https://www.swpu.edu.cn/wyx/zsgz/bkzs.htm",
+          "description": "优先“欢迎报考”等专业介绍，略过宣传活动新闻。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "研究生招生",
+          "url": "https://www.swpu.edu.cn/wyx/zsgz/yjszs.htm",
+          "description": "推免、复试、招生计划及导师招生信息，按年度区分。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "实验室制度",
+          "url": "https://www.swpu.edu.cn/wyx/yysys/syszd.htm",
+          "description": "学生安全准入、开放及使用制度。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "实验室开放制度及实施细则",
+          "url": "https://www.swpu.edu.cn/wyx/info/1221/9428.htm",
+          "description": "预约和开放形式等学生可用规则。",
+          "status": "正文已抽查"
+        },
+        {
+          "title": "领导班子",
+          "url": "https://www.swpu.edu.cn/wyx/xygk/ldbz.htm",
+          "description": "公开职责和联系信息，作为补充。",
+          "status": "正文已抽查"
+        }
+      ],
+      "examples": [
+        {
+          "title": "陈婧教师简介",
+          "url": "https://www.swpu.edu.cn/wyx/info/1689/18299.htm",
+          "status": "正文已抽查"
+        },
+        {
+          "title": "2027年推免招生办法",
+          "url": "https://www.swpu.edu.cn/wyx/info/1707/103763.htm",
+          "status": "栏目链接已定位，正文待逐篇核验"
+        }
+      ],
+      "notes": [
+        "“专业建设”和“研究生教学”入口主要是教研、实训活动新闻，不能直接当成培养方案；本轮未定位可确认的完整公开方案。",
+        "语言实验室制度可收录，但不能据此回答实时可预约余量。"
+      ]
+    },
+    {
+      "college": "体育学院（体育运动委员会）",
+      "home": "https://www.swpu.edu.cn/tyx/",
+      "file": "体育学院（体育运动委员会）-推荐收录.md",
+      "recommendations": [
+        {
+          "title": "教师名录",
+          "url": "https://www.swpu.edu.cn/tyx/sy/szdw/jsml.htm",
+          "description": "教师专项、承担课程、研究领域与公开联系方式。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "专业设置",
+          "url": "https://www.swpu.edu.cn/tyx/info/1252/9303.htm",
+          "description": "体育教育等专业定位与培养信息。",
+          "status": "正文已抽查"
+        },
+        {
+          "title": "本科培养方案发布页",
+          "url": "https://www.swpu.edu.cn/tyx/info/1253/9313.htm",
+          "description": "标题为2023级，页内另列2024—2026级PDF，按附件区分。",
+          "status": "发布页与附件链接已核查"
+        },
+        {
+          "title": "公体教学通知",
+          "url": "https://www.swpu.edu.cn/tyx/sy/rcpy/gtjx/jxtz.htm",
+          "description": "公共体育课程通知及保健班办理资料。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "体质健康测试",
+          "url": "https://www.swpu.edu.cn/tyx/sy/tzjkcs/tzjkcs.htm",
+          "description": "测试、补测、免测与评奖认定通知。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "课外健身跑",
+          "url": "https://www.swpu.edu.cn/tyx/sy/tzjkcs/a600glkwjsp.htm",
+          "description": "各学期里程、打卡、抵扣和操作指引。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "体质健康测试标准",
+          "url": "https://www.swpu.edu.cn/tyx/sy/tzjkcs/tzjkcsbz.htm",
+          "description": "评分指标及评分表，保留对象和版本。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "研究生招生信息",
+          "url": "https://www.swpu.edu.cn/tyx/sy/rcpy/yjspy/zsxx.htm",
+          "description": "体育硕士复试、调剂及招生计划等年度文件。",
+          "status": "栏目已核查"
+        }
+      ],
+      "examples": [
+        {
+          "title": "2026年秋季课外健身跑通知",
+          "url": "https://www.swpu.edu.cn/tyx/info/1490/15673.htm",
+          "status": "正文已抽查"
+        },
+        {
+          "title": "体育专项（保健班）申请表",
+          "url": "https://www.swpu.edu.cn/tyx/info/1250/15013.htm",
+          "status": "发布页已核查，表格附件待核验"
+        },
+        {
+          "title": "体测指标评分表",
+          "url": "https://www.swpu.edu.cn/tyx/info/1491/5039.htm",
+          "status": "正文已抽查，评分图片/附件另核验"
+        }
+      ],
+      "notes": [
+        "这一学院的公共体育资料面向全校学生，建议比一般活动新闻更优先。",
+        "保留学期、年级、性别及免测对象；不推断个人成绩、达标状态或已计入里程。"
+      ]
+    },
+    {
+      "college": "艺术学院",
+      "home": "https://www.swpu.edu.cn/art/",
+      "file": "艺术学院-推荐收录.md",
+      "recommendations": [
+        {
+          "title": "播音与主持艺术师资",
+          "url": "https://www.swpu.edu.cn/art/szdw2/byyzcyszy.htm",
+          "description": "教师研究与授课信息；名单部分链接以图片呈现。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "广播电视编导师资",
+          "url": "https://www.swpu.edu.cn/art/szdw2/gbdsbdzy.htm",
+          "description": "同站还有表演、公共艺术等分类，可从侧栏继续。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "本科专业设置",
+          "url": "https://www.swpu.edu.cn/art/rcpy/zysz.htm",
+          "description": "广播电视编导、表演、播音与主持等专业介绍。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "本科培养方案",
+          "url": "https://www.swpu.edu.cn/art/rcpy/pyfa.htm",
+          "description": "各专业培养目标、学制、课程和毕业要求。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "研究生导师简介",
+          "url": "https://www.swpu.edu.cn/art/yjsjy/dsjj.htm",
+          "description": "已见2026年戏剧与影视导师信息表发布页。",
+          "status": "栏目已核查"
+        },
+        {
+          "title": "研究生制度文件",
+          "url": "https://www.swpu.edu.cn/art/yjsjy/zdwj.htm",
+          "description": "推免办法、实践培养与创作资助办法。",
+          "status": "栏目已核查"
+        }
+      ],
+      "examples": [
+        {
+          "title": "焦道利教师简介",
+          "url": "https://www.swpu.edu.cn/art/info/1741/59311.htm",
+          "status": "正文已抽查"
+        },
+        {
+          "title": "播音与主持艺术培养方案",
+          "url": "https://www.swpu.edu.cn/art/info/1020/2554.htm",
+          "status": "正文已抽查"
+        },
+        {
+          "title": "2027年推免招生办法",
+          "url": "https://www.swpu.edu.cn/art/info/1591/62811.htm",
+          "status": "栏目链接已定位，正文待逐篇核验"
+        }
+      ],
+      "notes": [
+        "2026年导师信息表的正文未从发布页取出，需进一步核查图片或附件；不能把发布页标题当完整导师表。",
+        "“招生就业”混有就业活动新闻，优先制度文件中的具体招生办法。"
+      ]
+    }
+  ]
+}

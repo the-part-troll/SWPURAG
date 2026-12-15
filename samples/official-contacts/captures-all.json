@@ -1,0 +1,542 @@
+[
+  {
+    "url": "https://www.swpu.edu.cn/dzb/index/dhyx.htm",
+    "fetched_at": "2026-12-09T14:03:00+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/index/dhyx.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "180caba364888e6bfbf1778409a545f595828b5e04402464323fbb608d41de4d",
+    "raw_path": "raw/180caba364888e6bfbf1778409a545f595828b5e04402464323fbb608d41de4d.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2193.htm",
+    "fetched_at": "2026-12-09T14:03:02+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2193.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "5d7c5c11db4e62a32305634f85aec19dc303d11b476c1b24f6fffa15a5fcd1ba",
+    "raw_path": "raw/5d7c5c11db4e62a32305634f85aec19dc303d11b476c1b24f6fffa15a5fcd1ba.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2204.htm",
+    "fetched_at": "2026-12-09T14:08:29+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2204.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "e25a6481503ff801b750844529740b249e211c4377583ff018d41b651e4f0972",
+    "raw_path": "raw/e25a6481503ff801b750844529740b249e211c4377583ff018d41b651e4f0972.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2203.htm",
+    "fetched_at": "2026-12-09T14:08:30+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2203.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "90b08fb6b39865e37999e3331b3bed921a40b171504951993ab6a55c365661fd",
+    "raw_path": "raw/90b08fb6b39865e37999e3331b3bed921a40b171504951993ab6a55c365661fd.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2202.htm",
+    "fetched_at": "2026-12-09T14:08:31+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2202.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "9a1d83117c9e6aa6d6c3106c32a24685340657efd24ec12f45aaaab61e631402",
+    "raw_path": "raw/9a1d83117c9e6aa6d6c3106c32a24685340657efd24ec12f45aaaab61e631402.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2201.htm",
+    "fetched_at": "2026-12-09T14:08:32+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2201.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "74026dd68a80fc6edfacf734cc7268d22fdd7e8f90451495d567bcd221b6a852",
+    "raw_path": "raw/74026dd68a80fc6edfacf734cc7268d22fdd7e8f90451495d567bcd221b6a852.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2200.htm",
+    "fetched_at": "2026-12-09T14:08:34+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2200.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "01e6129d9938dfe1435c4888368ff375568816907306355125220ea41f6167a0",
+    "raw_path": "raw/01e6129d9938dfe1435c4888368ff375568816907306355125220ea41f6167a0.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2199.htm",
+    "fetched_at": "2026-12-09T14:08:35+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2199.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "83ea3593fa3f6566095e2e8a8dfbe0924f71a69cb656b399978c72bf067a9194",
+    "raw_path": "raw/83ea3593fa3f6566095e2e8a8dfbe0924f71a69cb656b399978c72bf067a9194.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2205.htm",
+    "fetched_at": "2026-12-09T14:08:36+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2205.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "25fa5776631698c8b7b5d1021e6b197f8922b4bd5b4401370e0ce24c483586ef",
+    "raw_path": "raw/25fa5776631698c8b7b5d1021e6b197f8922b4bd5b4401370e0ce24c483586ef.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2163.htm",
+    "fetched_at": "2026-12-09T14:08:38+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2163.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "f3b357548c6486cf7e06d87ae6a7e7b9174f6f974aefaf3f8318d9176c7bba9b",
+    "raw_path": "raw/f3b357548c6486cf7e06d87ae6a7e7b9174f6f974aefaf3f8318d9176c7bba9b.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2198.htm",
+    "fetched_at": "2026-12-09T14:08:39+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2198.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "5c2d2f011f7d8b6b23097eae654b63af545b9cc5afa1e5039a8dea0f0e40a84a",
+    "raw_path": "raw/5c2d2f011f7d8b6b23097eae654b63af545b9cc5afa1e5039a8dea0f0e40a84a.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2197.htm",
+    "fetched_at": "2026-12-09T14:08:40+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2197.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "731b921a50d4cec1cc8f74ecc9edd72e17af4a1edbc18e0fcff1cfbe3ae4e0fb",
+    "raw_path": "raw/731b921a50d4cec1cc8f74ecc9edd72e17af4a1edbc18e0fcff1cfbe3ae4e0fb.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2196.htm",
+    "fetched_at": "2026-12-09T14:08:41+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2196.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "193998cd1145c4e679cca63652bc885644539c823f6e79fcaccae7e51f0ef0bb",
+    "raw_path": "raw/193998cd1145c4e679cca63652bc885644539c823f6e79fcaccae7e51f0ef0bb.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2195.htm",
+    "fetched_at": "2026-12-09T14:08:43+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2195.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "6d1ff890a4b82ecfa1b103c7ae385165c7f3642e2b6943874f7cfac0d191ac2f",
+    "raw_path": "raw/6d1ff890a4b82ecfa1b103c7ae385165c7f3642e2b6943874f7cfac0d191ac2f.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2194.htm",
+    "fetched_at": "2026-12-09T14:08:44+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2194.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "6fdaa82cdeece9c1aeb7a6ad84e30c3e295382d00edce10c8dce224cc69b5ce0",
+    "raw_path": "raw/6fdaa82cdeece9c1aeb7a6ad84e30c3e295382d00edce10c8dce224cc69b5ce0.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2192.htm",
+    "fetched_at": "2026-12-09T14:08:46+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2192.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "8ef2deea8fe72e936c5c03e215f7431d06f733284fa054b694fe12e422f5fe20",
+    "raw_path": "raw/8ef2deea8fe72e936c5c03e215f7431d06f733284fa054b694fe12e422f5fe20.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2191.htm",
+    "fetched_at": "2026-12-09T14:08:47+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2191.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "eb1444d3f1b605d418ea20141440aa805efc4ece7cff72a209aea4a90dc92e77",
+    "raw_path": "raw/eb1444d3f1b605d418ea20141440aa805efc4ece7cff72a209aea4a90dc92e77.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/3110.htm",
+    "fetched_at": "2026-12-09T14:08:49+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/3110.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "58743ab8734c5adc8d074dcdb7c695104f782dfcd0cd7ee3027975f579917c30",
+    "raw_path": "raw/58743ab8734c5adc8d074dcdb7c695104f782dfcd0cd7ee3027975f579917c30.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2190.htm",
+    "fetched_at": "2026-12-09T14:08:50+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2190.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "bcd82b8c165e9eb287ce173c826f34e515df99cdd6662d8a91203b8ec1d85b10",
+    "raw_path": "raw/bcd82b8c165e9eb287ce173c826f34e515df99cdd6662d8a91203b8ec1d85b10.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2189.htm",
+    "fetched_at": "2026-12-09T14:08:51+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2189.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "32b12a56c17939df9aec87de2d69c8fab428ba96fccc7cf62719a4111efdfd85",
+    "raw_path": "raw/32b12a56c17939df9aec87de2d69c8fab428ba96fccc7cf62719a4111efdfd85.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2187.htm",
+    "fetched_at": "2026-12-09T14:08:53+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2187.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "910797e1c83dd19e15a368885e10de6cdba467c756fb454c9298a12e9f3a4149",
+    "raw_path": "raw/910797e1c83dd19e15a368885e10de6cdba467c756fb454c9298a12e9f3a4149.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2186.htm",
+    "fetched_at": "2026-12-09T14:08:54+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2186.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "0c5642b2c237c056521a21ff9bef2732f77076df8f923b822b569ae3aaae86b6",
+    "raw_path": "raw/0c5642b2c237c056521a21ff9bef2732f77076df8f923b822b569ae3aaae86b6.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2185.htm",
+    "fetched_at": "2026-12-09T14:08:55+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2185.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "6a9ac1ce7642dcf9b42be2bb04edf54f52f14426b0f04b5c76ff93c2ff8680c2",
+    "raw_path": "raw/6a9ac1ce7642dcf9b42be2bb04edf54f52f14426b0f04b5c76ff93c2ff8680c2.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2184.htm",
+    "fetched_at": "2026-12-09T14:08:57+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2184.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "5bcc70ca98614257d41c70a8defb263bdadaaf89a5bc1e3b0d26427b57d4c847",
+    "raw_path": "raw/5bcc70ca98614257d41c70a8defb263bdadaaf89a5bc1e3b0d26427b57d4c847.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2183.htm",
+    "fetched_at": "2026-12-09T14:08:58+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2183.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "d8f226c685a95c1173ef22ef1db3d924e8e36beb490714bbd302906c0d6e4c91",
+    "raw_path": "raw/d8f226c685a95c1173ef22ef1db3d924e8e36beb490714bbd302906c0d6e4c91.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2182.htm",
+    "fetched_at": "2026-12-09T14:08:59+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2182.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "e762e54f1cf165822b5173434dc5e7320a7b34d2bdc93107534b58273c98bcf6",
+    "raw_path": "raw/e762e54f1cf165822b5173434dc5e7320a7b34d2bdc93107534b58273c98bcf6.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2181.htm",
+    "fetched_at": "2026-12-09T14:09:00+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2181.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "9339aa97f4ef2817c53f53ba7b560cd660d3be5d7a946008c7c73d5438e96e36",
+    "raw_path": "raw/9339aa97f4ef2817c53f53ba7b560cd660d3be5d7a946008c7c73d5438e96e36.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2180.htm",
+    "fetched_at": "2026-12-09T14:09:02+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2180.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "d865babe7f84bdab5426d7ddc61a9ba20f8abb3454f8db6616a766096bae0c6a",
+    "raw_path": "raw/d865babe7f84bdab5426d7ddc61a9ba20f8abb3454f8db6616a766096bae0c6a.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2179.htm",
+    "fetched_at": "2026-12-09T14:09:03+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2179.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "cdb43872acb1ca4fa90aa04277f9627d4f57d7db1c56b1402507bf43241d1a88",
+    "raw_path": "raw/cdb43872acb1ca4fa90aa04277f9627d4f57d7db1c56b1402507bf43241d1a88.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2178.htm",
+    "fetched_at": "2026-12-09T14:09:04+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2178.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "ff64a58a5bd1d37ad9226006422e9de86fdd7c1e094d86a1a34e6a472e33b6e1",
+    "raw_path": "raw/ff64a58a5bd1d37ad9226006422e9de86fdd7c1e094d86a1a34e6a472e33b6e1.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2177.htm",
+    "fetched_at": "2026-12-09T14:09:06+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2177.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "27c9a74a17dc88275e997d76244f6a8cb53d5e188b29e15aa492cb697db40194",
+    "raw_path": "raw/27c9a74a17dc88275e997d76244f6a8cb53d5e188b29e15aa492cb697db40194.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2176.htm",
+    "fetched_at": "2026-12-09T14:09:07+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2176.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "4c7d5c60d3b49cbf23f4ddf1144c9a7b1da8d5287f3786bbcd6b7cae30cbf0da",
+    "raw_path": "raw/4c7d5c60d3b49cbf23f4ddf1144c9a7b1da8d5287f3786bbcd6b7cae30cbf0da.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2175.htm",
+    "fetched_at": "2026-12-09T14:09:08+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2175.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "9c83ca296a0a354afe4ab8bcb65b11d7938253891f47ea96ec8ee920dd092e2d",
+    "raw_path": "raw/9c83ca296a0a354afe4ab8bcb65b11d7938253891f47ea96ec8ee920dd092e2d.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2174.htm",
+    "fetched_at": "2026-12-09T14:09:09+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2174.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "a1855a143ab9d4aa3adaf845196485290a56c7362a952926d7b921ab887d2b76",
+    "raw_path": "raw/a1855a143ab9d4aa3adaf845196485290a56c7362a952926d7b921ab887d2b76.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2173.htm",
+    "fetched_at": "2026-12-09T14:09:11+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2173.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "509113c11815bce2fe32d683d64d3ef19e4d211f49ac458ead0303b89a01152b",
+    "raw_path": "raw/509113c11815bce2fe32d683d64d3ef19e4d211f49ac458ead0303b89a01152b.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/3710.htm",
+    "fetched_at": "2026-12-09T14:09:12+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/3710.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "7d6e4bb0075f5a6f3dd5682f4cc4ea7a18b297181d650da52a643a9b8791d12a",
+    "raw_path": "raw/7d6e4bb0075f5a6f3dd5682f4cc4ea7a18b297181d650da52a643a9b8791d12a.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2171.htm",
+    "fetched_at": "2026-12-09T14:09:14+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2171.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "80943df3a38697bc187cbbef1978a698474307e174f4157b408a9f1efa9a86b0",
+    "raw_path": "raw/80943df3a38697bc187cbbef1978a698474307e174f4157b408a9f1efa9a86b0.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2170.htm",
+    "fetched_at": "2026-12-09T14:09:15+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2170.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "335c81a4a85425f761183f588e303f1a6b6c4c99d82a5ba0384f53b5064e3759",
+    "raw_path": "raw/335c81a4a85425f761183f588e303f1a6b6c4c99d82a5ba0384f53b5064e3759.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2169.htm",
+    "fetched_at": "2026-12-09T14:09:16+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2169.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "b3572d00da06caad70bfd2cfa1f0c0e5f83b7ed78a7020fa80d12f8b3a1be0a1",
+    "raw_path": "raw/b3572d00da06caad70bfd2cfa1f0c0e5f83b7ed78a7020fa80d12f8b3a1be0a1.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2168.htm",
+    "fetched_at": "2026-12-09T14:09:17+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2168.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "bd2aa8c258febb1c87340f82c9f89aabc637a2dd48cd909f3e61782706f6fc29",
+    "raw_path": "raw/bd2aa8c258febb1c87340f82c9f89aabc637a2dd48cd909f3e61782706f6fc29.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2167.htm",
+    "fetched_at": "2026-12-09T14:09:19+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2167.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "69897422793ddb07670a32d8e7b606facd6172fbef85c59b6eafc49b1029cf7c",
+    "raw_path": "raw/69897422793ddb07670a32d8e7b606facd6172fbef85c59b6eafc49b1029cf7c.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2166.htm",
+    "fetched_at": "2026-12-09T14:09:20+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2166.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "cd56baca1542504c406aafa0f7616b76db9235c9ad0661b44a5594b9c357f013",
+    "raw_path": "raw/cd56baca1542504c406aafa0f7616b76db9235c9ad0661b44a5594b9c357f013.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2165.htm",
+    "fetched_at": "2026-12-09T14:09:21+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2165.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "1f751749cf634c99d9f2971f46f405dfca2a4b914d30b5cac13b06f0a0bd1e3e",
+    "raw_path": "raw/1f751749cf634c99d9f2971f46f405dfca2a4b914d30b5cac13b06f0a0bd1e3e.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2164.htm",
+    "fetched_at": "2026-12-09T14:09:23+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2164.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "13b3cda1915faedc97ad2a18bd8652e6cccbbe720adc14f83c0d44e7eb4e3b9e",
+    "raw_path": "raw/13b3cda1915faedc97ad2a18bd8652e6cccbbe720adc14f83c0d44e7eb4e3b9e.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2162.htm",
+    "fetched_at": "2026-12-09T14:09:24+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2162.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "ac89ac4f95440859ccd6e8ea980526c77b39389d135c7a600a73b22bb895471b",
+    "raw_path": "raw/ac89ac4f95440859ccd6e8ea980526c77b39389d135c7a600a73b22bb895471b.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2161.htm",
+    "fetched_at": "2026-12-09T14:09:25+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2161.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "947a9354eb0b74695a2572deb4af39cf29d00941706f2c123380dabdf97f0524",
+    "raw_path": "raw/947a9354eb0b74695a2572deb4af39cf29d00941706f2c123380dabdf97f0524.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2159.htm",
+    "fetched_at": "2026-12-09T14:09:26+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2159.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "c616bf57f2e21fc9431a932d2c573887c26e35e24253ea651b23fe8d1f7033a2",
+    "raw_path": "raw/c616bf57f2e21fc9431a932d2c573887c26e35e24253ea651b23fe8d1f7033a2.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2158.htm",
+    "fetched_at": "2026-12-09T14:09:28+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2158.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "66c034f85e47f70f8eb0d9a5b78818176cd19c24cb1798fe3afed4d98997c1f0",
+    "raw_path": "raw/66c034f85e47f70f8eb0d9a5b78818176cd19c24cb1798fe3afed4d98997c1f0.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2157.htm",
+    "fetched_at": "2026-12-09T14:09:29+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2157.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "42bc759bf8fa4b6979ddd02b95a8a97b926820fc7e72c33cea3afe993d271f13",
+    "raw_path": "raw/42bc759bf8fa4b6979ddd02b95a8a97b926820fc7e72c33cea3afe993d271f13.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2156.htm",
+    "fetched_at": "2026-12-09T14:09:30+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2156.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "73f63c4221b107752ec3c5d33f5ca1ba5300bbefb96d859287c99e00d1fb4fcf",
+    "raw_path": "raw/73f63c4221b107752ec3c5d33f5ca1ba5300bbefb96d859287c99e00d1fb4fcf.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2155.htm",
+    "fetched_at": "2026-12-09T14:09:32+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2155.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "3cedffd267b2679adafc50e046cb5a31f98a695cce3b67ffeaf26fdf101e9245",
+    "raw_path": "raw/3cedffd267b2679adafc50e046cb5a31f98a695cce3b67ffeaf26fdf101e9245.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2146.htm",
+    "fetched_at": "2026-12-09T14:09:33+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2146.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "35e6a3c47e6e297686ed324fe07bb0ce3a62265212916871951a064938c63fba",
+    "raw_path": "raw/35e6a3c47e6e297686ed324fe07bb0ce3a62265212916871951a064938c63fba.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2144.htm",
+    "fetched_at": "2026-12-09T14:09:34+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2144.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "f9c055fbbb28f65e538ff1434293a2ef23d34303876307f232c7df2536fd5fe6",
+    "raw_path": "raw/f9c055fbbb28f65e538ff1434293a2ef23d34303876307f232c7df2536fd5fe6.html"
+  },
+  {
+    "url": "https://www.swpu.edu.cn/dzb/info/1031/2140.htm",
+    "fetched_at": "2026-12-09T14:09:36+08:00",
+    "final_url": "https://www.swpu.edu.cn/dzb/info/1031/2140.htm",
+    "http_status": 200,
+    "content_type": "text/html",
+    "charset": null,
+    "raw_sha256": "c95b845bdea6824e25179b0efc4209f7ebfe46f6241b781564f264bfc04a0f30",
+    "raw_path": "raw/c95b845bdea6824e25179b0efc4209f7ebfe46f6241b781564f264bfc04a0f30.html"
+  }
+]
