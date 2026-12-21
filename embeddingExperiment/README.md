@@ -1,10 +1,52 @@
 # 云端正文向量化实验
 
-本目录只做语料向量化。输入是项目现有的 `data/corpus.sqlite3` 中各文档**当前版本**的 `chunks.text`。程序以只读方式查询，不修改原库，也不依赖以前本地模型生成的向量。问题向量化、检索评测和重排留到后续阶段。
+本目录包含云端正文向量化、离线绘图和[31 题检索初评](evaluation/README.md)。正文取自 `data/corpus.sqlite3` 中各文档**当前版本**的 `chunks.text`。向量化程序只读原库，不依赖以前本地模型生成的向量。下列图表只统计正文建库过程，不包含问题编码、检索或重排。
 
-## 在 PyCharm 运行
+## 全库向量化结果
 
-使用项目的 `SWPU_RAG` 解释器，运行 [run_embeddings.py](run_embeddings.py)。当前环境已能执行离线预览。新环境建议使用 Python 3.12，在项目根目录执行 `python -m pip install -r embeddingExperiment/requirements.txt`。
+2026 年 12 月 17 日的 `baseline/full-7be65032da0eb21b` 快照共完成 **7 个模型、15 组配置**。每组均保留 77,503 个正文块的行映射。合计记录 64,958,073 个 token，按各组启动时保存的参考价估算约 **12.48 元**，实际扣费以平台账单为准。
+
+[下载 15 组绘图数据](figures/baseline/full-7be65032da0eb21b/metrics.csv) · [查看离线绘图程序](plot_embeddings.py) · [查看检索初评](evaluation/README.md)
+
+### 15 组配置的用时、费用和存储
+
+本轮同一模型的各个维度使用了相同数量的 token，估算费用也相同。以 Qwen3-Embedding-4B 为例，四组每组约 0.60 元。选择 768 维时矩阵约 227.1 MiB，改为 1024 维约 302.7 MiB，增加了三分之一。矩阵数值区按 `行数 × 维度 × 4 字节` 计算，15 组合计约 **5.40 GiB**。
+
+![15 组向量的任务用时、估算费用和矩阵大小](figures/baseline/full-7be65032da0eb21b/01_resources.png)
+
+### 统一到 1024 维比较处理量
+
+7 个模型都支持 1024 维。每个模型只取这一组，避免多测几个维度就多算几遍用量。77,503 行正文中有 55,117 种不同文本，精确去重省去了 22,386 行重复输入，占原始行数的 28.88%。长文本还会被切成多段，最终编码的片段数因模型而异。
+
+![7 个模型在 1024 维下的分段、请求、用量与费用](figures/baseline/full-7be65032da0eb21b/02_inputs.png)
+
+本轮 BGE 中文版有 3,714 行需要分段，约占原始行数的 4.79%。两个 M3 版本各有 4 行，智谱有 24 行，Qwen 各组均为 0。分段行数受程序的预切分阈值影响。不同服务的分词和计量方式也会影响 token 数，比较清洗方案时宜固定模型、维度和分段策略。
+
+### 并行与断点续跑
+
+从首组启动到最后一组完成，共经过 **1 小时 48 分 38 秒**，最多同时运行 14 组。各组任务用时相加为 8 小时 37 分 50 秒，其中并行时段重复计入。用时包含网络、批量请求和写盘开销，且各组的并行条件不同，不能据此判断模型本身的推理速度。
+
+![并行任务数和每组向量的实际运行区间](figures/baseline/full-7be65032da0eb21b/03_timeline.png)
+
+上方曲线表示同时运行的任务组数，下方虚线表示等待续跑的时间。图中以 `metadata.json` 的启动和完成时间为边界，暂停前的终点近似取该段 `requests.csv` 的最后一条记录。全程共发起 29,176 次请求，其中 29,172 次成功。图二只统计成功请求。
+
+## 离线重绘
+
+在 PyCharm 直接运行 [plot_embeddings.py](plot_embeddings.py) 即可重绘上述三张图并导出 `metrics.csv`。绘图只读取快照元数据和续跑任务的请求记录，无需密钥、网络、数据库或重新生成向量。
+
+也可在项目根目录执行以下命令。
+
+```powershell
+python embeddingExperiment/plot_embeddings.py --snapshot "outputs/baseline/full-7be65032da0eb21b"
+```
+
+`--snapshot` 可填绝对路径或相对于 `embeddingExperiment` 的路径。换一轮语料时，选择该轮已完成的快照目录。程序按 `figures/<实验名称>/<快照名称>/` 分开保存，每次重绘只更新相应目录中的图表和指标表。第二张图自动选择覆盖模型最多的维度，并列时优先 1024 维。
+
+`metrics.csv` 每行对应一个模型与维度组合。`minutes` 是累计运行分钟数，`mib` 是矩阵数值区的 MiB，`split_ratio` 为分段行数除以原始行数，取值为 0 到 1。表中保留了原始精度和计费字段，方便复算。
+
+## 在 PyCharm 启动正文向量化
+
+使用项目的 `SWPU_RAG` 解释器，运行 [run_embeddings.py](run_embeddings.py)。新环境建议使用 Python 3.12，在项目根目录执行 `python -m pip install -r embeddingExperiment/requirements.txt`。绘图和评测共用这份依赖清单，绘图需要系统安装微软雅黑、黑体或其他受支持的中文字体。
 
 在「运行 → 编辑配置」中填写脚本参数。**留空只预览，加 `--run` 才会把正文发给服务商并可能计费。** 两个密钥分别取自 `SILICONFLOW_API_KEY` 和 `ZHIPU_API_KEY`，优先使用环境变量，其次读取本目录的 `.env`。只选一家时只需要对应密钥。
 
@@ -30,11 +72,20 @@ embeddingExperiment/
 ├── .env                         本地凭据，已忽略
 ├── requirements.txt             云端程序依赖
 ├── run_embeddings.py            预览、选择组合、启动和恢复
+├── plot_embeddings.py           从已保存的元数据离线绘图
 ├── providers.py                 接口参数、模型维度、参考单价、返回值校验
 ├── corpus.py                    只读查询、语料快照、切分和组批
 ├── pipeline.py                  断点、矩阵合成、统计和导出
+├── evaluation/                  31 题检索初评程序及说明
+├── figures/                     正文建库图表与绘图数据，可随 README 分享
+│   └── baseline/full-7be65032da0eb21b/
+│       ├── 01_resources.png
+│       ├── 02_inputs.png
+│       ├── 03_timeline.png
+│       └── metrics.csv
 ├── README.md
 └── outputs/                     实际执行后才生成，已忽略
+    ├── evaluation/              问句缓存和检索评测结果
     ├── baseline/                默认实验名称
     │   ├── sample32-44d73fd5267d5c3d/
     │   └── full-7be65032da0eb21b/
@@ -58,7 +109,7 @@ embeddingExperiment/
 - **实验名称**由 `--name` 指定。即使数据库相同，改名也会开始一次独立的付费实验。适合主动复测同一模型，或者记录不同实验条件。
 - **语料快照**由全量或样本标识和 `rows.jsonl` 的 SHA-256 前 16 位命名。正文、顺序、版本或出处字段改变会自动生成新目录，旧成果保留。程序还保存完整的 `rows_sha256` 和项目原有的 `corpus_sha256`。即使后续重建数据库，也能还原当时参与嵌入的正文和出处。这里保存的是检索语料快照，原网页和完整数据库仍由项目的采集流程管理。
 - **服务商、模型简称、维度**确定一次独立的向量化任务。普通版 M3 和 Pro 版分开存。每个维度都向服务商单独请求，保留实际调用开销，避免用本地裁剪替代目标维度的接口结果。
-- 后续评测时，读取同一快照的 `rows.jsonl` 和各组合的 `vectors.npy` 即可。若重新分块，旧标注中的 `chunk_id` 可能已经改变，需要重新核对问题与证据的对应关系。
+- [检索初评程序](evaluation/run_evaluation.py)读取同一快照的 `rows.jsonl` 和各组合的 `vectors.npy`。若重新分块，旧标注中的 `chunk_id` 可能已经改变，需要重新核对问题与证据的对应关系。
 
 ## 支持的组合和计费依据
 
