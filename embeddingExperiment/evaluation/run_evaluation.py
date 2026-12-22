@@ -6,7 +6,6 @@ import json
 import sys
 import time
 from collections import Counter
-from datetime import datetime
 from pathlib import Path
 from time import perf_counter
 
@@ -19,15 +18,13 @@ if __name__ == "__main__":
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(ROOT))
 
-from embeddingExperiment.corpus import lock_snapshot, write_json
+from embeddingExperiment.corpus import corpus_signature, digest_file, lock_snapshot, read_current_chunks, write_json
+from embeddingExperiment.evaluation.dataset import DATASET, TOP_KS, read_questions, top_k_ids
+from embeddingExperiment.layout import available, dated_folder, resolve_snapshot
 from embeddingExperiment.pipeline import write_csv
 from embeddingExperiment.providers import MODELS, load_keys, request_once
-from eval.evaluate_embeddings import DATASET, TOP_KS, read_questions, top_k_ids
-from swpurag.corpus_embeddings import read_current_chunks
-from swpurag.embeddings import corpus_signature, digest_file
 
-SNAPSHOT = BASE / "outputs" / "baseline" / "full-7be65032da0eb21b"
-# 复用本地初评的 Qwen 提示，包括 Query: 后不加空格。BGE 中文检索提示只作用于问句。
+# 沿用初评的 Qwen 提示，包括 Query: 后不加空格。BGE 中文检索提示只作用于问句。
 QWEN_PREFIX = "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
 TASKS = [(alias, d) for alias, m in MODELS.items() for d in m.dims]
 PREFIXES = {
@@ -46,7 +43,8 @@ def check(condition, message):
 
 
 def index_dir(snapshot, alias, dim):
-    return snapshot / MODELS[alias].provider / alias / str(dim)
+    model = MODELS[alias]
+    return snapshot / model.provider / model.directory / str(dim)
 
 
 def preflight(snapshot):
@@ -93,9 +91,9 @@ def preflight(snapshot):
         hashes[f"{alias}-{dim}"] = meta["vectors_sha256"]
         del mat
     experiment = {
-        "dataset": str(DATASET.relative_to(ROOT)), "questions_sha256": digest_file(source),
+        "dataset": DATASET.relative_to(ROOT).as_posix(), "questions_sha256": digest_file(source),
         "review_status": dict(Counter(q["review_status"] for q in labels)),
-        "snapshot": str(snapshot.relative_to(BASE)), "corpus_sha256": info["corpus_sha256"],
+        "snapshot": snapshot.relative_to(BASE).as_posix(), "corpus_sha256": info["corpus_sha256"],
         "rows_sha256": info["rows_sha256"], "rows": len(ids), "vectors_sha256": hashes,
         "query_prefixes": PREFIXES, "top_ks": list(TOP_KS),
         "ranking": "L2 normalized dot product DESC, chunk_id ASC",
@@ -103,6 +101,26 @@ def preflight(snapshot):
         "unique_relevant": len(set().union(*(q[2] for q in questions))),
     }
     return questions, ids, experiment
+
+
+def cache_spec(meta):
+    """目录名只标明题集版本。按问句、检索提示和向量签名核验缓存身份。"""
+    return {field: meta[field] for field in
+            ("questions_sha256", "query_prefixes", "rows_sha256", "vectors_sha256")}
+
+
+def evaluation_folder(snapshot, meta, allow_api):
+    parent = snapshot / "evaluation"
+    spec = cache_spec(meta)
+    for file in sorted(parent.glob(f"{DATASET.name}*/query_cache/inputs.json")):
+        if read_json(file) == spec:
+            return file.parents[1]
+    check(allow_api, "找不到匹配题集、前缀和向量的缓存，已停止离线评测。")
+    folder = available(parent, DATASET.name)
+    cache = folder / "query_cache"
+    cache.mkdir(parents=True)
+    write_json(cache / "inputs.json", spec)
+    return folder
 
 
 def query_vectors(session, keys, alias, dim, questions, cache):
@@ -212,7 +230,7 @@ def evaluate(snapshot, questions, ids, meta, cache, out, allow_api):
                   f"平均 Recall@50 {rows[-1]['mean_recall']:.2%}，命中 {rows[-1]['hit_count']} 对。", flush=True)
 
     meta.update(
-        evaluation_seconds=perf_counter() - started, cache=str(cache.relative_to(BASE)),
+        evaluation_seconds=perf_counter() - started, cache=cache.relative_to(BASE).as_posix(),
         successful_api_batches=sum(not t["cached"] for t in timings),
         new_tokens=sum(t["query_tokens"] or 0 for t in timings if not t["cached"]),
         new_reference_cost_cny=round(sum(t["reference_cost_cny"] or 0 for t in timings if not t["cached"]), 8),
@@ -234,19 +252,19 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--run", action="store_true", help="允许请求当前缺少的问句向量")
     group.add_argument("--offline", action="store_true", help="只用已缓存问句向量重算")
+    parser.add_argument("--snapshot", type=Path, help="相对于 embeddingExperiment 的快照目录，默认用 baseline 最新全库")
     args = parser.parse_args()
-    questions, ids, meta = preflight(SNAPSHOT)
-    key = hashlib.sha256(json.dumps(meta, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
-    root = BASE / "outputs" / "evaluation" / SNAPSHOT.parent.name / SNAPSHOT.name / f"v1-{key}"
+    snapshot = resolve_snapshot(args.snapshot)
+    questions, ids, meta = preflight(snapshot)
     if not (args.run or args.offline):
         print(f"{len(TASKS)} 组校验通过。用 --run 开始评测，已有完整缓存可用 --offline。")
         return
     from embeddingExperiment.evaluation.plots import plot_results
 
-    cache = root / "query_cache"
-    with lock_snapshot(cache):
-        out = root / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
-        summary = evaluate(SNAPSHOT, questions, ids, meta, cache, out, args.run)
+    with lock_snapshot(snapshot / "evaluation"):
+        root = evaluation_folder(snapshot, meta, args.run)
+        out = dated_folder(root)
+        summary = evaluate(snapshot, questions, ids, meta, root / "query_cache", out, args.run)
         plot_results(summary, out)
         print(f"评测和绘图完成。{out}")
 

@@ -28,15 +28,19 @@ class Model:
     def batch_chars(self) -> int:
         return 2800 if self.provider == "zhipu" else 16000
 
+    @property
+    def directory(self) -> str:
+        """保留命令行简称，磁盘目录使用模型名。"""
+        return self.model_id.rsplit("/", 1)[-1]
 
-# 价格来源、口径和日期见 README。普通 M3 和 Pro 版单独请求、单独统计。
+
+# 价格来源、口径和日期见 README。
 MODELS = {
     "qwen8b": Model("siliconflow", "Qwen/Qwen3-Embedding-8B", DIMENSIONS, 30000, 0.28),
     "qwen4b": Model("siliconflow", "Qwen/Qwen3-Embedding-4B", DIMENSIONS, 30000, 0.14),
     "qwen06b": Model("siliconflow", "Qwen/Qwen3-Embedding-0.6B", (768, 1024), 30000, 0.07),
     "m3": Model("siliconflow", "BAAI/bge-m3", (1024,), 7600, 0.0),
     "bge-zh": Model("siliconflow", "BAAI/bge-large-zh-v1.5", (1024,), 480, 0.0),
-    "m3-pro": Model("siliconflow", "Pro/BAAI/bge-m3", (1024,), 7600, 0.07),
     "embedding-3": Model("zhipu", "embedding-3", (1024, 2048), 2800, 0.50),
 }
 

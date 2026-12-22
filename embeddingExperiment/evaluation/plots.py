@@ -11,7 +11,7 @@ from matplotlib.figure import Figure
 from matplotlib.patches import Rectangle
 
 
-MODEL_ORDER = ("qwen8b", "qwen4b", "qwen06b", "m3", "m3-pro", "bge-zh", "embedding-3")
+MODEL_ORDER = ("qwen8b", "qwen4b", "qwen06b", "m3", "bge-zh", "embedding-3")
 INK, MUTED, ORANGE = "#112338", "#42556b", "#f28a19"
 
 

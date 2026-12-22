@@ -8,8 +8,37 @@ from contextlib import closing, contextmanager
 from datetime import datetime
 from pathlib import Path
 
-from swpurag.corpus_embeddings import read_current_chunks
-from swpurag.embeddings import corpus_signature, digest_file
+from embeddingExperiment.layout import corpus_folder
+
+
+def digest_file(path):
+    with path.open("rb") as source:
+        return hashlib.file_digest(source, "sha256").hexdigest()
+
+
+def corpus_signature(rows):
+    digest = hashlib.sha256()
+    for row in rows:
+        payload = [row[key] for key in ("chunk_id", "raw_sha256", "ordinal", "text")]
+        digest.update(json.dumps(payload, ensure_ascii=False).encode("utf-8") + b"\n")
+    return digest.hexdigest()
+
+
+def read_current_chunks(db_path, limit=None):
+    # Store 的普通构造会检查或迁移库。这里以只读连接一次取完快照，随后释放锁。
+    uri = db_path.resolve(strict=True).as_uri() + "?mode=ro"
+    query = """
+        SELECT c.id AS chunk_id, c.version_id, c.ordinal, c.text, c.locator,
+               d.url, v.title, v.unit, v.raw_sha256, v.raw_path, v.content_sha256
+        FROM documents AS d
+        JOIN versions AS v ON v.id = d.current_version_id
+        JOIN chunks AS c ON c.version_id = v.id
+        ORDER BY c.id
+        LIMIT ?
+    """
+    with closing(sqlite3.connect(uri, uri=True)) as db:
+        db.row_factory = sqlite3.Row
+        return db.execute(query, (-1 if limit is None else limit,)).fetchall()
 
 
 def now():
@@ -51,8 +80,8 @@ class Corpus:
 
         self.sha = digest.hexdigest()
         self.signature = corpus_signature(self.rows)
-        label = "full" if limit is None else f"sample{limit}"
-        self.folder = experiment / f"{label}-{self.sha[:16]}"
+        self.experiment = experiment
+        self.folder = corpus_folder(experiment, self.sha, limit)
         self.info = {
             "database": str(db.resolve()), "limit": limit, "rows": len(self.rows),
             "unique_texts": len(self.groups), "unique_chars": sum(map(len, self.groups)),
@@ -66,7 +95,14 @@ class Corpus:
         return (json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
 
     def save(self):
+        # 另一个进程可能在本次读库期间已建立同一份快照。加锁后重新按签名定位。
+        with lock_snapshot(self.experiment):
+            self.folder = corpus_folder(self.experiment, self.sha, self.info["limit"], self.folder)
+            self._save_mapping()
+
+    def _save_mapping(self):
         path = self.folder / "rows.jsonl"
+        self.folder.mkdir(exist_ok=True)
         if path.exists():
             if digest_file(path) != self.sha:
                 raise RuntimeError(f"快照行映射与数据库不一致，请检查 {path}，未覆盖原文件。")

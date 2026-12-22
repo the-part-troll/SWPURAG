@@ -11,9 +11,9 @@ from pathlib import Path
 
 import numpy as np
 
-from embeddingExperiment.corpus import Corpus, batches, cut_position, fragments, now, write_json
+from embeddingExperiment.corpus import Corpus, batches, cut_position, digest_file, fragments, now, write_json
+from embeddingExperiment.csv_help import write_help
 from embeddingExperiment.providers import ENDPOINTS, MODELS, normalize, request_once
-from swpurag.embeddings import digest_file
 
 
 def fingerprint(text: str) -> bytes:
@@ -28,13 +28,14 @@ def usage_text(stats: dict) -> str:
     return f"累计用时 {stats['elapsed_seconds']:.1f} 秒，已知 token 数 {count}，费用{cost}。"
 
 
-def write_csv(path: Path, fields, rows):
+def write_csv(path: Path, fields, rows, *, help_dir=None):
     temp = path.with_suffix(".csv.tmp")
     with temp.open("w", newline="", encoding="utf-8-sig") as out:
         writer = csv.DictWriter(out, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
     temp.replace(path)
+    write_help(path, fields, help_dir)
 
 
 def summarize(folder: Path):
@@ -79,7 +80,7 @@ class Job:
         self.api_key = api_key
         self.batch_size = batch_size
         self.pause = pause
-        self.folder = corpus.folder / self.model.provider / alias / str(dim)
+        self.folder = corpus.folder / self.model.provider / self.model.directory / str(dim)
         self.meta_path = self.folder / "metadata.json"
         self.result = self.folder / "vectors.npy"
         self.checkpoint = self.folder / "checkpoint.sqlite3"
@@ -157,7 +158,7 @@ class Job:
         fields = [column[0] for column in calls.description]
         rows = [dict(row) for row in calls]
         if status != "running":
-            write_csv(self.folder / "requests.csv", fields, rows)
+            write_csv(self.folder / "requests.csv", fields, rows, help_dir=self.corpus.folder)
         # 逐次优先使用输入 token，其次 total_tokens。缺失时不把不完整的费用当总额。
         observed = [r["prompt_tokens"] or r["total_tokens"] for r in rows]
         missing = sum(r["status"] == "ok" and n is None for r, n in zip(rows, observed))

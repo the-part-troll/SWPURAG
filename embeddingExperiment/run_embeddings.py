@@ -77,8 +77,8 @@ def main():
             return 0
         providers = {MODELS[alias].provider for alias, _ in args.tasks}
         keys = load_keys(HERE / ".env", providers)
+        corpus.save()
         with lock_snapshot(corpus.folder), requests.Session() as session:
-            corpus.save()
             for i, (alias, dim) in enumerate(args.tasks, 1):
                 model = MODELS[alias]
                 print(f"[{i}/{len(args.tasks)}] {model.model_id}  {dim} 维", flush=True)

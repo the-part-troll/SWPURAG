@@ -1,34 +1,36 @@
 # 云端正文向量化实验
 
+[目录速查](contend.md) · [本轮快照](outputs/baseline/20261217-193310-full/) · [本轮检索结果](outputs/baseline/20261217-193310-full/evaluation/v1/20261217-213756/)
+
 本目录包含云端正文向量化、离线绘图和[31 题检索初评](evaluation/README.md)。正文取自 `data/corpus.sqlite3` 中各文档**当前版本**的 `chunks.text`。向量化程序只读原库，不依赖以前本地模型生成的向量。下列图表只统计正文建库过程，不包含问题编码、检索或重排。
 
 ## 全库向量化结果
 
-2026 年 12 月 17 日的 `baseline/full-7be65032da0eb21b` 快照共完成 **7 个模型、15 组配置**。每组均保留 77,503 个正文块的行映射。合计记录 64,958,073 个 token，按各组启动时保存的参考价估算约 **12.48 元**，实际扣费以平台账单为准。
+2026 年 12 月 17 日的 `baseline/20261217-193310-full` 快照现保留 **6 个模型、14 组配置**。每组均保留 77,503 个正文块的行映射。合计记录 60,951,388 个 token，按各组启动时保存的参考价估算约 **12.20 元**。这里的统计只覆盖保留的配置，历史实际扣费以平台账单为准。
 
-[下载 15 组绘图数据](figures/baseline/full-7be65032da0eb21b/metrics.csv) · [查看离线绘图程序](plot_embeddings.py) · [查看检索初评](evaluation/README.md)
+[下载 14 组绘图数据](figures/baseline/20261217-193310-full/metrics.csv) · [查看离线绘图程序](plot_embeddings.py) · [查看检索初评](evaluation/README.md)
 
-### 15 组配置的用时、费用和存储
+### 14 组配置的用时、费用和存储
 
-本轮同一模型的各个维度使用了相同数量的 token，估算费用也相同。以 Qwen3-Embedding-4B 为例，四组每组约 0.60 元。选择 768 维时矩阵约 227.1 MiB，改为 1024 维约 302.7 MiB，增加了三分之一。矩阵数值区按 `行数 × 维度 × 4 字节` 计算，15 组合计约 **5.40 GiB**。
+本轮同一模型的各个维度使用了相同数量的 token，估算费用也相同。以 Qwen3-Embedding-4B 为例，四组每组约 0.60 元。选择 768 维时矩阵约 227.1 MiB，改为 1024 维约 302.7 MiB，增加了三分之一。矩阵数值区按 `行数 × 维度 × 4 字节` 计算，14 组合计约 **5.10 GiB**。
 
-![15 组向量的任务用时、估算费用和矩阵大小](figures/baseline/full-7be65032da0eb21b/01_resources.png)
+![14 组向量的任务用时、估算费用和矩阵大小](figures/baseline/20261217-193310-full/01_resources.png)
 
 ### 统一到 1024 维比较处理量
 
-7 个模型都支持 1024 维。每个模型只取这一组，避免多测几个维度就多算几遍用量。77,503 行正文中有 55,117 种不同文本，精确去重省去了 22,386 行重复输入，占原始行数的 28.88%。长文本还会被切成多段，最终编码的片段数因模型而异。
+6 个模型都支持 1024 维。每个模型只取这一组，避免多测几个维度就多算几遍用量。77,503 行正文中有 55,117 种不同文本，精确去重省去了 22,386 行重复输入，占原始行数的 28.88%。长文本还会被切成多段，最终编码的片段数因模型而异。
 
-![7 个模型在 1024 维下的分段、请求、用量与费用](figures/baseline/full-7be65032da0eb21b/02_inputs.png)
+![6 个模型在 1024 维下的分段、请求、用量与费用](figures/baseline/20261217-193310-full/02_inputs.png)
 
-本轮 BGE 中文版有 3,714 行需要分段，约占原始行数的 4.79%。两个 M3 版本各有 4 行，智谱有 24 行，Qwen 各组均为 0。分段行数受程序的预切分阈值影响。不同服务的分词和计量方式也会影响 token 数，比较清洗方案时宜固定模型、维度和分段策略。
+本轮 BGE 中文版有 3,714 行需要分段，约占原始行数的 4.79%。bge-m3 有 4 行，智谱有 24 行，Qwen 各组均为 0。分段行数受程序的预切分阈值影响。不同服务的分词和计量方式也会影响 token 数，比较清洗方案时宜固定模型、维度和分段策略。
 
 ### 并行与断点续跑
 
-从首组启动到最后一组完成，共经过 **1 小时 48 分 38 秒**，最多同时运行 14 组。各组任务用时相加为 8 小时 37 分 50 秒，其中并行时段重复计入。用时包含网络、批量请求和写盘开销，且各组的并行条件不同，不能据此判断模型本身的推理速度。
+从首组启动到最后一组完成，共经过 **1 小时 48 分 38 秒**，最多同时运行 13 组。各组任务用时相加为 8 小时 08 分 09 秒，其中并行时段重复计入。用时包含网络、批量请求和写盘开销，且各组的并行条件不同，不能据此判断模型本身的推理速度。
 
-![并行任务数和每组向量的实际运行区间](figures/baseline/full-7be65032da0eb21b/03_timeline.png)
+![并行任务数和每组向量的实际运行区间](figures/baseline/20261217-193310-full/03_timeline.png)
 
-上方曲线表示同时运行的任务组数，下方虚线表示等待续跑的时间。图中以 `metadata.json` 的启动和完成时间为边界，暂停前的终点近似取该段 `requests.csv` 的最后一条记录。全程共发起 29,176 次请求，其中 29,172 次成功。图二只统计成功请求。
+上方曲线表示同时运行的任务组数，下方虚线表示等待续跑的时间。图中以 `metadata.json` 的启动和完成时间为边界，暂停前的终点近似取该段 `requests.csv` 的最后一条记录。全程共发起 27,433 次请求，其中 27,430 次成功。图二只统计成功请求。
 
 ## 离线重绘
 
@@ -37,10 +39,10 @@
 也可在项目根目录执行以下命令。
 
 ```powershell
-python embeddingExperiment/plot_embeddings.py --snapshot "outputs/baseline/full-7be65032da0eb21b"
+python embeddingExperiment/plot_embeddings.py --snapshot "outputs/baseline/20261217-193310-full"
 ```
 
-`--snapshot` 可填绝对路径或相对于 `embeddingExperiment` 的路径。换一轮语料时，选择该轮已完成的快照目录。程序按 `figures/<实验名称>/<快照名称>/` 分开保存，每次重绘只更新相应目录中的图表和指标表。第二张图自动选择覆盖模型最多的维度，并列时优先 1024 维。
+默认读取 `baseline` 下最新的全库快照。`--snapshot` 可填绝对路径或相对于 `embeddingExperiment` 的路径。换一轮语料时，选择该轮已完成的快照目录。程序按 `figures/<实验名称>/<快照名称>/` 分开保存，每次重绘只更新相应目录中的图表和指标表。第二张图自动选择覆盖模型最多的维度，并列时优先 1024 维。
 
 `metrics.csv` 每行对应一个模型与维度组合。`minutes` 是累计运行分钟数，`mib` 是矩阵数值区的 MiB，`split_ratio` 为分段行数除以原始行数，取值为 0 到 1。表中保留了原始精度和计费字段，方便复算。
 
@@ -54,62 +56,25 @@ python embeddingExperiment/plot_embeddings.py --snapshot "outputs/baseline/full-
 | --- | --- |
 | 核对全库规模、维度、预计请求次数和磁盘空间 | 留空 |
 | 先取前 32 行，实测两家服务的全部组合 | `--run --limit 32` |
-| 正式生成当前库的 15 组向量，或中断后继续 | `--run` |
+| 正式生成当前库的 14 组向量，或中断后继续 | `--run` |
 | 只跑 Qwen 8B 的两个维度 | `--run --model qwen8b --dim 768 1536` |
 | 只跑所有模型共同支持的 1024 维 | `--run --dim 1024` |
 | 为新清洗版本单独建立实验 | `--run --name clean_v2 --db "P:\SWPURAG\data\corpus_v2.sqlite3"` |
 
 最后一行的数据库路径仅作示例。若仍使用默认库，省略 `--db` 即可。`--limit` 按 `chunk_id` 升序取前 N 行，适合检查接口和文件格式。样本与全库各自计费，样本结果不并入全库。
 
-当前库有 77,503 行，包含 55,117 种不同正文。默认每批最多 32 条，预览得到全库约 29,172 次请求，前 32 行约 20 次请求。实际次数随限流、重试和额外切分变化。全库矩阵合计约 **5.40 GiB**，还需留出共享快照和正在执行的组合所用的临时空间。建议先查看小样本的 `summary.csv` 和平台账单，再跑全库。
+当前库有 77,503 行，包含 55,117 种不同正文。默认每批最多 32 条，预览得到全库约 27,430 次请求，前 32 行约 19 次请求。实际次数随限流、重试和额外切分变化。全库矩阵合计约 **5.10 GiB**，还需留出共享快照和正在执行的组合所用的临时空间。建议先查看小样本的 `summary.csv` 和平台账单，再跑全库。
 
-## 为什么按实验、语料、模型、维度分层
+## 如何查找和复用实验
 
-首先要能分清「哪一批正文」和「哪一种模型」。例如，保留相同的模型和维度，只更换清洗方式时，可以直接比较 `baseline` 与 `clean_v2`。在一份语料内比较模型时，所有组合都对应同一份行号和正文。
+[目录树与文件索引](contend.md)列出了当前快照和结果。判断一次实验能否复用时，程序会核验文件中的签名。
 
-```text
-embeddingExperiment/
-├── .env                         本地凭据，已忽略
-├── requirements.txt             云端程序依赖
-├── run_embeddings.py            预览、选择组合、启动和恢复
-├── plot_embeddings.py           从已保存的元数据离线绘图
-├── providers.py                 接口参数、模型维度、参考单价、返回值校验
-├── corpus.py                    只读查询、语料快照、切分和组批
-├── pipeline.py                  断点、矩阵合成、统计和导出
-├── evaluation/                  31 题检索初评程序及说明
-├── figures/                     正文建库图表与绘图数据，可随 README 分享
-│   └── baseline/full-7be65032da0eb21b/
-│       ├── 01_resources.png
-│       ├── 02_inputs.png
-│       ├── 03_timeline.png
-│       └── metrics.csv
-├── README.md
-└── outputs/                     实际执行后才生成，已忽略
-    ├── evaluation/              问句缓存和检索评测结果
-    ├── baseline/                默认实验名称
-    │   ├── sample32-44d73fd5267d5c3d/
-    │   └── full-7be65032da0eb21b/
-    │       ├── corpus.json      来源、行数、签名和创建时间
-    │       ├── rows.jsonl       只保存一份行号、正文、出处映射
-    │       ├── summary.csv      每个已启动组合一行
-    │       ├── totals.json      这个快照的累计耗时、用量和参考费用
-    │       ├── siliconflow/
-    │       │   ├── qwen8b/
-    │       │   │   ├── 768/
-    │       │   │   │   ├── vectors.npy
-    │       │   │   │   ├── metadata.json
-    │       │   │   │   ├── requests.csv
-    │       │   │   │   └── splits.jsonl
-    │       │   │   └── 1024/ ...
-    │       │   └── m3/1024/ ...
-    │       └── zhipu/embedding-3/2048/ ...
-    └── clean_v2/                未来的第二轮实验
-```
+- **实验名**由 `--name` 指定，默认 `baseline`。可用 `clean_v2` 存另一套清洗结果。改名会开启独立实验，即使原文相同，也可能再次计费。
+- **快照名**用本地创建时间和范围组成，如 `20261217-193310-full`。取前 32 行时后缀为 `-sample32`。同一实验中，程序用完整的 `rows_sha256` 和抽样上限寻找已有快照，可跨日期续跑。正文、行序、版本或出处字段改变时另建快照。
+- **服务商、模型名和维度**定位一组矩阵，例如 `siliconflow/Qwen3-Embedding-0.6B/1024/`。命令行仍可用 `--model qwen06b --dim 1024`。每个维度单独请求，已完成的组合会先校验再跳过。
+- **题集与评测时间**位于对应快照的 `evaluation/` 下。相同输入复用问句缓存。重新分块后，要先核对标注的 `chunk_id` 和引文能否对应新语料。
 
-- **实验名称**由 `--name` 指定。即使数据库相同，改名也会开始一次独立的付费实验。适合主动复测同一模型，或者记录不同实验条件。
-- **语料快照**由全量或样本标识和 `rows.jsonl` 的 SHA-256 前 16 位命名。正文、顺序、版本或出处字段改变会自动生成新目录，旧成果保留。程序还保存完整的 `rows_sha256` 和项目原有的 `corpus_sha256`。即使后续重建数据库，也能还原当时参与嵌入的正文和出处。这里保存的是检索语料快照，原网页和完整数据库仍由项目的采集流程管理。
-- **服务商、模型简称、维度**确定一次独立的向量化任务。普通版 M3 和 Pro 版分开存。每个维度都向服务商单独请求，保留实际调用开销，避免用本地裁剪替代目标维度的接口结果。
-- [检索初评程序](evaluation/run_evaluation.py)读取同一快照的 `rows.jsonl` 和各组合的 `vectors.npy`。若重新分块，旧标注中的 `chunk_id` 可能已经改变，需要重新核对问题与证据的对应关系。
+CSV 导出时会自动生成中文说明。建库阶段可查看[汇总表字段](outputs/baseline/20261217-193310-full/summary-help.md)、[各组共用的请求字段](outputs/baseline/20261217-193310-full/requests-help.md)和[绘图数据字段](figures/baseline/20261217-193310-full/metrics-help.md)。检索阶段的同名汇总表含义不同，见[评测说明](evaluation/README.md)。
 
 ## 支持的组合和计费依据
 
@@ -122,10 +87,9 @@ embeddingExperiment/
 | `qwen06b` | `Qwen/Qwen3-Embedding-0.6B` | 768、1024 | 30,000 | 0.07 |
 | `m3` | `BAAI/bge-m3` | 1024 | 7,600 | 0 |
 | `bge-zh` | `BAAI/bge-large-zh-v1.5` | 1024 | 480 | 0 |
-| `m3-pro` | `Pro/BAAI/bge-m3` | 1024 | 7,600 | 0.07 |
 | `embedding-3` | `embedding-3` | 1024、2048 | 2,800 | 0.50 |
 
-[硅基流动嵌入接口](https://docs.siliconflow.cn/docs/api/embeddings-post)仅对 Qwen3 系列开放维度参数。三种 BGE 均省略该参数，校验返回的 1024 维。参见 [M3](https://www.siliconflow.cn/models/BAAI%2Fbge-m3)、[M3 Pro](https://www.siliconflow.cn/models/Pro%2FBAAI%2Fbge-m3) 和 [BGE 中文模型卡](https://huggingface.co/BAAI/bge-large-zh-v1.5)。
+[硅基流动嵌入接口](https://docs.siliconflow.cn/docs/api/embeddings-post)仅对 Qwen3 系列开放维度参数。两种 BGE 均省略该参数，校验返回的 1024 维。参见 [M3](https://www.siliconflow.cn/models/BAAI%2Fbge-m3) 和 [BGE 中文模型卡](https://huggingface.co/BAAI/bge-large-zh-v1.5)。
 
 [智谱模型简介](https://docs.bigmodel.cn/cn/guide/models/embedding/embedding-3)给出了维度范围，[文本嵌入接口参数表](https://docs.bigmodel.cn/api-reference/模型-api/文本嵌入)明确列出 256、512、1024、2048。本实验取与目标清单的交集，即 1024、2048。若平台更新支持范围，可在 [providers.py](providers.py) 调整对应模型的 `dims`。
 

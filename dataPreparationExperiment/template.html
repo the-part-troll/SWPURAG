@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>西南石油大学问答语料质量诊断</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f44;--soft:#4d6776;--sea:#00695d;--line:#d7e3e7;--paper:#fff;--tint:#eff6f6}
+html{scroll-padding-top:24px}
+body{margin:0;background:#f4f7f8;color:var(--ink);font:16px/1.83 "Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1250px;display:grid;grid-template-columns:212px minmax(0,1fr);gap:28px;margin:0 auto;padding:30px}
+nav{position:sticky;top:38px;height:max-content;align-self:start;font-size:14px}
+nav strong{display:block;color:var(--sea);letter-spacing:.08em;font-size:15px}
+nav small{display:block;margin:4px 0 24px;color:var(--soft)}
+nav a{display:block;padding:9px 12px;text-decoration:none;color:#345264;border-left:3px solid transparent}
+nav a:hover,nav a[aria-current]{color:var(--sea);border-color:var(--sea);background:#e2efed}
+article{min-width:0;padding:36px 42px;background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--sea);box-shadow:0 4px 20px #142b4005}
+h1,h2,h3{line-height:1.45;letter-spacing:-.015em;margin:0 0 16px;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,35px)}
+h1+p{font-size:14px;color:var(--soft);margin:-5px 0 26px}
+h2{font-size:25px;border-top:2px solid var(--ink);margin-top:54px;padding-top:23px}
+h3{font-size:19px;margin-top:31px;color:var(--sea)}
+strong{font-weight:700}
+p,li{overflow-wrap:anywhere}
+p{margin:12px 0}
+ul,ol{padding-left:1.45em}
+li{margin:10px 0}
+li::marker{color:var(--sea);font-weight:bold}
+a{color:#006a73;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+.tablebox{overflow-x:auto;margin:17px 0}
+table{border-collapse:collapse;font-size:14px;line-height:1.66;width:100%;font-variant-numeric:tabular-nums}
+th,td{vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#213f54;color:white;white-space:nowrap;font-weight:500}
+tr:nth-of-type(even){background:#f4f8f9}
+tr:hover td{background:#e8f5f2}
+td:first-child{font-weight:600;min-width:5em}
+td[style*="right"]{white-space:nowrap}
+code{font: .92em/1.55 Consolas,monospace;color:#174a65;background:#edf3f5;border-radius:3px;padding:2px 4px}
+pre{overflow:auto;background:#edf3f5;padding:12px}
+img{display:block;max-width:100%;max-height:580px;margin:18px auto;outline:1px solid #ccd8dd}
+#cases:not(:empty),#chart:not(:empty){padding:22px;background:var(--tint);margin-top:30px;border-top:3px solid var(--sea)}
+#cases h2,#chart h3{padding:0;border:0;margin:0 0 10px;font-size:19px}
+#cases header,#chart header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
+label{font-size:14px}
+select{padding:7px;max-width:100%;font:inherit;border:1px solid #91b5b1;background:white;color:inherit;border-radius:3px}
+#view>div{margin-top:12px;border-left:4px solid #c5d5d8;background:white;padding:12px 15px}
+#view>div.focus{border-color:var(--sea)}
+#view span{color:#476379;font-size:13px;display:block}
+#view .focus span{font-weight:700;color:var(--sea)}
+#view pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:200px;padding:0;margin:5px 0 0;background:transparent;line-height:1.7;font-family:inherit;font-size:14px}
+#view p,#cases>p,#chart p{color:var(--soft);font-size:14px}
+#chart .bar{display:grid;grid-template-columns:95px 1fr 110px;gap:12px;align-items:center;font-size:14px;margin:7px 0;font-variant-numeric:tabular-nums}
+.bar i{background:#d8e6e6;height:12px}
+.bar b{display:block;height:100%;background:#087b70}
+.bar span:last-child{text-align:right}
+@media(max-width:950px){main{display:block;padding:12px}nav{position:static;margin:10px}nav small{margin:0 0 8px}nav a{display:inline-block;padding:3px 8px}article{padding:24px}}
+@media(max-width:560px){body{font-size:15px}main{padding:0}article{padding:19px 13px}h2{font-size:22px}#cases:not(:empty),#chart:not(:empty){padding:12px}#chart .bar{grid-template-columns:78px 1fr 96px;gap:6px;font-size:12px}th,td{padding:8px}td{min-width:5.6em}td[style*="right"]{min-width:3em}#cases label{max-width:100%}}
+@media print{body,main,article{padding:0;background:white;border:none;display:block;font-size:10pt}nav,#cases,#chart{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}.tablebox{overflow:visible}th,td{font-size:8pt;padding:4px}th{color:#111;white-space:normal}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<main><nav aria-label="章节">
+<strong>SWPURAG / 数据诊断</strong>
+<small>{{date}} · 首轮语料</small>
+<a href="#part0">核心发现</a>
+<a href="#cases">原始片段对照</a>
+<a href="#part1">01　全库与原件</a>
+<a href="#part2">02　网页结构</a>
+<a href="#part3">03　PDF 表格</a>
+<a href="#part4">04　分段与 Token</a>
+<a href="#part5">05　检索与标注</a>
+<a href="#part6">06　复查建议</a>
+</nav>
+<article>{{content}}</article></main>
+<script type="application/json" id="data">{{data}}</script>
+<script>
+"use strict";
+const {cases,bins,dist}=JSON.parse(document.getElementById("data").textContent);
+function el(tag,parent,str){const n=document.createElement(tag);if(str!==undefined)n.textContent=str;parent.append(n);return n}
+function chooser(div,title,items){
+  const head=el("header",div);
+  el(div.id==="cases"?"h2":"h3",head,title);
+  const select=el("select",el("label",head));
+  select.setAttribute("aria-label",title);
+  items.forEach(t=>el("option",select,t));
+  return select;
+}
+const frame=document.getElementById("cases");
+const picker=chooser(frame,"原始片段对照",cases.map(c=>c.title));
+el("p",frame,"按同一版本的文内序号回看前后各一块。保留原文换行，较长内容可以在框内滚动。相邻位置仅用于核对。");
+const view=el("div",frame);view.id="view";view.setAttribute("aria-live","polite");
+function show(){
+  const c=cases[picker.selectedIndex];view.replaceChildren();
+  const heading=el("p",view,c.doc+"　");
+  const link=el("a",heading,"查看本地原件");link.href=c.href;link.target="_blank";link.rel="noopener noreferrer";
+  c.rows.forEach((r,i)=>{
+    const pane=el("div",view);if(i===1)pane.className="focus";
+    el("span",pane,["上一块","选中块","下一块"][i]+(r?"　"+r.id+"　·　"+r.meta:"　已到文档边界"));
+    if(r)el("pre",pane,r.text)
+  })
+}
+picker.onchange=show;show();
+const chart=document.getElementById("chart");
+const filter=chooser(chart,"各长度区间占比",Object.keys(dist));
+const bars=el("div",chart);
+function draw(){
+  const d=dist[filter.value];bars.replaceChildren();
+  el("p",bars,"共 "+d.n.toLocaleString()+" 块。横条按百分比绘制，整条代表 100%。");
+  bins.forEach((t,i)=>{
+    const row=el("div",bars);row.className="bar";
+    el("span",row,t);const v=d.bins[i]/d.n*100;
+    el("b",el("i",row)).style.width=v+"%";
+    el("span",row,d.bins[i].toLocaleString()+" · "+v.toFixed(1)+"%");
+  })
+}
+filter.onchange=draw;draw();
+const links=[...document.querySelectorAll("nav a")];
+function active(){
+  const index=links.reduce((pos,a,i)=>document.querySelector(a.hash).getBoundingClientRect().top<100?i:pos,0);
+  links.forEach((a,i)=>a.toggleAttribute("aria-current",i===index));
+}
+window.addEventListener("scroll",active,{passive:true});active();
+</script>
+</body>
+</html>

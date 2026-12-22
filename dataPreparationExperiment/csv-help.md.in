@@ -1,0 +1,15 @@
+# 诊断表字段速查
+
+所有 CSV 用带 BOM 的 UTF-8，Windows Excel 可直接打开。ID 与源库一致。空白表示不适用或无法获得数据，同一块可以命中多个条件。
+
+| 文件 | 一行代表什么 | 重点字段 |
+| --- | --- | --- |
+| `documents.csv` | 一个当前文档 | 文档 ID 对应 documents.id，版本 ID 对应 versions.id。原件路径以项目 data 为起点。哈希比较文件内容与版本记录。文档内不同正文数按完整字符串去重。缺定位文件页指没有任何块以该页为 locator.page，页码按 PDF 文件从 1 开始。 |
+| `sources.csv` | 一个历史来源键 | 来源内不同正文数在该来源内去重，同文跨来源时各算一次。短块占比为不足 20 字符的行数除以来源内总行数。超过 1,200 字符单列。 |
+| `chunk_audit.csv` | 一个当前块 | 块 ID 对应 chunks.id。文内序号对应 ordinal。PDF 页、表、行来自 locator。字符数含空白。同文块数含自身，同文文档数统计当前版本数，组内最小块 ID 可关联同文表。三列 Token 为未分段时的本地估算。预切模型组来自历史分段记录，中文代表 bge-large-zh-v1.5。字符复查信号列可按关键词筛选。 |
+| `same_text.csv` | 一组至少重复两次的正文 | 按全文逐字相等分组，保留最多 10 个示例 ID。用组内最小 ID 关联逐块表可找出其余位置。 |
+| `embedding_jobs.csv` | 一个云端模型与维度 | 预切阈值按字符计。分段数只计算产生多段的原始块，按原始 ID 累加，可能重复使用相同片段。总请求包含失败尝试，超长错误仅计接口明确返回 too_large。Token 为该组原始记录的用量。 |
+
+字符筛查检查 `(cid:数字)`、U+FFFD、去掉制表与常见换行等例外后的 ASCII 控制符、基本多文种平面私用区 U+E000～U+F8FF、常见 HTML 标签和实体，以及仅由数字、符号或空白组成的文本。完整表达式见 `overview.py`。
+
+其他五张表分别附有 [HTML 复查说明](html_review-help.md)、[PDF 表格复查说明](pdf_tables-help.md)、[逐档排名说明](ranking_summary-help.md)、[逐正例说明](ranking_evidence-help.md) 和 [相邻距离说明](ranking_distance-help.md)。
