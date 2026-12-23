@@ -1,4 +1,4 @@
-# 第二版语料的第一、二阶段
+,# 第二版语料的第一、二阶段
 
 [本次结果](datasets/v2/quality_report.md) · [实验库](datasets/v2/corpus.sqlite3) · [程序入口](run_preparation.py) · [数据库定义](preparation/schema.sql)
 
@@ -16,7 +16,11 @@ python dataPreparationExperiment/run_preparation.py
 python dataPreparationExperiment/run_preparation.py --dataset v2 --inspect 40374 19518 45441
 ~~~
 
-上面的回查示例依次查看赵琴琴的研究领域、苟如意的研究方向以及廖静宇的一条论文记录。查看待复核案例时可使用 21892，对应原件中疑似五位年份的工作经历。
+上面的回查示例依次查看赵琴琴的研究领域、苟如意的研究方向以及廖静宇的一条论文记录。要对照人工修订前后的正文，可运行以下命令。
+
+~~~powershell
+python dataPreparationExperiment/run_preparation.py --dataset v2 --inspect 21892 37417 58325
+~~~
 
 首次正式运行生成 datasets/v2，重复运行新建 v2-年月日-时分秒 目录。回查其他轮次时将 --dataset 后的值换成对应目录名。只有完整写出 manifest.json，且 status 为 completed 的快照可用于后续实验。保留目录相对位置，报告中的本地原件链接才能正确打开。
 
@@ -61,12 +65,17 @@ WHERE r.chunk_id = ?;
 
 ## 复核入口
 
+本次 v2 的 29 条待复核记录中，21892、58325 的年份从 20014 改为 2014，37417 仅移除两个乱码字符，未补写论文题名。三条修订都同步到父块和检索文本。其余 26 条及其独立父块已删除，包括只有句号的 41252 和网址含控制符的 43190。保留记录的 ID 不变，页内顺序仍连续。
+
+程序先从原件验证每一行，再按[人工复核表](preparation/faculty_review.csv)处理独立的待复核块。原子块 ID 供查阅。程序用文档 ID 和规范化行号查表，再核对原件摘要、定位和原正文共同生成的指纹。原件、定位或文字发生变化时，旧决定不生效。未处理的异常仍进入 review.csv。通过 --inspect 回查修订条目时会显示原文和修订结果。
+
 | 文件 | 如何阅读 |
 | --- | --- |
 | [sources.jsonl](datasets/v2/sources.jsonl) | 每份原件一行。id 对应旧文档，version_id 仅供对照。manifest、entry_id 指向原采集记录。phase 表示本轮清洗范围，selector 是 HTML 的正文入口 |
 | [statistics.csv](datasets/v2/statistics.csv) | 每份已处理网页一行。首批样本标记为 1 表示参加预检。结构化表格数据行是规范化行的子集 |
 | [structure.csv](datasets/v2/structure.csv) | 栏目标题、空字段、重复页名等未独立索引行及原因。标题可成为检索前缀 |
-| [review.csv](datasets/v2/review.csv) | 按子块 ID 回查可疑年份、控制符、乱码和孤立字段。保留原文，不推测更正值 |
+| [review.csv](datasets/v2/review.csv) | 仍待人工审核的子块及原因。全部处理完毕时仅有表头 |
+| [faculty_review.csv](preparation/faculty_review.csv) | 逐条复核决定及匹配指纹。每轮实际生效的子块 ID 记录在 manifest.json 的 metrics.reviewed_chunks 中 |
 | [long_inputs.csv](datasets/v2/long_inputs.csv) | 可检索文本超过旧中文版 BGE 客户端 480 字符预切阈值或超过本轮子块软上限的明细 |
 | [manifest.json](datasets/v2/manifest.json) | 运行时间、解释器版本、原库与清单摘要、程序摘要、样例编号、长度分布、输出文件完整性信息 |
 

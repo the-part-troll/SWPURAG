@@ -1,5 +1,5 @@
 """在每个页面经核验的正文容器内按 DOM 顺序取文本。定位序号从 1 开始，在识别栏目之前分配。"""
-
+# HTML解析器
 from dataclasses import dataclass
 import re
 import unicodedata

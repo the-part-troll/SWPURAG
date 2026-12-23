@@ -5,6 +5,7 @@ import sqlite3
 from collections import Counter, defaultdict
 from contextlib import closing
 
+from .review import load_decisions
 from .source import DB, dump, require
 from .chunking import SOFT, PARENT
 
@@ -21,7 +22,10 @@ LABELS = (
 
 
 def new_stats():
-    return dict(sizes=defaultdict(list), structure=[], long=[], review=[], per_doc={}, kinds=Counter())
+    return dict(
+        sizes=defaultdict(list), structure=[], long=[], review=[], per_doc={}, kinds=Counter(),
+        allocated=Counter(), decisions=load_decisions(), applied=defaultdict(list),
+    )
 
 
 def baseline():
@@ -140,6 +144,7 @@ def summarize(db, docs, stats):
     ):
         h.update((dump(tuple(r)) + "\n").encode("utf-8"))
     totals = sum(stats["per_doc"].values(), Counter())
+    totals.setdefault("review", 0)  # Counter 相加会丢弃为零的字段。
     return dict(
         baseline=prior,
         ready=current,
@@ -151,6 +156,7 @@ def summarize(db, docs, stats):
         child_tokens=distribution(stats["sizes"]["child"], SOFT),
         parent_tokens=distribution(stats["sizes"]["parent"], PARENT),
         review_reasons=dict(Counter(r[-1] for r in stats["review"])),
+        reviewed_chunks=dict(stats["applied"]),
         beyond_480_chars=sum(c[3] > 480 for c in stats["long"]),
         retrieval_sha256=h.hexdigest(),
     )

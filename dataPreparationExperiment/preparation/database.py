@@ -1,9 +1,11 @@
 """三张实体表只存实验语料。原网页快照的解析入口、日志和待复核原因随本轮输出归档。"""
 
 from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 import sqlite3
 
+from .review import resolve
 from .source import dump, require
 from .chunking import SOFT, search_text, tokens
 
@@ -71,31 +73,46 @@ def save(db, doc, lines, removed, parents, stats):
     counts.update(
         lines=len(lines),
         grid=sum(b.grid for b in lines),
-        parents=len(parents),
         headings=sum(reason == "栏目标题" for reason in removed.values()),
         omitted=sum(reason != "栏目标题" for reason in removed.values()),
     )
     for no, reason in removed.items():
         stats["structure"].append((did, no, reason))
-    for order, p in enumerate(parents, 1):
+    for p in parents:
+        # 先预留原顺序中的 ID。删除孤立块只收紧页内 ordinal，后面的 ID 保持不变。
+        stats["allocated"]["parent"] += 1
+        pid = stats["allocated"]["parent"]
+        offset = stats["allocated"]["child"]
+        stats["allocated"]["child"] += len(p.children)
+        if len(p.children) == 1 and p.children[0].issue:
+            child = p.children[0]
+            action, corrected = resolve(stats["decisions"], doc, child.locator(), child.text)
+            if action:
+                stats["applied"][action].append(offset + 1)
+                if corrected is None:
+                    counts["omitted"] += 1
+                    stats["structure"].append((did, child.first, f"人工复核删除（{child.issue}）"))
+                    continue
+                # 父块正文由 children 生成，子块与上下文使用同一份修正值。
+                p = replace(p, children=[replace(child, text=corrected, issue="")])
+        counts["parents"] += 1
         loc = dict(block_start=p.children[0].first, block_end=p.children[-1].last)
         if p.heading:
             loc["heading"] = p.heading
-        row = db.execute(
-            "INSERT INTO parents(doc_id,ordinal,kind,prefix,body,locator) VALUES(?,?,?,?,?,?)",
-            (did, order, p.kind, p.prefix, p.body, dump(loc)),
+        db.execute(
+            "INSERT INTO parents(id,doc_id,ordinal,kind,prefix,body,locator) VALUES(?,?,?,?,?,?,?)",
+            (pid, did, counts["parents"], p.kind, p.prefix, p.body, dump(loc)),
         )
-        pid = row.lastrowid
         stats["sizes"]["parent"].append(tokens(search_text(p.prefix, p.body)))
         for j, c in enumerate(p.children, 1):
             text = search_text(p.prefix, c.text)
             length = tokens(text)
             status = "review" if c.issue else "ready"
-            cur = db.execute(
-                "INSERT INTO chunks(parent_id,ordinal,text,locator,status) VALUES(?,?,?,?,?)",
-                (pid, j, c.text, dump(c.locator()), status),
+            cid = offset + j
+            db.execute(
+                "INSERT INTO chunks(id,parent_id,ordinal,text,locator,status) VALUES(?,?,?,?,?,?)",
+                (cid, pid, j, c.text, dump(c.locator()), status),
             )
-            cid = cur.lastrowid
             counts[status] += 1
             stats["kinds"][p.kind, status] += 1
             if c.issue:

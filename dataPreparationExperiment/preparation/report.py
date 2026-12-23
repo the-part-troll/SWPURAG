@@ -105,7 +105,7 @@ def export(out, docs, stats, samples, metrics, cases, long_case):
 
 七种栏目名包括个人简介、代表性成果、研究领域、主要研究项目、研究团队、个人经历、教育背景及工作经历。短块仍可能包含有效的研究方向和课程名称。单列成果增加了块数，不能据此判断检索效果。
 
-规范化后共 {t['lines']:,} 行，其中 {t['headings']:,} 行作为标题识别，{t['omitted']:,} 行属于控件、空字段等其他未独立索引行。在 {m['body_tables']} 个页面中按列名或同一行的单元格还原了 {t['grid']} 条表格记录。逐行核对时，正文片段合并后必须与解析出的内容一致。该检查无法识别原始网页中以图片展示的文字。
+规范化后共 {t['lines']:,} 行，其中 {t['headings']:,} 行作为标题识别，{t['omitted']:,} 行因控件、空字段或人工复核等原因未独立索引。在 {m['body_tables']} 个页面中按列名或同一行的单元格还原了 {t['grid']} 条表格记录。程序先逐行核对正文与原件，再应用人工复核决定。该检查无法识别原始网页中以图片展示的文字。
 
 ## 2. 真实样例及定位
 
@@ -151,9 +151,20 @@ def export(out, docs, stats, samples, metrics, cases, long_case):
         f"有 {m['beyond_480_chars']:,} 条检索文本超过 480 字符。该数字对应旧 BGE 中文模型客户端预切阈值，"
         "不代表服务端超长。long_inputs.csv 同时收录超过上述子块 Token 软上限的记录。",
         "",
-        "待复核块仍保留原文，单独存放在不含正常子块的父块下。按原因统计如下。",
-        "",
     ]
+    if m["reviewed_chunks"]:
+        lines += ["本轮已应用[人工复核决定](../../preparation/faculty_review.csv)。原始网页保留不变。", ""]
+        for action, ids in m["reviewed_chunks"].items():
+            if action == "删除":
+                lines.append(f"- 删除 {len(ids)} 个子块及其独立父块，保留其他块的原 ID。")
+            else:
+                detail = "将 20014 改为 2014" if action == "修正年份" else "移除两个替换字符，未推测缺失内容"
+                lines.append(f"- 子块 {'、'.join(map(str, ids))} {detail}。已同步更新父块并开放检索。")
+        lines.append("")
+    if t["review"]:
+        lines += ["以下子块隔离在独立父块中，等待复核。", ""]
+    else:
+        lines.append("目前没有待复核子块。")
     for reason, n in m["review_reasons"].items():
         found = next(row for row in stats["review"] if row[-1] == reason)
         lines.append(f"- {reason}有 {n} 条。可回查[文档 {found[0]}]({raw(found[0])})的子块 {found[2]}。")

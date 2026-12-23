@@ -14,7 +14,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import tokenizers
-from preparation import database, quality, report, source
+from preparation import database, quality, report, review, source
 from preparation.chunking import SOFT, TARGET, PARENT, TOKEN_SHA
 from preparation.html.faculty import prepare
 from preparation.html.parser import extract
@@ -44,6 +44,7 @@ def parser_files():
     paths = [
         HERE / "run_preparation.py",
         folder / "schema.sql",
+        review.DECISIONS,
         *sorted(folder.rglob("*.py")),
         ROOT / "swpurag/html.py",
         ROOT / "swpurag/discover.py",
@@ -137,6 +138,7 @@ def inspect(folder, ids):
     index = root / "sources.jsonl"
     require(info["files"][index.name] == digest(index), "原件清单已变化")
     docs = {d["id"]: d for d in map(json.loads, index.read_text(encoding="utf-8").splitlines())}
+    decisions = review.load_decisions()
     uri = (root / "corpus.sqlite3").as_uri() + "?mode=ro"
     with closing(sqlite3.connect(uri, uri=True)) as db:
         db.row_factory = sqlite3.Row
@@ -154,14 +156,21 @@ def inspect(folder, ids):
             doc = docs[row["doc_id"]]
             lines = extract(doc, source.read_raw(doc))
             ref = json.loads(row["locator"])
-            require(
-                database.slice_text(lines, ref) == row["text"], "子块无法从归档原件重放，请核对程序版本"
-            )
+            original = database.slice_text(lines, ref)
+            if original != row["text"]:
+                action, corrected = review.resolve(decisions, doc, ref, original)
+                applied = info["metrics"].get("reviewed_chunks", {})
+                require(
+                    cid in applied.get(action, []) and corrected == row["text"] == row["body"],
+                    "子块与归档原件或人工复核记录不符，请核对程序版本",
+                )
             print(f"\n文档 {doc['id']}  父块 {row['pid']}  子块 {cid}  {row['status']}")
             print(doc["url"], source.DATA / doc["raw_path"], doc["selector"], sep="\n")
             print("子块定位", row["locator"], "父块定位", row["parent_ref"])
             print("\n检索输入\n" + (row["search_text"] or "该条未进入检索视图"))
-            print("\n原件回查通过\n" + row["text"])
+            print("\n原件回查通过\n" + original)
+            if original != row["text"]:
+                print(f"\n人工复核（{action}）\n" + row["text"])
             print("\n所属父块\n" + row["prefix"] + "\n" + row["body"])
 
 
