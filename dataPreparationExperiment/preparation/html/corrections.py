@@ -126,6 +126,7 @@ def recount(db, stats, boundary):
 def apply(db, docs, stats, boundary):
     data = supplements.catalog()
     by_id = {d["id"]: d for d in docs}
+    pending_reasons = {r[2]: r[-1] for r in stats["review"]}
     orders, cached, resolved, log = {}, {}, {}, []
     for rule in data["edits"]:
         did, action = rule["doc"], rule["action"]
@@ -136,6 +137,22 @@ def apply(db, docs, stats, boundary):
             orders[did] = [r[0] for r in db.execute("SELECT id FROM parents WHERE doc_id=? ORDER BY ordinal", (did,))]
         lines = cached[did]
         rows = targets(db, rule, lines)
+        if action == "delete":
+            # 仅删除已核准且独占父块的待审行。保留原编号空洞，避免后续子块错位。
+            supplements.original(doc, lines, rule)
+            row = rows[0]
+            cid, pid = row["id"], row["parent_id"]
+            require(len(rows) == row["siblings"] == 1 and cid in pending_reasons
+                    and row["status"] == "review", f"删除对象不再是独立待审行 {cid}")
+            db.execute("DELETE FROM chunks WHERE id=?", (cid,))
+            db.execute("DELETE FROM parents WHERE id=?", (pid,))
+            orders[did].remove(pid)
+            resolved[cid] = []
+            note = f"人工复核删除（{pending_reasons[cid]}）"
+            stats["per_doc"][did]["omitted"] += 1
+            stats["structure"].append((did, rule["line"], note))
+            log.append((did, str(cid), None, None, note, "原网页", f"规范化行 {rule['line']}"))
+            continue
         groups = supplements.materialize(doc, lines, rule, data["files"])
         results = write_groups(db, rule, rows, groups, orders[did])
         old_ids = [r["id"] for r in rows if r["status"] == "review"]
@@ -154,13 +171,13 @@ def apply(db, docs, stats, boundary):
         stop = db.execute("SELECT max(ordinal) FROM parents WHERE doc_id=?", (did,)).fetchone()[0]
         db.execute("UPDATE parents SET ordinal=ordinal+? WHERE doc_id=?", (stop, did))
         db.executemany("UPDATE parents SET ordinal=? WHERE id=?", enumerate(order, 1))
-    require(set(resolved) <= {r[2] for r in stats["review"]}, "修订范围越过待复核清单")
+    require(set(resolved) <= pending_reasons.keys(), "修订范围越过待复核清单")
     stats["review"] = [r for r in stats["review"] if r[2] not in resolved]
     stats["resolved"] = resolved
     stats["review_log"] = log
-    # 表内行号保留原始行，多个号码行可以指向同一条检索记录。
-    stats["rows"] = [(did, t, r, b, resolved[cid][0] if cid in resolved else cid)
-                     for did, t, r, b, cid in stats["rows"]]
+    # 已删除行仅保留结构审计，多个号码行仍可指向同一条记录。
+    stats["rows"] = [(did, t, r, b, target)
+                     for did, t, r, b, cid in stats["rows"] for target in resolved.get(cid, [cid])]
     pending = {r[2] for r in stats["review"]}
     issues = Counter((d, t) for d, t, r, b, cid in stats["rows"] if cid in pending)
     stats["tables"] = [(d, t, mode, physical, n, issues[d, t]) for d, t, mode, physical, n, _ in stats["tables"]]

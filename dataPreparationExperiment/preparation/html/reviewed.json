@@ -160,6 +160,34 @@
       "signature": "25f79a5a4e9e1fa9e9d9a75774de3c2763f5dc556237500a2b59ab1d82b96b42",
       "continuations": 1,
       "office": "水站"
+    },
+    {
+      "id": 70139,
+      "doc": 10,
+      "line": 4,
+      "action": "delete",
+      "signature": "f9502088d2fd0f69b386aec5791cc33cbed0b1017d9b874ed51430e461134b66"
+    },
+    {
+      "id": 71197,
+      "doc": 239,
+      "line": 49,
+      "action": "delete",
+      "signature": "813acb9c79825e2f4a9daceee960f876bac29584f897ca8878d5e3809a47101f"
+    },
+    {
+      "id": 72203,
+      "doc": 996,
+      "line": 112,
+      "action": "delete",
+      "signature": "198c4e65b2bacae78171e95563e3e38240b2b015638d1f933372f104b21cd0c1"
+    },
+    {
+      "id": 72596,
+      "doc": 1003,
+      "line": 123,
+      "action": "delete",
+      "signature": "51e70e992278807b6e19be34cb219047518d802d41478454648dc0195b66690c"
     }
   ]
 }

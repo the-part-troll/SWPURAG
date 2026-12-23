@@ -15,11 +15,11 @@ python dataPreparationExperiment/run_html.py --inspect 75020 73505 70684 70685 7
 python dataPreparationExperiment/run_html.py --dataset v2-html --inspect 75020 73505
 ~~~
 
-第一条只在内存中做全量核验。第二条正式生成。后四条依次查看普通案例、仍隔离的子块、本次修订和修订前的原记录。命令也可查阅本轮继承的教师记录，如 21892。回查输出可能含公开电话和邮箱，适合在本机查看。
+第一条只在内存中做全量核验。第二条正式生成。后四条依次查看普通案例、确认删除的编号、本次修订和修订前的原记录。命令也可查阅本轮继承的教师记录，如 21892。回查输出可能含公开电话和邮箱，适合在本机查看。
 
 ## 怎样核对人工补充内容
 
-已处理的 17 个待审编号与结果的对应关系保存在 [reviewed.csv](datasets/v2-html-reviewed/reviewed.csv) 和 manifest.json 的 `metrics.html.resolved`。一个编号拆成多块时，`--inspect` 先列出全部编号，再展示首个子块、所属父块和证据。要查看其他子块可直接传入相应编号。合并的旧编号只用于回查，在 SQLite 中请查合并后的编号。此次变更在原 HTML 编号分配完毕后执行，新子块从末尾追加，文档内阅读顺序以父块和子块的 ordinal 为准。
+全部 21 个待审编号与结果的对应关系保存在 [reviewed.csv](datasets/v2-html-reviewed/reviewed.csv) 和 manifest.json 的 `metrics.html.resolved`。确认删除的编号对应空列表，CSV 中的现父块和现子块编号留空。一个编号拆成多块时，`--inspect` 先列出全部编号，再展示首个子块、所属父块和证据。要查看其他子块可直接传入相应编号。合并的旧编号只用于回查，在 SQLite 中请查合并后的编号。此次变更在原 HTML 编号分配完毕后执行，新子块从末尾追加，文档内阅读顺序以父块和子块的 ordinal 为准。
 
 | 复核对象 | 处理与定位 |
 | --- | --- |
@@ -28,6 +28,7 @@ python dataPreparationExperiment/run_html.py --dataset v2-html --inspect 75020 7
 | 70684、70685、70688 | 三助按助管与助教、助研分开。勤工助学用文字稿，自主招聘和统筹招聘共用父块，各自保留全流程。定位到 Markdown 行号。 |
 | 70723 | 通知附件 1 每个项目独立成父块，分名额和标准、申请条件、评定程序和材料时间三个子块。前缀保留通知与项目名，定位到工作表单元格。 |
 | 73229 | 按转写的学位点表逐行生成子块，保留层次、专业、代码和备注。表中未单列的“项目管理”只保留在网页概述 73228 中。 |
+| 70139、71197、72203、72596 | 人工确认删除孤立图片标题、跨列勾选及两行仅有类别的课程记录，同时移除各自独占的父块。原件不变，规范化行和原因保留在 structure.csv。 |
 
 [本地补充材料](supplements/html/) 中两份 Excel、三助说明和勤工助学文字稿参与建库。Mermaid 与 MBA 截图仅留作对照。[复核清单](preparation/html/reviewed.json) 固定原件、规范化行及文字摘要和六份文件的摘要。[材料读取程序](preparation/html/supplements.py) 用标准库只读解析这两份指定表格，仅展开明确的纵向合并单元格，保留代码前导零。[修订程序](preparation/html/corrections.py) 在内存中核对原始子块及相邻行，遇到来源、内容或位置变动会停止，避免将旧决定套用到新版网页。
 

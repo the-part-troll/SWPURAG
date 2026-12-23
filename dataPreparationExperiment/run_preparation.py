@@ -145,6 +145,9 @@ def inspect(folder, ids):
         mapping = info["metrics"].get("html", {}).get("resolved", {})
         for requested in ids:
             matches = mapping.get(str(requested), [requested])
+            if not matches:
+                print(f"原待审子块 {requested} 已按人工复核决定删除，详见 {root / 'reviewed.csv'}")
+                continue
             cid = matches[0]
             if matches != [requested]:
                 print(f"\n原待审子块 {requested} 对应现有子块", "、".join(map(str, matches)))

@@ -6,7 +6,7 @@
 
 在 PyCharm 运行 [run_html.py](run_html.py) 即可复现。程序只读加载已复核的教师快照，清洗剩余 364 份 HTML，按[补充材料](supplements/html/)和复核记录修订后生成独立实验库。120 份 PDF 仍处于待处理状态。
 
-当前 `datasets/v2-html-reviewed` 已处理原来的 21 条待审记录中的 17 条，合计 75,352 条可检索，4 条仍隔离。复核前的本地快照保留在 [v2-html](datasets/v2-html/)。用原待审编号查找新结果可运行 `python dataPreparationExperiment/run_html.py --inspect 75020 70723`。
+当前 `datasets/v2-html-reviewed` 已完成全部 21 条复核，其中 17 条修订或合并，4 条确认删除。库中 75,352 个子块全部可检索，待审清单为空。复核前的本地快照保留在 [v2-html](datasets/v2-html/)。用原待审编号查找处理结果可运行 `python dataPreparationExperiment/run_html.py --inspect 75020 70723 70139`。
 
 ## 第二版语料的第一、二阶段
 

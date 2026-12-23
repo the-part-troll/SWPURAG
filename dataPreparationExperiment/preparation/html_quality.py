@@ -228,6 +228,7 @@ def report(out, docs, stats, metrics, cases, totals, only):
     n = m["outcomes"]
     pt, ct = m["parent_tokens"], m["child_tokens"]
     modes = m["table_modes"]
+    deleted = [record for record in stats["review_log"] if record[3] is None]
 
     def anchor(i):
         return f"[{i}](../../../data/{docs[i]['raw_path']})"
@@ -242,37 +243,26 @@ def report(out, docs, stats, metrics, cases, totals, only):
 
 加入已审核的教师主页后，[实验数据库](corpus.sqlite3) 包含 {metrics['total_parents']:,} 个父块和 {metrics['total_chunks']:,} 个子块。**{metrics['ready']:,} 个子块**可通过检索视图读取。原教师库 {metrics['faculty_ready']:,} 条检索记录的 ID、父块、所属文档和检索文本摘要与上轮一致。120 份 PDF 仍待处理。
 
-[仍待审核](review.csv) · [已处理记录与新旧编号](reviewed.csv) · [仅保留来源的页面](source_only.csv) · [逐页统计](statistics.csv) · [表格清单](tables.csv) · [表格行定位](table_rows.csv) · [样例索引](examples.csv) · [结构处理](structure.csv) · [长输入](long_inputs.csv) · [运行记录](manifest.json)
+[待审清单](review.csv) · [已处理记录与新旧编号](reviewed.csv) · [仅保留来源的页面](source_only.csv) · [逐页统计](statistics.csv) · [表格清单](tables.csv) · [表格行定位](table_rows.csv) · [样例索引](examples.csv) · [结构处理](structure.csv) · [长输入](long_inputs.csv) · [运行记录](manifest.json)
 
-## 1. 建议先核对的内容
+## 1. 人工复核结果
 
-原有 {len(m['resolved'])+t['review']} 个待复核子块中，已处理 {len(m['resolved'])} 个。下表是余下的 {t['review']} 个。每条都保留在独立父块内，不参与初检或上下文扩展。文档编号链接指向本地原件。
+原有 {len(m['resolved'])+t['review']} 个待复核子块，已修订或合并 {len(m['resolved'])-len(deleted)} 个，确认删除 {len(deleted)} 个，剩余待审 **{t['review']} 个**。文档编号链接指向本地原件。
 
-| 复核原因 | 数量 | 子块 ID | 原件 |
-| --- | ---: | --- | --- |"""]
-    for reason, count in m["review_reasons"].items():
-        group = [row for row in stats["review"] if row[-1] == reason]
-        links = "、".join(anchor(i) for i in dict.fromkeys(row[0] for row in group))
-        ids = "、".join(str(row[2]) for row in group)
-        lines.append(f"| {reason} | {count} | {ids} | {links} |")
+### 已确认删除
+
+以下子块此前均处于隔离状态。已同时删除各自独占的父块，保留原网页和删除记录，其他子块编号不变。
+
+| 原子块 ID | 原件 | 位置 | 处理依据 |
+| ---: | --- | --- | --- |"""]
+    for did, cid, _, _, note, _, where in deleted:
+        lines.append(f"| {cid} | {anchor(did)} | {where} | {note} |")
+    if stats["review"]:
+        lines += ["", "### 仍待复核", "", "| 子块 ID | 原件 | 原因 | 正文或说明 |", "| ---: | --- | --- | --- |"]
+        for did, _, cid, _, _, reason in stats["review"]:
+            preview = stats["previews"][cid].replace("|", "｜").replace("\n", " ")
+            lines.append(f"| {cid} | {anchor(did)} | {reason} | {preview} |")
     lines += [
-        "",
-        "### 逐条对照",
-        "",
-        "为方便核对编号，下面按子块 ID 展示待审正文。联系方式仅在本地实验库及原件中可查。",
-        "",
-        "| 子块 ID | 原件 | 规范化行 | 正文或说明 |",
-        "| ---: | --- | ---: | --- |",
-    ]
-    for did, _, cid, first, last, _ in stats["review"]:
-        location = str(first) if first == last else f"{first}～{last}"
-        preview = stats["previews"][cid].replace("|", "｜").replace("\n", " ")
-        lines.append(f"| {cid} | {anchor(did)} | {location} | {preview} |")
-    lines += [
-        "",
-        f"- **培养方案。** {anchor(239)} 的“中国现当代文学作品选读”一行有一个勾跨过多个指标列。"
-        f"{anchor(996)} 和 {anchor(1003)} 的个别课程行只写了类别。请核对是否能从原件判断具体含义。",
-        f"- **图文。** {anchor(10)} 的“馆舍位置”后面是图片，尚无可以核对的文字说明。",
         "",
         "### 已核对的日期、流程和表格",
         "",
@@ -390,7 +380,7 @@ def report(out, docs, stats, metrics, cases, totals, only):
         "| 含共享前缀 | 中位 Token | P95 | 最大值 | 超过软上限 |",
         "| --- | ---: | ---: | ---: | ---: |",
         f"| 可检索子块 | {ct['p50']} | {ct['p95']} | {ct['maximum']} | {ct['over']}（上限 {SOFT}） |",
-        f"| 父块，含待复核 | {pt['p50']} | {pt['p95']} | {pt['maximum']} | {pt['over']}（上限 {PARENT}） |",
+        f"| 全部父块 | {pt['p50']} | {pt['p95']} | {pt['maximum']} | {pt['over']}（上限 {PARENT}） |",
         "",
         f"用本地 Qwen3-Embedding-0.6B 分词器计数，禁用截断与补齐。{m['beyond_480_chars']} 条超过旧客户端的 480 字符预切线，"
         "详见 [long_inputs.csv](long_inputs.csv)。不同分词器产生的长度可能不同。",
@@ -400,17 +390,17 @@ def report(out, docs, stats, metrics, cases, totals, only):
         "正文按规范化行号、长段偏移逐段回放。任何未经分类的漏行、重复或错序都会令运行停止。",
         "",
         f"解析到 {m['tables']} 张表，含 {modes.get('单级表头', 0)} 张单级表头、{modes.get('两级表头', 0)} 张两级表头和 "
-        f"{modes.get('通讯录', 0)} 张通讯录表等。共生成 {t['grid']:,} 行结构化数据。"
+        f"{modes.get('通讯录', 0)} 张通讯录表等。共识别 {t['grid']:,} 行结构化数据，含复核后删除的行。"
         "一般表格仅继承 HTML 明确声明的跨行单元格。通讯录按本次复核表合并指定续行。版式表继续读内部段落，无表头表保留原值顺序。"
         "表内行号与规范化行号分别见 [table_rows.csv](table_rows.csv)。",
         "",
         "## 5. 如何复查与理解局限",
         "",
-        "在项目根目录执行下列命令可查看子块、所属父块、原件和定位。三条命令依次查看普通案例、待核项及本次修订。",
+        "在项目根目录执行下列命令可查看普通案例、删除记录及本次修订。",
         "",
         "~~~powershell",
         f"python dataPreparationExperiment/run_html.py --dataset {out.name} --inspect {cases[0][3]} {cases[2][3]} {cases[11][3]}",
-        f"python dataPreparationExperiment/run_html.py --dataset {out.name} --inspect " + " ".join(str(row[2]) for row in stats['review']),
+        f"python dataPreparationExperiment/run_html.py --dataset {out.name} --inspect " + " ".join(row[1] for row in deleted),
         f"python dataPreparationExperiment/run_html.py --dataset {out.name} --inspect 75020 73505 70684 70685 70688 70723 73229",
         "~~~",
         "",
