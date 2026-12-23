@@ -1,10 +1,18 @@
 # 数据准备实验
 
+## 第三阶段 · 其余 HTML
+
+[质量报告](datasets/v2-html-reviewed/quality_report.md) · [复核结果及编号对照](datasets/v2-html-reviewed/reviewed.csv) · [待复核子块](datasets/v2-html-reviewed/review.csv) · [仅有来源的页面](datasets/v2-html-reviewed/source_only.csv) · [合并后的实验库](datasets/v2-html-reviewed/corpus.sqlite3) · [运行及字段说明](HTML_PREPARATION.md)
+
+在 PyCharm 运行 [run_html.py](run_html.py) 即可复现。程序只读加载已复核的教师快照，清洗剩余 364 份 HTML，按[补充材料](supplements/html/)和复核记录修订后生成独立实验库。120 份 PDF 仍处于待处理状态。
+
+当前 `datasets/v2-html-reviewed` 已处理原来的 21 条待审记录中的 17 条，合计 75,352 条可检索，4 条仍隔离。复核前的本地快照保留在 [v2-html](datasets/v2-html/)。用原待审编号查找新结果可运行 `python dataPreparationExperiment/run_html.py --inspect 75020 70723`。
+
 ## 第二版语料的第一、二阶段
 
 [程序说明与表结构](PREPARATION.md) · [运行入口](run_preparation.py) · [教师主页复核报告](datasets/v2/quality_report.md) · [新实验库](datasets/v2/corpus.sqlite3)
 
-第二版登记当前 2,685 份原件，仅对 2,201 份教师主页从原始 HTML 重新解析并生成父子块。后续类型仍为待处理。首轮诊断与第二版建库分为两个入口，相互独立。
+前两阶段登记当前 2,685 份原件，完成 2,201 份教师主页的清洗、分块及人工复核。datasets/v2 固定保留这一阶段的结果，第三阶段将它作为只读输入。
 
 ## 首轮语料质量诊断
 

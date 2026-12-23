@@ -1,0 +1,165 @@
+{
+  "files": {
+    "awards": {
+      "file": "附件1 评选项目、资助标准、资助名额、申请条件、评定程序.xlsx",
+      "sha256": "97dad8c57acd8684dfa8a0696561caef0f0860b0f718bff2d127474ea6678477"
+    },
+    "degrees": {
+      "file": "学位点构成.xlsx",
+      "sha256": "f984e1ea4b3a3b9136b20889858cf2f56ad122e3ed10c2ffb50ee0441e5cd378"
+    },
+    "jobs": {
+      "file": "勤工助学岗位申请流程.md",
+      "sha256": "115cae98689ff1cc52867486eb94ec0d2d0b7172740b84471da619f552db366b"
+    },
+    "assistants": {
+      "file": "助管-助教-助研申请流程.md",
+      "sha256": "8903dcebf6dac1ea404afa5f516cb07eba6fb15d7fdc8840b60c4dee7d1bb63b"
+    },
+    "mermaid": {
+      "file": "勤工助学岗位申请流程-mermaid.md",
+      "sha256": "7ec3a22105859f4cfb4b3ab7b93991927ea2cfb1496011e7fdb311736c99da62"
+    },
+    "mba": {
+      "file": "MBA中心招生办公室-原网页截图.png",
+      "sha256": "247278bdc9d1a46164159bb5e3523d9053376191e63a20a04bcef59a59fe1178"
+    }
+  },
+  "edits": [
+    {
+      "id": 70684,
+      "doc": 41,
+      "line": 3,
+      "action": "assistants",
+      "signature": "f3d62c71fed043a2237268c0dded8f256cc0c0286cdebcae8c2645295bfe41a7",
+      "md_line": 1
+    },
+    {
+      "id": 70685,
+      "doc": 41,
+      "line": 4,
+      "action": "assistants",
+      "signature": "4b4f2939eb113e446ccb6cc7efdbd11add2b3831e2828360eea7280c6a228d93",
+      "md_line": 2
+    },
+    {
+      "id": 70688,
+      "doc": 42,
+      "line": 3,
+      "action": "jobs",
+      "signature": "ea7c47918cabb68e8cbaa14e62f334860c638413989e42f9a201d0f54217c464"
+    },
+    {
+      "id": 70723,
+      "doc": 48,
+      "line": 10,
+      "action": "awards",
+      "signature": "45381d34a910cf30e25bd95019d7d1d8492f47d42f5d3e6f4c89a9280e1efacd"
+    },
+    {
+      "id": 73229,
+      "doc": 1395,
+      "line": 2,
+      "action": "degrees",
+      "signature": "b1902244d6c45514d14558aa6ea10d756a8885ddefb7cae3f6359d74c714c61d"
+    },
+    {
+      "id": 73505,
+      "doc": 1804,
+      "line": 6,
+      "action": "year",
+      "signature": "6cbf3097f2dc8d51929ab4f6cecca50f1cbf7341217ba1970d220d0c930f17d5"
+    },
+    {
+      "id": 74662,
+      "doc": 2651,
+      "line": 4,
+      "action": "phone",
+      "signature": "05610248753be74b7d48fd956d9fa9cc556580f792e51615a07b33f7d35ea796",
+      "continuations": 1,
+      "office": "专项评估办公室"
+    },
+    {
+      "id": 74665,
+      "doc": 2651,
+      "line": 7,
+      "action": "phone",
+      "signature": "20471cd2faf322ade16639da79d0fb2e03919a1f1f1a804c8de84f65bea39e40",
+      "continuations": 1,
+      "office": "教学评估与督导专家委员会办公室"
+    },
+    {
+      "id": 74671,
+      "doc": 2652,
+      "line": 5,
+      "action": "phone",
+      "signature": "b22ac964a6acdb5fa39ea0c181838ce034ef068dc0d07be2d194144c50bd9815",
+      "continuations": 1,
+      "office": "就业指导中心主任"
+    },
+    {
+      "id": 74681,
+      "doc": 2653,
+      "line": 4,
+      "action": "phone",
+      "signature": "40e06c5a5fe31ba207d847cb066f12ba3be8318d81eb4fab6737ea3514d98bad",
+      "continuations": 1,
+      "office": "项目培育科办公室"
+    },
+    {
+      "id": 74974,
+      "doc": 2668,
+      "line": 8,
+      "action": "phone",
+      "signature": "520c5836a9ea122f118d6592f214a00b39ec2a386831b1c8dc3d83fcd47af205",
+      "continuations": 1,
+      "office": "学院办公室(含继续教育中心)"
+    },
+    {
+      "id": 74980,
+      "doc": 2668,
+      "line": 14,
+      "action": "phone",
+      "signature": "96399cec7670ab903af2858c5333d7e67b203fec48d6e7c33d1f03542ba44599",
+      "continuations": 1,
+      "office": "院团委、学生工作办公室"
+    },
+    {
+      "id": 75012,
+      "doc": 2670,
+      "line": 7,
+      "action": "phone",
+      "signature": "25598fad0a1d616e4783e16e516e7376d78e889fa650e4c939423f6e36ed4a45",
+      "continuations": 1,
+      "office": "院团委"
+    },
+    {
+      "id": 75018,
+      "doc": 2670,
+      "line": 13,
+      "action": "phone",
+      "signature": "c9f3bfe62882cdb51732949da4ed541d41333bba6d1b6bdf2f7e49c1f6bac4a1",
+      "continuations": 2,
+      "office": "MBA中心招生办公室",
+      "confirmed": true
+    },
+    {
+      "id": 75147,
+      "doc": 2679,
+      "line": 4,
+      "action": "phone",
+      "signature": "b34060e2b467a48825dc384629aaa04bcc864344c80dbb974ab2bf7d801bdc7a",
+      "continuations": 1,
+      "office": "校史馆管理办公室"
+    },
+    {
+      "id": 75313,
+      "doc": 2683,
+      "line": 99,
+      "action": "phone",
+      "signature": "25f79a5a4e9e1fa9e9d9a75774de3c2763f5dc556237500a2b59ab1d82b96b42",
+      "continuations": 1,
+      "office": "水站"
+    }
+  ]
+}

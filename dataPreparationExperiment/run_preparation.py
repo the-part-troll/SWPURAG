@@ -25,11 +25,11 @@ def now():
     return datetime.now().astimezone().isoformat(timespec="seconds")
 
 
-def new_folder():
+def new_folder(base="v2"):
     DATASETS.mkdir(exist_ok=True)
     suffix = datetime.now().strftime("%Y%m%d-%H%M%S")
     for i in range(1000):
-        name = "v2" if i == 0 else "v2-" + suffix + (f"-{i:02d}" if i > 1 else "")
+        name = base if i == 0 else base + "-" + suffix + (f"-{i:02d}" if i > 1 else "")
         path = DATASETS / name
         try:
             path.mkdir()
@@ -142,22 +142,46 @@ def inspect(folder, ids):
     uri = (root / "corpus.sqlite3").as_uri() + "?mode=ro"
     with closing(sqlite3.connect(uri, uri=True)) as db:
         db.row_factory = sqlite3.Row
-        for cid in ids:
+        mapping = info["metrics"].get("html", {}).get("resolved", {})
+        for requested in ids:
+            matches = mapping.get(str(requested), [requested])
+            cid = matches[0]
+            if matches != [requested]:
+                print(f"\n原待审子块 {requested} 对应现有子块", "、".join(map(str, matches)))
             row = db.execute(
                 """SELECT c.id,c.text,c.status,c.locator,p.id AS pid,p.doc_id,
-                              p.prefix,p.body,p.locator AS parent_ref,r.search_text
+                              p.prefix,p.body,p.locator AS parent_ref,
+                              (SELECT search_text FROM retrieval_chunks WHERE chunk_id=c.id) AS search_text
                               FROM chunks c JOIN parents p ON c.parent_id=p.id
-                              LEFT JOIN retrieval_chunks r ON c.id=r.chunk_id WHERE c.id=?""",
+                              WHERE c.id=?""",
                 (cid,),
             ).fetchone()
             if row is None:
                 print("未找到新子块", cid)
                 continue
             doc = docs[row["doc_id"]]
-            lines = extract(doc, source.read_raw(doc))
+            if doc["phase"] == "html":
+                from preparation.html import pages
+                lines = pages.extract(doc, source.read_raw(doc)).lines
+            else:
+                lines = extract(doc, source.read_raw(doc))
             ref = json.loads(row["locator"])
             original = database.slice_text(lines, ref)
-            if original != row["text"]:
+            evidence = None
+            if "review_id" in ref:
+                from preparation.html import corrections, supplements
+                data = supplements.catalog()
+                require(data["files"] == info["supplements"], "补充材料版本与快照不一致")
+                rule = next(r for r in data["edits"] if r["id"] == ref["review_id"])
+                groups = supplements.materialize(doc, lines, rule, data["files"])
+                require(ref["source"] == rule["action"] and original == "\n".join(
+                    supplements.original(doc, lines, rule)), "原件复核范围不符")
+                require(any((ref["position"], row["text"]) in g.parts and row["prefix"].endswith(g.title)
+                            and row["text"] in row["body"] for g in groups), "补充材料回查失败")
+                action = corrections.reason(rule)
+                if ref["source"] in doc.get("supplements", {}):
+                    evidence = supplements.FOLDER / doc["supplements"][ref["source"]]["file"]
+            elif original != row["text"]:
                 action, corrected = review.resolve(decisions, doc, ref, original)
                 applied = info["metrics"].get("reviewed_chunks", {})
                 require(
@@ -165,10 +189,17 @@ def inspect(folder, ids):
                     "子块与归档原件或人工复核记录不符，请核对程序版本",
                 )
             print(f"\n文档 {doc['id']}  父块 {row['pid']}  子块 {cid}  {row['status']}")
-            print(doc["url"], source.DATA / doc["raw_path"], doc["selector"], sep="\n")
+            print(doc["url"], source.DATA / doc["raw_path"], doc["selector"] or doc.get("regions"), sep="\n")
+            if doc["phase"] == "html":
+                line = lines[ref["block_start"] - 1]
+                print("正文区域", line.building or doc["selector"])
+                if line.table:
+                    print(f"本页第 {line.table} 张表，第 {line.row} 行")
             print("子块定位", row["locator"], "父块定位", row["parent_ref"])
             print("\n检索输入\n" + (row["search_text"] or "该条未进入检索视图"))
             print("\n原件回查通过\n" + original)
+            if evidence:
+                print("补充材料回查通过", evidence, ref["position"])
             if original != row["text"]:
                 print(f"\n人工复核（{action}）\n" + row["text"])
             print("\n所属父块\n" + row["prefix"] + "\n" + row["body"])

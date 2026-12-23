@@ -66,8 +66,9 @@ def validate(doc, lines, removed, parents):
         )
 
 
-def save(db, doc, lines, removed, parents, stats):
+def save(db, doc, lines, removed, parents, stats, *, source_only=False):
     validate(doc, lines, removed, parents)
+    require(not source_only or (not parents and len(removed) == len(lines)), "来源页仍有未处理的正文")
     did = doc["id"]
     counts = Counter()
     counts.update(
@@ -84,7 +85,7 @@ def save(db, doc, lines, removed, parents, stats):
         pid = stats["allocated"]["parent"]
         offset = stats["allocated"]["child"]
         stats["allocated"]["child"] += len(p.children)
-        if len(p.children) == 1 and p.children[0].issue:
+        if doc["phase"] == "faculty" and len(p.children) == 1 and p.children[0].issue:
             child = p.children[0]
             action, corrected = resolve(stats["decisions"], doc, child.locator(), child.text)
             if action:
@@ -121,12 +122,12 @@ def save(db, doc, lines, removed, parents, stats):
                 stats["sizes"]["child"].append(length)
                 if length > SOFT or len(text) > 480:
                     stats["long"].append((did, pid, cid, len(text), length))
-    require(counts["ready"] + counts["review"] > 0, "文档缺少子块")
+    require(source_only or counts["ready"] + counts["review"] > 0, "文档缺少子块")
     db.execute("UPDATE documents SET stage='processed' WHERE id=?", (did,))
     stats["per_doc"][did] = counts
 
 
-def verify_database(db, expected):
+def verify_database(db, expected, source_only=frozenset()):
     require(db.execute("PRAGMA integrity_check").fetchone()[0] == "ok", "数据库校验失败")
     require(not db.execute("PRAGMA foreign_key_check").fetchall(), "外键异常")
     for table, key in [("parents", "doc_id"), ("chunks", "parent_id")]:
@@ -138,7 +139,8 @@ def verify_database(db, expected):
         )
     processed = {r[0] for r in db.execute("SELECT id FROM documents WHERE stage='processed'")}
     require(
-        processed == expected == {r[0] for r in db.execute("SELECT DISTINCT doc_id FROM parents")},
+        processed == expected and source_only <= expected
+        and expected - source_only == {r[0] for r in db.execute("SELECT DISTINCT doc_id FROM parents")},
         "待处理页面误入实验或缺页",
     )
     require(
