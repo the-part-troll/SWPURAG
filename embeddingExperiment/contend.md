@@ -1,6 +1,6 @@
 # 云端实验目录速查
 
-[正文向量化与资源对比](README.md) · [31 题检索初评](evaluation/README.md) · [本轮全库快照](outputs/baseline/20261217-193310-full/) · [本轮检索结果](outputs/baseline/20261217-193310-full/evaluation/v1/20261217-213756/)
+[正文向量化与资源对比](README.md) · [第二版全库快照](outputs/v2-parent-child/20261226-130409-full/) · [第一版全库快照](outputs/baseline/20261217-193310-full/) · [第一版检索结果](outputs/baseline/20261217-193310-full/evaluation/v1/20261217-213756/)
 
 下面以当前的 6 个模型、14 组配置为例。相同结构的目录只展开一次。
 
@@ -11,6 +11,7 @@ embeddingExperiment/
 ├── requirements.txt                  云端实验与离线绘图依赖
 ├── .env                              本机密钥，不提交
 ├── run_embeddings.py                 正文向量化入口，默认仅预览
+├── verify_embeddings.py              复核行映射、矩阵、分段和请求用量
 ├── providers.py                      模型 ID、维度、单价与接口
 ├── corpus.py                         只读查询、去重、切分、行映射
 ├── pipeline.py                       断点续跑、矩阵合成与汇总
@@ -25,6 +26,16 @@ embeddingExperiment/
 │   ├── dataset.py                    读题、K 值和同分排序
 │   ├── run_evaluation.py             校验、问句编码、检索和计分
 │   └── plots.py                      绘制两张检索热力图
+├── outputs/v2-parent-child/20261226-130409-full/
+│   ├── corpus.json                   阶段 4.3 语料来源与摘要
+│   ├── rows.jsonl                    行号、检索文本、子块、父块及原件编号
+│   ├── siliconflow/                   同第一版的 12 组配置
+│   ├── zhipu/                         同第一版的 2 组配置
+│   ├── summary.csv                    本轮各组统计，附字段说明
+│   ├── totals.json                    本轮合计及完成组数
+│   └── run-*.json                     全量核验通过后生成的记录
+├── figures/v2-parent-child/20261226-130409-full/
+│   └── ...                            第二版的三张建库资源图及绘图数据
 ├── figures/baseline/20261217-193310-full/
 │   ├── 01_resources.png              建库用时、估算费用和矩阵大小
 │   ├── 02_inputs.png                 同维度下的分段、请求与用量

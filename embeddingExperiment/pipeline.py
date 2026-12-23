@@ -5,6 +5,7 @@ import hashlib
 import json
 import random
 import sqlite3
+import threading
 import time
 from contextlib import closing
 from pathlib import Path
@@ -14,6 +15,8 @@ import numpy as np
 from embeddingExperiment.corpus import Corpus, batches, cut_position, digest_file, fragments, now, write_json
 from embeddingExperiment.csv_help import write_help
 from embeddingExperiment.providers import ENDPOINTS, MODELS, normalize, request_once
+
+_help_lock = threading.Lock()
 
 
 def fingerprint(text: str) -> bytes:
@@ -35,7 +38,9 @@ def write_csv(path: Path, fields, rows, *, help_dir=None):
         writer.writeheader()
         writer.writerows(rows)
     temp.replace(path)
-    write_help(path, fields, help_dir)
+    # 并行组合共用一份 requests-help.md。
+    with _help_lock:
+        write_help(path, fields, help_dir)
 
 
 def summarize(folder: Path):
@@ -88,20 +93,29 @@ class Job:
             "provider": self.model.provider, "model": self.model.model_id, "dimensions": dim,
             "endpoint": ENDPOINTS[self.model.provider],
             "rows_sha256": corpus.sha, "corpus_sha256": corpus.signature,
-            "part_chars": self.model.part_chars, "input": "chunks.text",
+            "part_chars": self.model.part_chars, "input": corpus.info["input"],
             "normalization": "l2", "dtype": "float32", "split_policy": "char_weighted_l2_v1",
         }
         self.last_request_end = None
 
-    def run(self):
+    def check_completed(self):
+        """补跑可能由另一个进程完成。每次依据磁盘上的配置、完成标记和矩阵摘要判断。"""
+        if not self.meta_path.is_file():
+            return False
+        self.meta = json.loads(self.meta_path.read_text(encoding="utf-8"))
+        if any(self.meta.get(k) != v for k, v in self.identity.items()):
+            raise RuntimeError(f"{self.folder} 的配置不匹配，请用新 --name。")
+        if self.meta["status"] != "completed":
+            return False
+        if not self.result.is_file() or digest_file(self.result) != self.meta["vectors_sha256"]:
+            raise RuntimeError(f"{self.result} 缺失或校验失败，未自动重新计费。")
+        return True
+
+    def run(self, *, probe=False, stop=None, parallel=False):
+        self.stop = stop
         self.folder.mkdir(parents=True, exist_ok=True)
         if self.meta_path.exists():
-            self.meta = json.loads(self.meta_path.read_text(encoding="utf-8"))
-            if any(self.meta.get(k) != v for k, v in self.identity.items()):
-                raise RuntimeError(f"{self.folder} 的配置不匹配，请用新 --name。")
-            if self.meta["status"] == "completed":
-                if not self.result.is_file() or digest_file(self.result) != self.meta["vectors_sha256"]:
-                    raise RuntimeError(f"{self.result} 缺失或校验失败，未自动重新计费。")
+            if self.check_completed():
                 print("  已完成，校验通过，跳过。", flush=True)
                 return
             if not self.checkpoint.exists():
@@ -121,9 +135,17 @@ class Job:
             self.meta["runs"].append({
                 "started_at": now(), "batch_size": self.batch_size, "pause": self.pause,
                 "batch_chars": self.model.batch_chars, "cached_parts": len(self.known),
+                "probe": probe, "parallel_model_runs": parallel,
             })
             try:
                 self.report("running")
+                # 试跑也复用全库断点，确认接口与返回维度后可直接续跑。
+                if probe:
+                    if not self.known:
+                        self.encode_pending(first_only=True)
+                    self.report("incomplete")
+                    print(f"  {self.model.model_id} {self.dim} 维已有 {len(self.known)} 个有效片段。", flush=True)
+                    return
                 self.encode_pending()
                 self.assemble()
                 self.report("completed")
@@ -179,7 +201,7 @@ class Job:
         )
         write_json(self.meta_path, self.meta)
 
-    def encode_pending(self):
+    def encode_pending(self, *, first_only=False):
         unique = dict.fromkeys(
             part for text in self.corpus.groups
             for part in fragments(text, self.model.part_chars, self.cuts)
@@ -189,10 +211,13 @@ class Job:
         print(f"  计划 {len(unique):,} 种片段，已有 {len(self.known):,} 种。", flush=True)
         for i, batch in enumerate(batches(pending, self.batch_size, self.model.batch_chars), 1):
             self.submit(batch)
+            if first_only:
+                return
             if i % 100 == 0:
                 self.report("running")
             if i == 1 or i % 50 == 0:
-                print(f"  已保存 {len(self.known):,} 种片段，累计 {self.elapsed():.1f} 秒。", flush=True)
+                print(f"  {self.model.directory}/{self.dim} 已保存 {len(self.known):,} 种片段，"
+                      f"累计 {self.elapsed():.1f} 秒。", flush=True)
 
     def submit(self, texts):
         # 组批时已提前读入下一条。若上一批触发了拆分，重新检查这条是否已被覆盖。
@@ -204,6 +229,8 @@ class Job:
             if not texts:
                 return
         for attempt in range(6):
+            if self.stop is not None and self.stop.is_set():
+                raise RuntimeError("已按要求保留断点并停止。")
             if self.last_request_end is not None:
                 time.sleep(max(0.0, self.pause - (time.perf_counter() - self.last_request_end)))
             start = time.perf_counter()
@@ -226,6 +253,13 @@ class Job:
                 self.known.update(map(fingerprint, texts))
                 return
             if result.status == "too_large":
+                self.shrink(texts)
+                return
+            # 本轮 bge-m3 偶尔整批返回 20015。保留失败日志，仅把批次二分，原文不变。
+            # 只有同一配置确实成功过才尝试；单条仍被拒绝就停下，不能据此裁剪或跳过文本。
+            if (self.model.model_id == "BAAI/bge-m3" and self.known and len(texts) > 1
+                    and result.status == "error" and result.detail.startswith("HTTP 400 / 20015，")):
+                print(f"  bge-m3 该批 {len(texts)} 条收到 20015，按原文分两批重试。", flush=True)
                 self.shrink(texts)
                 return
             if result.status != "retry" or attempt == 5:

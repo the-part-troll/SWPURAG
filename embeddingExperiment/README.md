@@ -1,10 +1,60 @@
 # 云端正文向量化实验
 
-[目录速查](contend.md) · [本轮快照](outputs/baseline/20261217-193310-full/) · [本轮检索结果](outputs/baseline/20261217-193310-full/evaluation/v1/20261217-213756/)
+[目录速查](contend.md) · [父子分块版快照](outputs/v2-parent-child/20261226-130409-full/) · [第一版快照](outputs/baseline/20261217-193310-full/) · [第一版检索初评](evaluation/README.md)
 
-本目录包含云端正文向量化、离线绘图和[31 题检索初评](evaluation/README.md)。正文取自 `data/corpus.sqlite3` 中各文档**当前版本**的 `chunks.text`。向量化程序只读原库，不依赖以前本地模型生成的向量。下列图表只统计正文建库过程，不包含问题编码、检索或重排。
+## 第二版 · 父子分块语料
 
-## 全库向量化结果
+[语料清单](outputs/v2-parent-child/20261226-130409-full/corpus.json) · [建库汇总](outputs/v2-parent-child/20261226-130409-full/summary.csv) · [字段说明](outputs/v2-parent-child/20261226-130409-full/summary-help.md) · [请求字段](outputs/v2-parent-child/20261226-130409-full/requests-help.md)
+
+使用[阶段 4.3 完整库](../dataPreparationExperiment/datasets/v2-full/corpus.sqlite3)中 `retrieval_chunks.search_text` 的原值。每条输入由所属单位、文件名、栏目等检索前缀和子块正文组成。只给子块编码，父块正文留在 SQLite。与第一版沿用同一套 6 个模型、14 组配置和参考单价。
+
+这份快照有 **85,295 条子块、75,628 种不同检索文本**。完全相同的输入只计算一次，回填时保留全部编号。相同正文若所属专业或班型等前缀不同，则分别计算。分段和重新归一化沿用第一版规则。
+
+### 2026 年 12 月 26 日建库结果
+
+**14 组全部完成并通过[离线核验](outputs/v2-parent-child/20261226-130409-full/run-20261226-130411.json)**。每组 85,295 行，共写回 1,194,130 行向量，矩阵合计约 5.61 GiB。首组试跑至末组结束共 45 分 29 秒，包含连接重试和续跑间隔。各组合运行时间相互重叠，不能相加作为实际等待时间。
+
+| 服务商 | 完成组合 | 成功请求 | 已记录输入 Token | 按原参考单价估算 |
+|---|---:|---:|---:|---:|
+| 硅基流动 | 12 | 30,470 | 80,578,174 | 12.0251 元 |
+| 智谱 | 2 | 8,024 | 12,998,488 | 6.4992 元 |
+| 合计 | 14 | 38,494 | 93,576,662 | 18.5244 元 |
+
+实际支付以平台账单为准。合计按未舍入值计算。共记录 38,508 次尝试，其中 12 次初始代理连接失败，另有 2 次 bge-m3 批次返回 HTTP 400。两组初始连接及 bge-m3 的中断均从断点恢复，bge-m3 后续采用每批 16 条。所有成功请求都返回了用量。不同组合的并发状况和批大小有差异，图中的建库用时不能直接代表单次问句延迟。
+
+仅 `BAAI/bge-large-zh-v1.5` 的 1,097 行触发了程序的 480 字符预切分，占该组约 1.29%。这些行按分段长度加权合成并保留原编号。其余 13 组各自直接编码 75,628 种完整输入。这里统计的是本地分段行为，不能据此判定服务端是否截断输入。
+
+[各模型用量表](figures/v2-parent-child/20261226-130409-full/metrics.csv) · [1024 维处理量对照](figures/v2-parent-child/20261226-130409-full/02_inputs.png) · [并行及续跑时间线](figures/v2-parent-child/20261226-130409-full/03_timeline.png)
+
+![第二版 14 组建库用时、估算费用和矩阵大小](figures/v2-parent-child/20261226-130409-full/01_resources.png)
+
+### 快照与父子关系
+
+- `corpus.json` 保存完整库、上游清单、检索视图及行映射的 SHA-256。读库时先核验文件，再逐行复算检索视图摘要。全量快照中 `corpus_sha256` 等于上游 `metrics.retrieval_sha256`。
+- `rows.jsonl` 的 `row` 从 0 起，与每个 `vectors.npy` 的行号对应。`text` 是待编码的完整检索文本，`text_sha256` 按其 UTF-8 字节计算。`chunk_id` 回查子块，`parent_id` 回查上下文，`doc_id` 回查原件。`ordinal` 为父块内的次序，`kind` 为内容类型。URL、原件路径和定位字段另存本地。
+- 当前 31 题及其相关块标签对应第一版。旧题未经新语料标注不得直接复用。本轮只进行向量化和结果核验，不发起问句检索、重排或 LLM 调用。
+
+### 运行、续跑与离线核验
+
+在项目根目录使用 SWPU_RAG 解释器。第一条仅预览。第二条会调用接口，按组合保存第一批的断点。第三条正式执行，已保存的内容自动跳过。最后两条只读取本机已有材料。
+
+~~~powershell
+python embeddingExperiment/run_embeddings.py --v2
+python embeddingExperiment/run_embeddings.py --v2 --run --probe --workers 6
+python embeddingExperiment/run_embeddings.py --v2 --run --workers 14
+python embeddingExperiment/verify_embeddings.py --snapshot outputs/v2-parent-child/20261226-130409-full
+python embeddingExperiment/plot_embeddings.py --snapshot outputs/v2-parent-child/20261226-130409-full
+~~~
+
+`--workers` 控制并行的模型、维度组合数，同一组合按顺序组批。默认逐组执行。并行时每组单独使用连接、文件锁、日志和向量缓存。`--probe` 的成功用量计入同一套结果，试跑后各组暂记为 `incomplete`。它与 `--limit` 的独立抽样快照用途不同。
+
+普通中断后直接重复正式命令。如果只有某组已退出并标为 `incomplete`，其余组合还在执行，可以单独补跑，例如 `python embeddingExperiment/run_embeddings.py --v2 --run --resume-incomplete --model m3 --batch-size 16`。此模式只接收现有断点，不会接管运行中或已完成的组合。快照总表在主进程结束或最后一次补跑结束时更新。运行中看每组 `metadata.json`，每 100 批刷新一次，实际断点按成功请求逐批写入。
+
+[离线核验程序](verify_embeddings.py)重新比对 SQLite 与行映射，按批校验每个矩阵的摘要、形状、数据类型、有限值、L2 范数和重复输入的向量一致性，同时核对分段行、调用明细、Token 及费用。仅在全量 14 组全部通过后写出 `run-*.json`。复现其他快照时，需在后两条命令中替换目录名。
+
+## 第一版 · 采集库正文
+
+第一版取自 `data/corpus.sqlite3` 中各文档当前版本的 `chunks.text`。下列图表只统计第一版正文建库过程，不包含问题编码、检索或重排。
 
 2026 年 12 月 17 日的 `baseline/20261217-193310-full` 快照现保留 **6 个模型、14 组配置**。每组均保留 77,503 个正文块的行映射。合计记录 60,951,388 个 token，按各组启动时保存的参考价估算约 **12.20 元**。这里的统计只覆盖保留的配置，历史实际扣费以平台账单为准。
 
@@ -46,7 +96,7 @@ python embeddingExperiment/plot_embeddings.py --snapshot "outputs/baseline/20261
 
 `metrics.csv` 每行对应一个模型与维度组合。`minutes` 是累计运行分钟数，`mib` 是矩阵数值区的 MiB，`split_ratio` 为分段行数除以原始行数，取值为 0 到 1。表中保留了原始精度和计费字段，方便复算。
 
-## 在 PyCharm 启动正文向量化
+## 在 PyCharm 启动第一版正文向量化
 
 使用项目的 `SWPU_RAG` 解释器，运行 [run_embeddings.py](run_embeddings.py)。新环境建议使用 Python 3.12，在项目根目录执行 `python -m pip install -r embeddingExperiment/requirements.txt`。绘图和评测共用这份依赖清单，绘图需要系统安装微软雅黑、黑体或其他受支持的中文字体。
 
@@ -97,7 +147,7 @@ BGE 与智谱参考[硅基流动定价](https://www.siliconflow.cn/pricing)和[�
 
 ## 向量如何对应原文
 
-1. 正文之外的标题、URL、定位信息只保存在本机。按原字符串精确去重，不用相似度合并。相同正文和重复片段在同一组合中只需成功编码一次。写回时按各自的行号展开，保留每个原始 `chunk_id`。
+1. 第一版提交子块正文，第二版提交含前缀的检索文本。服务商只收到文本和模型参数，独立的来源与定位字段保存在本机。按原字符串精确去重，同组的重复输入只需成功编码一次，写回时按各自的行号展开，保留每个原始 `chunk_id`。
 2. 字符数用于预切分和控制批量，实际 token 数由平台返回。超长正文优先沿句末、段落切分。接口明确报告超长时，先拆小批次，单条仍超限时继续拆正文。每段向量单独 L2 归一化，再按各段字符数加权平均并重新归一化。`splits.jsonl` 记录分段行的 `row`、`chunk_id` 和各段长度。**这是长文本的近似表示**，不同模型切分的行数可能不同，分析召回差异时应同时查看 `split_rows`。
 3. 接口可能乱序返回。程序按 `index` 还原输入顺序，检查条数、索引、维度、非零范数和有限值。最终 `vectors.npy` 为二维 `float32` 矩阵，每行已做 L2 归一化。`rows.jsonl` 第一行的 `row` 是 0，正好对应 `vectors[0]`。`chunk_id` 不能直接作为数组下标。
 4. 只有 `metadata.json` 的 `status` 为 `completed` 才表示该组合可用。文件还记录签名、维度、预切分策略、运行参数、分段行数和矩阵校验值。以后将问题向量与文档向量比较时，需使用相同服务商、模型及维度，并对问题向量做相同归一化。

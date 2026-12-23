@@ -19,6 +19,11 @@ def digest_file(path):
 def corpus_signature(rows):
     digest = hashlib.sha256()
     for row in rows:
+        if "parent_id" in row.keys():
+            # 同阶段 4.3 的 retrieval_sha256，按 chunk_id 逐行验证父子关系及实际检索输入。
+            payload = [row[k] for k in ("chunk_id", "parent_id", "doc_id", "text")]
+            digest.update(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode() + b"\n")
+            continue
         payload = [row[key] for key in ("chunk_id", "raw_sha256", "ordinal", "text")]
         digest.update(json.dumps(payload, ensure_ascii=False).encode("utf-8") + b"\n")
     return digest.hexdigest()
@@ -39,6 +44,35 @@ def read_current_chunks(db_path, limit=None):
     with closing(sqlite3.connect(uri, uri=True)) as db:
         db.row_factory = sqlite3.Row
         return db.execute(query, (-1 if limit is None else limit,)).fetchall()
+
+
+def read_v2(db_path, limit=None):
+    """父子版只取 ready 视图。将带前缀的完整检索输入映射到通用编码字段 text。"""
+    db_path = db_path.resolve(strict=True)
+    manifest = db_path.with_name("manifest.json")
+    info = json.loads(manifest.read_text(encoding="utf-8"))
+    if info.get("status") != "completed" or info.get("scope") != "v2-full":
+        raise ValueError("需要阶段 4.3 已完成的 v2-full 快照。")
+    sha = digest_file(db_path)
+    if sha != info["files"].get(db_path.name):
+        raise ValueError("完整语料库与阶段 4.3 清单的文件摘要不一致。")
+    with closing(sqlite3.connect(db_path.as_uri() + "?mode=ro", uri=True)) as db:
+        db.row_factory = sqlite3.Row
+        rows = db.execute("""
+            SELECT r.chunk_id, r.parent_id, r.doc_id, c.ordinal, r.search_text AS text,
+                   c.locator, p.kind, d.url, d.title, d.unit, d.raw_sha256, d.raw_path
+            FROM retrieval_chunks r
+            JOIN chunks c ON c.id=r.chunk_id AND c.parent_id=r.parent_id
+            JOIN parents p ON p.id=r.parent_id AND p.doc_id=r.doc_id
+            JOIN documents d ON d.id=r.doc_id
+            ORDER BY r.chunk_id
+        """).fetchall()
+    expected = info["metrics"]
+    if len(rows) != expected["ready"] or corpus_signature(rows) != expected["retrieval_sha256"]:
+        raise ValueError("检索视图条数或摘要不符，停止提交。")
+    return rows[:limit], dict(input="retrieval_chunks.search_text", database_sha256=sha,
+                             source_manifest_sha256=digest_file(manifest),
+                             retrieval_sha256=expected["retrieval_sha256"])
 
 
 def now():
@@ -64,8 +98,11 @@ def lock_snapshot(folder: Path):
 
 
 class Corpus:
-    def __init__(self, db: Path, limit: int | None, experiment: Path):
-        self.rows = read_current_chunks(db, limit)
+    def __init__(self, db: Path, limit: int | None, experiment: Path, *, v2=False):
+        if v2:
+            self.rows, source = read_v2(db, limit)
+        else:
+            self.rows, source = read_current_chunks(db, limit), {"input": "chunks.text"}
         if not self.rows:
             raise ValueError("没有可向量化的当前正文块。")
         # 仅合并完全相同的字符串。不同来源的 chunk_id 在结果矩阵中仍各占一行。
@@ -83,6 +120,7 @@ class Corpus:
         self.experiment = experiment
         self.folder = corpus_folder(experiment, self.sha, limit)
         self.info = {
+            **source,
             "database": str(db.resolve()), "limit": limit, "rows": len(self.rows),
             "unique_texts": len(self.groups), "unique_chars": sum(map(len, self.groups)),
             "corpus_sha256": self.signature, "rows_sha256": self.sha,
@@ -92,6 +130,8 @@ class Corpus:
         record = dict(self.rows[i])
         record["locator"] = json.loads(record["locator"]) if record["locator"] else None
         record["row"] = i
+        if "parent_id" in record:
+            record["text_sha256"] = hashlib.sha256(record["text"].encode()).hexdigest()
         return (json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
 
     def save(self):
@@ -114,8 +154,12 @@ class Corpus:
         manifest = self.folder / "corpus.json"
         if not manifest.exists():
             write_json(manifest, {**self.info, "created_at": now()})
-        elif json.loads(manifest.read_text(encoding="utf-8"))["rows_sha256"] != self.sha:
-            raise RuntimeError(f"快照校验失败，请检查 {manifest}。")
+        else:
+            existing = json.loads(manifest.read_text(encoding="utf-8"))
+            if existing["rows_sha256"] != self.sha or any(
+                existing.get(k) != self.info.get(k) for k in ("corpus_sha256", "retrieval_sha256", "database_sha256")
+            ):
+                raise RuntimeError(f"快照校验失败，请检查 {manifest}。")
 
 
 def cut_position(text: str, limit: int) -> int:
